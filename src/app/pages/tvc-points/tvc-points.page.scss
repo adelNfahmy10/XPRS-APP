@@ -1,205 +1,574 @@
-$main-color: #81FB37;
-.image-auth{
-  img{
-    width: 120px;
-  }
+:host {
+  --points-primary: #81fb37;
+  --points-text: var(--app-text);
+  --points-muted: var(--app-text-secondary);
+  --points-border: var(--app-border, rgba(128, 128, 128, 0.22));
+  --points-surface: var(--app-surface);
+  --points-surface-secondary: var(--app-surface-secondary);
+  --points-radius: 18px;
 }
+/* ==========================================
+   CONTENT
+========================================== */
+
+.points-content {
+  --color: var(--points-text);
+  color: var(--points-text);
+}
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
 
 .points-container {
-  padding: 16px;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 26px 20px 35px;
 }
 
-.points-card {
-  padding: 22px;
-  border-radius: 24px;
-  border: 1px solid rgba(129, 251, 55, .18);
+/* ==========================================
+   PAGE HEADING
+========================================== */
 
-  box-shadow:
-    0 0 0 1px rgba(129, 251, 55, .05),
-    0 12px 30px rgba(204, 204, 204, .25);
-
-  transition: .25s ease;
-
-  &:active {
-    transform: scale(.99);
-  }
-}
-
-.card-header {
+.page-heading {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-}
+  gap: 15px;
+  margin-bottom: 23px;
 
-.user-info {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.avatar {
-  width: 54px;
-  height: 54px;
-
-  border-radius: 50%;
-  border: 1px solid rgba(129, 251, 55, .25);
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  ion-icon {
-    color: $main-color;
-    font-size: 26px;
-  }
-}
-
-.star {
-  color: $main-color;
-  font-size: 24px;
-}
-
-.card-header {
-
-  h2 {
-    margin: 0;
-    font-size: 22px;
-    font-weight: 700;
-  }
-
-  p {
-    margin-top: 5px;
-    font-size: 14px;
-    color: var(--ion-color-medium);
-  }
-
-}
-
-.total-points {
-
-  margin-top: 34px;
-  text-align: center;
-
-  small {
+  .section-eyebrow {
     display: block;
-    color: var(--ion-color-medium);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    font-size: 13px;
+    margin-bottom: 6px;
+    color: var(--points-primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
   }
 
   h1 {
-    margin: 12px 0;
-    font-size: 44px;
-    color: $main-color;
-    font-weight: 800;
-    letter-spacing: -2px;
-  }
-
-  span {
-    font-size: 16px;
-    color: var(--ion-color-medium);
-  }
-
-}
-
-.stats-grid {
-
-  margin-top: 22px;
-
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-
-  gap: 14px;
-
-}
-
-.stat-card {
-
-  border-radius: 20px;
-
-  padding: 18px;
-
-  border: 1px solid rgba(129, 251, 55, .18);
-
-  box-shadow:
-    0 0 0 1px rgba(129, 251, 55, .04),
-    0 5px 10px rgba(204, 204, 204, .2);
-
-  transition: .25s;
-
-  &:active {
-    transform: scale(.97);
-  }
-
-  ion-icon {
-
-    width: 46px;
-    height: 46px;
-
-    border-radius: 50%;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    color: $main-color;
-
-    border: 1px solid rgba(129, 251, 55, .25);
-
-    padding: 10px;
-
-    margin-bottom: 18px;
-  }
-
-  h4 {
-
     margin: 0;
-
-    font-size: 14px;
-
-    color: var(--ion-color-medium);
-
-    font-weight: 500;
-
-  }
-
-  span {
-
-    display: block;
-
-    margin-top: 10px;
-
-    color: $main-color;
-
-    font-size: 22px;
-
-    font-weight: 700;
-
-  }
-
-}
-
-
-.empty-state {
-  padding: 60px 20px;
-  text-align: center;
-
-  ion-icon {
-    font-size: 70px;
-    color: $main-color;
-    margin-bottom: 16px;
-  }
-
-  h2 {
-    margin: 0 0 10px;
-    font-size: 22px;
-    font-weight: 700;
+    color: var(--points-text);
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
   }
 
   p {
+    margin: 6px 0 0;
+    color: var(--points-muted);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
+
+.heading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 47px;
+  height: 47px;
+  border: 1px solid rgba(129, 251, 55, 0.25);
+  border-radius: 15px;
+  background: rgba(129, 251, 55, 0.09);
+  color: var(--points-primary);
+
+  ion-icon {
+    font-size: 23px;
+  }
+}
+
+/* ==========================================
+   MAIN POINTS CARD
+========================================== */
+
+.points-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 23px 21px 22px;
+  border: 1px solid rgba(129, 251, 55, 0.25);
+  border-radius: 22px;
+  background: linear-gradient(135deg, #17251b 0%, #101a13 55%, #1c2c1b 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.points-card-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.member-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 45px;
+  height: 45px;
+  border: 1px solid rgba(129, 251, 55, 0.35);
+  border-radius: 14px;
+  background: rgba(129, 251, 55, 0.12);
+  color: var(--points-primary);
+
+  ion-icon {
+    font-size: 23px;
+  }
+}
+
+.member-details {
+  min-width: 0;
+
+  .member-label {
+    display: block;
+    margin-bottom: 5px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+
+  h2 {
+    overflow: hidden;
+    max-width: 220px;
     margin: 0;
-    color: var(--ion-color-medium);
-    line-height: 1.6;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 750;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.star-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 37px;
+  height: 37px;
+  border: 1px solid rgba(129, 251, 55, 0.25);
+  border-radius: 12px;
+  background: rgba(129, 251, 55, 0.1);
+  color: var(--points-primary);
+
+  ion-icon {
+    font-size: 18px;
+  }
+}
+
+.points-divider {
+  position: relative;
+  z-index: 2;
+  height: 1px;
+  margin: 21px 0;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.total-points {
+  position: relative;
+  z-index: 2;
+
+  .points-label {
+    display: block;
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+  }
+}
+
+.points-value {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+
+  h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(38px, 10vw, 49px);
+    font-weight: 850;
+    letter-spacing: -1.8px;
+    line-height: 1.15;
+  }
+
+  span {
+    color: var(--points-primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+}
+
+.points-equivalent {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 11px;
+
+  ion-icon {
+    color: var(--points-primary);
+    font-size: 14px;
+  }
+
+  strong {
+    color: var(--points-primary);
+    font-weight: 800;
+  }
+}
+
+/* Decorative Card Elements */
+
+.points-card-decoration {
+  position: absolute;
+  z-index: 1;
+  border: 1px solid rgba(129, 251, 55, 0.09);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.decoration-one {
+  top: -105px;
+  right: -75px;
+  width: 230px;
+  height: 230px;
+}
+
+.decoration-two {
+  top: -68px;
+  right: -38px;
+  width: 155px;
+  height: 155px;
+}
+
+/* ==========================================
+   BALANCE HEADING
+========================================== */
+
+.balance-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 29px 0 16px;
+
+  .section-eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--points-primary);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+  }
+
+  h3 {
+    margin: 0;
+    color: var(--points-text);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }
+}
+
+/* ==========================================
+   STATS GRID
+========================================== */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stat-card {
+  min-width: 0;
+  padding: 16px 15px;
+  border: 1px solid var(--points-border);
+  border-radius: 17px;
+  background: var(--points-surface);
+  transition: transform 200ms ease, border-color 200ms ease,
+    box-shadow 200ms ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(129, 251, 55, 0.4);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.05);
+  }
+
+  .stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  p {
+    margin: 0 0 7px;
+    color: var(--points-muted);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  h4 {
+    overflow: hidden;
+    margin: 0;
+    color: var(--points-text);
+    font-size: clamp(19px, 5vw, 24px);
+    font-weight: 850;
+    letter-spacing: -0.6px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .stat-unit {
+    display: block;
+    margin-top: 5px;
+    color: var(--points-muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+  }
+}
+
+.stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+
+  ion-icon {
+    font-size: 19px;
+  }
+}
+
+.balance-icon {
+  background: rgba(129, 251, 55, 0.12);
+  color: var(--points-primary);
+}
+
+.redeemed-icon {
+  background: rgba(74, 144, 226, 0.12);
+  color: #5c9de8;
+}
+
+.valid-icon {
+  background: rgba(46, 190, 135, 0.12);
+  color: #2ebe87;
+}
+
+.pending-icon {
+  background: rgba(235, 169, 64, 0.13);
+  color: #e5a640;
+}
+
+/* ==========================================
+   INFO NOTE
+========================================== */
+
+.points-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-top: 20px;
+  padding: 14px 15px;
+  border: 1px solid var(--points-border);
+  border-radius: 14px;
+  background: var(--points-surface);
+
+  .note-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    background: rgba(129, 251, 55, 0.1);
+    color: var(--points-primary);
+
+    ion-icon {
+      font-size: 16px;
+    }
+  }
+
+  p {
+    margin: 1px 0 0;
+    color: var(--points-muted);
+    font-size: 11px;
+    line-height: 1.65;
+  }
+}
+
+/* ==========================================
+   LOADING STATE
+========================================== */
+
+.points-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 65vh;
+  padding: 30px;
+  text-align: center;
+
+  .loading-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 66px;
+    height: 66px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(129, 251, 55, 0.25);
+    border-radius: 22px;
+    background: rgba(129, 251, 55, 0.09);
+    color: var(--points-primary);
+
+    ion-icon {
+      font-size: 31px;
+    }
+  }
+
+  ion-spinner {
+    width: 25px;
+    height: 25px;
+    color: var(--points-primary);
+  }
+
+  p {
+    margin: 13px 0 0;
+    color: var(--points-muted);
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 72vh;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 30px 25px;
+  text-align: center;
+
+  .empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(129, 251, 55, 0.25);
+    border-radius: 27px;
+    background: rgba(129, 251, 55, 0.09);
+    color: var(--points-primary);
+
+    ion-icon {
+      font-size: 39px;
+    }
+  }
+
+  .section-eyebrow {
+    margin-bottom: 9px;
+    color: var(--points-primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--points-text);
+    font-size: 23px;
+    font-weight: 850;
+  }
+
+  p {
+    margin: 12px 0 22px;
+    color: var(--points-muted);
+    font-size: 13px;
+    line-height: 1.8;
+
+    span {
+      color: var(--points-primary);
+      font-weight: 800;
+      cursor: pointer;
+    }
+  }
+}
+
+.empty-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--points-primary);
+  color: #101510;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+
+  ion-icon {
+    font-size: 15px;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(129, 251, 55, 0.17);
+  }
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 380px) {
+  .points-container {
+    padding: 23px 15px 28px;
+  }
+
+  .points-card {
+    padding: 20px 17px;
+  }
+
+  .stat-card {
+    padding: 14px 12px;
+
+    h4 {
+      font-size: 19px;
+    }
+  }
+
+  .member-details h2 {
+    max-width: 175px;
+    font-size: 13px;
   }
 }

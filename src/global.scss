@@ -34,10 +34,11 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+@import "@ionic/angular/css/palettes/dark.system.css";
 
-html, body{
-  background-color: #000 !important;
+html,
+body {
+  background-color: #000;
 }
 
 body,
@@ -53,23 +54,114 @@ h3,
 h4,
 h5,
 h6 {
-  color: var(--ion-text-color) !important;
+  color: var(--ion-text-color);
 }
-$main-color: #81FB37;
+$main-color: #81fb37;
 // *{
 //   transition: all .3s ease-in-out;
 // }
-.main-color{
+.main-color {
   color: $main-color !important;
 }
-.main-bg{
+.main-bg {
   background-color: $main-color !important;
 }
-.main-border{
+.main-border {
   border: 1px solid $main-color !important;
 }
 
-.price{
+.price {
   color: $main-color !important;
 }
 
+ion-header {
+  padding-top: env(safe-area-inset-top);
+}
+
+ion-title {
+  font-size: 24px;
+}
+
+ion-toolbar {
+  --min-height: 80px;
+  --padding-start: 8px;
+  --padding-end: 8px;
+  --background: var(--ion-toolbar-background);
+  --border-width: 0;
+
+  i {
+    font-size: 20px;
+    margin-inline: 5px;
+  }
+  .custom-menu-button {
+    --color: var(--app-header-text);
+    --background: var(--app-surface-secondary);
+    --border-radius: 12px;
+    --padding-start: 0;
+    --padding-end: 0;
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--app-border);
+    border-radius: 12px;
+
+    i {
+      font-size: 19px;
+      color: var(--app-primary);
+    }
+
+    &::part(native) {
+      border-radius: 12px;
+    }
+  }
+
+  .custom-back-button {
+    --color: var(--app-header-text);
+    --background: var(--app-surface-secondary);
+    --border-radius: 12px;
+    --padding-start: 0;
+    --padding-end: 0;
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--app-border);
+    border-radius: 12px;
+
+    i {
+      font-size: 19px;
+      color: var(--app-primary);
+    }
+
+    &::part(native) {
+      border-radius: 12px;
+    }
+  }
+
+  .logo-img {
+    display: block;
+    width: 200px;
+    max-width: 100%;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+}
+
+ion-footer {
+  display: block !important;
+  height: 90px;
+  background: #101010 !important;
+}
+
+.ngx-spinner-overlay.fade-out {
+  display: none;
+}

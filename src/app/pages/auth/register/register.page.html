@@ -1,67 +1,304 @@
-<ion-content [fullscreen]="true">
-    <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
-    <ion-refresher-content
-      pullingIcon="arrow-down"
-      refreshingSpinner="circles">
+<ion-content [fullscreen]="true" class="register-content">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content pullingIcon="arrow-down" refreshingSpinner="circles">
     </ion-refresher-content>
   </ion-refresher>
 
-  <section class="register p-3">
-    <div class="register-image text-center">
+  <section class="register">
+    <!-- Logo -->
+    <div class="register-image">
       <img
         loading="lazy"
-        [src]="_ThemeService.isDark() ? 'assets/images/menubar-image/logo-dark-mode.png' : 'assets/images/menubar-image/logo-light-mode.png'"
-        alt="xprs"
+        [src]="_ThemeService.isDark()
+          ? 'assets/images/menubar-image/logo-dark-mode.png'
+          : 'assets/images/menubar-image/logo-light-mode.png'"
+        alt="XPRS"
         class="logo-img"
-      >
+      />
     </div>
 
+    <!-- Heading -->
     <div class="register-title">
-      <h2 class="mt-0">Create an account</h2>
+      <span class="register-eyebrow">JOIN THE XPRS COMMUNITY</span>
+      <h2>Create an account</h2>
+      <p>Sign up to enjoy a faster and easier shopping experience.</p>
     </div>
 
+    <!-- Form -->
     <div class="register-form">
-      <form class="d-flex flex-column gap-3" [formGroup]="registerForm" (ngSubmit)="submitRegister()">
-        <div>
+      <form
+        class="d-flex flex-column gap-3"
+        [formGroup]="registerForm"
+        (ngSubmit)="submitRegister()"
+        novalidate
+      >
+        <!-- First Name -->
+        <div class="form-field">
           <label class="form-label" for="firstName">First Name</label>
-          <input class="form-control bg-transparent text-white" type="text" name="firstName" id="firstName" formControlName="firstname">
+
+          <div
+            class="input-wrapper"
+            [class.has-error]="registerForm.get('firstname')?.touched && registerForm.get('firstname')?.invalid"
+            [class.has-success]="registerForm.get('firstname')?.touched && registerForm.get('firstname')?.valid"
+          >
+            <i class="fa-regular fa-user"></i>
+
+            <input
+              class="form-control"
+              type="text"
+              id="firstName"
+              placeholder="Enter your first name"
+              formControlName="firstname"
+              autocomplete="given-name"
+            />
+          </div>
+
+          @if (registerForm.get('firstname')?.touched &&
+          registerForm.get('firstname')?.hasError('required')) {
+          <small class="validation-error">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            First name is required.
+          </small>
+          }
         </div>
 
-        <div>
+        <!-- Last Name -->
+        <div class="form-field">
           <label class="form-label" for="lastName">Last Name</label>
-          <input class="form-control bg-transparent text-white" type="text" name="lastName" id="lastName" formControlName="lastname">
+
+          <div
+            class="input-wrapper"
+            [class.has-error]="registerForm.get('lastname')?.touched && registerForm.get('lastname')?.invalid"
+            [class.has-success]="registerForm.get('lastname')?.touched && registerForm.get('lastname')?.valid"
+          >
+            <i class="fa-regular fa-user"></i>
+
+            <input
+              class="form-control"
+              type="text"
+              id="lastName"
+              placeholder="Enter your last name"
+              formControlName="lastname"
+              autocomplete="family-name"
+            />
+          </div>
+
+          @if (registerForm.get('lastname')?.touched &&
+          registerForm.get('lastname')?.hasError('required')) {
+          <small class="validation-error">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            Last name is required.
+          </small>
+          }
         </div>
 
-        <div>
-          <label class="form-label" for="email">Email</label>
-          <input class="form-control bg-transparent text-white" type="email" name="email" id="email" formControlName="email">
+        <!-- Email -->
+        <div class="form-field">
+          <label class="form-label" for="email">Email Address</label>
+
+          <div
+            class="input-wrapper"
+            [class.has-error]="registerForm.get('email')?.touched && registerForm.get('email')?.invalid"
+            [class.has-success]="registerForm.get('email')?.touched && registerForm.get('email')?.valid"
+          >
+            <i class="fa-regular fa-envelope"></i>
+
+            <input
+              class="form-control"
+              type="email"
+              id="email"
+              placeholder="Enter your email"
+              formControlName="email"
+              autocomplete="email"
+            />
+          </div>
+
+          @if (registerForm.get('email')?.touched &&
+          registerForm.get('email')?.hasError('required')) {
+          <small class="validation-error">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            Email address is required.
+          </small>
+          } @else if (registerForm.get('email')?.touched &&
+          registerForm.get('email')?.hasError('email')) {
+          <small class="validation-error">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            Please enter a valid email address.
+          </small>
+          }
         </div>
 
-        <div>
+        <!-- Phone -->
+        <div class="form-field">
           <label class="form-label" for="phone">Mobile Number</label>
-          <input class="form-control bg-transparent text-white" type="tel" name="phone" id="phone" formControlName="phone">
+
+          <div
+            class="input-wrapper"
+            [class.has-error]="registerForm.get('phone')?.touched && registerForm.get('phone')?.invalid"
+            [class.has-success]="registerForm.get('phone')?.touched && registerForm.get('phone')?.valid"
+          >
+            <i class="fa-solid fa-phone"></i>
+
+            <input
+              class="form-control"
+              type="tel"
+              id="phone"
+              placeholder="Enter your mobile number"
+              formControlName="phone"
+              autocomplete="tel"
+            />
+          </div>
+
+          @if (registerForm.get('phone')?.touched &&
+          registerForm.get('phone')?.hasError('required')) {
+          <small class="validation-error">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            Mobile number is required.
+          </small>
+          }
         </div>
 
-        <div>
+        <!-- Password -->
+        <div class="form-field">
           <label class="form-label" for="password">Password</label>
-          <input class="form-control bg-transparent text-white" type="text" name="password" id="password" formControlName="password">
+
+          <div
+            class="input-wrapper"
+            [class.has-error]="registerForm.get('password')?.touched && registerForm.get('password')?.invalid"
+            [class.has-success]="registerForm.get('password')?.touched && registerForm.get('password')?.valid"
+          >
+            <i class="fa-solid fa-lock"></i>
+
+            <input
+              class="form-control password-input"
+              [type]="showPassword ? 'text' : 'password'"
+              id="password"
+              placeholder="Create a password"
+              formControlName="password"
+              autocomplete="new-password"
+            />
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="showPassword = !showPassword"
+              [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'"
+            >
+              <i
+                [class]="showPassword ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye'"
+              ></i>
+            </button>
+          </div>
+
+          @if (registerForm.get('password')?.touched &&
+          registerForm.get('password')?.hasError('required')) {
+          <small class="validation-error">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            Password is required.
+          </small>
+          } @else if (registerForm.get('password')?.touched &&
+          registerForm.get('password')?.hasError('minlength')) {
+          <small class="validation-error">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            Password must be at least {{
+            registerForm.get('password')?.getError('minlength')?.requiredLength
+            }} characters.
+          </small>
+          }
         </div>
 
-        <div>
-          <label class="form-label" for="repassword">Re-Enter Password</label>
-          <input class="form-control bg-transparent text-white" type="text" name="repassword" id="repassword" formControlName="repassword">
+        <!-- Confirm Password -->
+        <div class="form-field">
+          <label class="form-label" for="repassword">Confirm Password</label>
+
+          <div
+            class="input-wrapper"
+            [class.has-error]="
+              registerForm.get('repassword')?.touched &&
+              (
+                registerForm.get('repassword')?.invalid ||
+                registerForm.hasError('passwordMismatch')
+              )
+            "
+            [class.has-success]="
+              registerForm.get('repassword')?.touched &&
+              registerForm.get('repassword')?.valid &&
+              !registerForm.hasError('passwordMismatch')
+            "
+          >
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <input
+              class="form-control password-input"
+              [type]="showConfirmPassword ? 'text' : 'password'"
+              id="repassword"
+              placeholder="Re-enter your password"
+              formControlName="repassword"
+              autocomplete="new-password"
+            />
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="showConfirmPassword = !showConfirmPassword"
+              [attr.aria-label]="showConfirmPassword ? 'Hide password' : 'Show password'"
+            >
+              <i
+                [class]="showConfirmPassword ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye'"
+              ></i>
+            </button>
+          </div>
+
+          @if (registerForm.get('repassword')?.touched &&
+          registerForm.get('repassword')?.hasError('required')) {
+          <small class="validation-error">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            Please confirm your password.
+          </small>
+          } @else if ( registerForm.get('repassword')?.touched &&
+          registerForm.get('repassword')?.value &&
+          registerForm.hasError('passwordMismatch') ) {
+          <small class="validation-error">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            Passwords do not match.
+          </small>
+          }
         </div>
 
-        <div>
-          <button class="btn main-bg w-100 rounded-5 text-white" [disabled]="registerForm.invalid">Create Account</button>
-        </div>
+        <!-- Submit -->
+        <button
+          type="submit"
+          class="register-submit"
+          [disabled]="registerForm.invalid || isLoading"
+        >
+          @if (isLoading) {
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          <span>Creating account...</span>
+          } @else {
+          <span>Create Account</span>
+          <i class="fa-solid fa-arrow-right"></i>
+          }
+        </button>
       </form>
     </div>
 
-    <div class="register-footer text-center mt-3">
-      <p class="m-0">Already have an account? <span class="main-color" routerLink="/login">Log in</span></p>
-      <p class="m-0">Contiune as a <span class="main-color" routerLink="/home">Guest</span></p>
-    </div>
+    <!-- Footer -->
+    <div class="register-footer">
+      <p>
+        Already have an account?
+        <span routerLink="/login">Log In</span>
+      </p>
 
+      <div class="guest-divider">
+        <span></span>
+        <small>OR</small>
+        <span></span>
+      </div>
+
+      <p class="guest-text">
+        Just exploring?
+        <span routerLink="/home">Continue as Guest</span>
+      </p>
+    </div>
   </section>
 </ion-content>

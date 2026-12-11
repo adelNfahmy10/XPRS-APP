@@ -1,22 +1,152 @@
-$main-color: #81FB37;
-ion-title{
-  img{
-    width: 150px;
+$main-color: #81fb37;
+$transition: all 0.25s ease;
+
+/* =====================================
+   HEADER
+===================================== */
+
+
+/* =====================================
+   HOME CONTENT
+===================================== */
+
+.home {
+  min-height: 100%;
+  overflow: hidden;
+
+  .home-container {
+    padding-inline: 15px;
   }
 }
 
-.auth-section{
-  box-shadow: 0 0 10px #cccccc92;
-  & > span{
+/* =====================================
+   AUTH & TVC SECTION
+===================================== */
+
+.auth-section {
+  position: relative;
+  min-height: 105px;
+  margin: 22px 0;
+  box-shadow: 0 3px 18px rgba(0, 0, 0, 0.07);
+  border: 1px solid rgba(128, 128, 128, 0.12);
+  transition: $transition;
+
+  > span {
     font-size: 14px;
+    font-weight: 600;
   }
-  .image-auth{
-    img{
-      width: 70px;
+
+  .auth-link {
+    cursor: pointer;
+    transition: $transition;
+
+    &:active {
+      opacity: 0.7;
+      transform: scale(0.96);
     }
   }
+
+  .auth-item {
+    cursor: pointer;
+  }
+
+  .image-auth {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .auth-logo-img {
+      width: 70px;
+      height: 40px;
+      object-fit: contain;
+      transition: $transition;
+    }
+  }
+
+  .auth-divider {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+
+    .divider-line {
+      font-size: 14px;
+      opacity: 0.5;
+    }
+  }
+
+  .main-color {
+    color: $main-color;
+  }
 }
 
-.tvc-details{
+/* =====================================
+   TVC DETAILS
+===================================== */
+
+.tvc-details {
   font-style: italic;
+
+  h5 {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .main-color {
+    color: $main-color;
+  }
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.home-footer {
+  display: block;
+  position: relative;
+  z-index: 100;
+  flex-shrink: 0;
+  width: 100%;
+  background: transparent;
+  overflow: visible;
+
+  app-tabs {
+    display: block;
+    width: 100%;
+  }
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 380px) {
+  .home-header {
+    ion-title {
+      .logo-img {
+        width: 115px;
+      }
+    }
+
+    .header-actions {
+      gap: 10px !important;
+
+      .header-action {
+        width: 30px;
+
+        i {
+          font-size: 15px;
+        }
+      }
+    }
+  }
+
+  .auth-section {
+    padding-inline: 12px !important;
+
+    > span {
+      font-size: 12px;
+    }
+  }
 }

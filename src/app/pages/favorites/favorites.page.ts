@@ -1,150 +1,190 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonButtons, IonBackButton, IonButton, IonRefresher, IonRefresherContent } from '@ionic/angular/standalone';
-import { ToastrService } from 'ngx-toastr';
-import { CartService } from 'src/core/services/cart/cart-service';
+import { finalize } from 'rxjs';
+
+import {
+  IonContent,
+  IonRefresher,
+  IonRefresherContent,
+  IonHeader,
+  IonToolbar,
+  IonButtons,
+  IonBackButton,
+  IonTitle,
+} from '@ionic/angular/standalone';
+
 import { RouterLink } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
+
+import { CartService } from 'src/core/services/cart/cart-service';
 import { FavoriteService } from 'src/core/services/favorites/favorite-service';
+import { CartBarComponent } from 'src/app/components/cart-bar/cart-bar.component';
 
 @Component({
   selector: 'app-favorites',
   templateUrl: './favorites.page.html',
   styleUrls: ['./favorites.page.scss'],
   standalone: true,
-  imports: [IonRefresherContent, IonRefresher, IonButton, IonBackButton, IonButtons, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, RouterLink ]
+  imports: [
+    IonTitle,
+    IonBackButton,
+    IonButtons,
+    IonToolbar,
+    IonHeader,
+    CommonModule,
+    IonContent,
+    IonRefresher,
+    IonRefresherContent,
+    RouterLink,
+    CartBarComponent,
+  ],
 })
 export class FavoritesPage implements OnInit {
-private readonly _ToastrService = inject(ToastrService)
-  private readonly _CartService = inject(CartService)
-  private readonly _FavoriteService = inject(FavoriteService)
+  private readonly _ToastrService = inject(ToastrService);
+  private readonly _CartService = inject(CartService);
+  private readonly _FavoriteService = inject(FavoriteService);
 
-  fadeItems: Set<number> = new Set();
-  favoritesItemes = this._FavoriteService.favoriteItems;
+  favoritesItems = this._FavoriteService.favoriteItems;
 
-  cartId = this._CartService.cartId
+  cartId = this._CartService.cartId;
+
+  fadeItems = new Set<number>();
 
   ngOnInit(): void {
-    this.getAllCart()
+    this.getAllCart();
   }
 
-  handleRefresh(event: any) {
-    if (this.cartId()) {
-      this._CartService.getCart(this.cartId()).subscribe({
-        next: (res) => {
+  // Refresh Page
+  handleRefresh(event: any): void {
+    this.getAllCart(event);
+  }
 
+  // Get Cart Products
+  getAllCart(event?: any): void {
+    const currentCartId = this.cartId();
+
+    if (!currentCartId) {
+      event?.target?.complete();
+      return;
+    }
+
+    this._CartService
+      .getCart(currentCartId)
+      .pipe(
+        finalize(() => {
+          event?.target?.complete();
+        })
+      )
+      .subscribe({
+        next: (res) => {
           const products = res?.cartproduct || [];
 
           this._CartService.cartProducts.set(products);
-
-          this._CartService.cartCount.set(
-            products.length
-          );
-
-          event.target.complete();
+          this._CartService.cartCount.set(products.length);
         },
-        error: () => {
-          event.target.complete();
-        }
-      })
-    }
-
-    this.favoritesItemes = this._FavoriteService.favoriteItems;
+        error: (err) => {
+          console.error('Get cart error:', err);
+        },
+      });
   }
 
-  // للتحقق إذا العنصر موجود في المفضلة
-  isFavorite(item:any): boolean {
+  // Favorite Status
+  isFavorite(item: any): boolean {
     return this._FavoriteService.isFavorite(item);
   }
 
-  // إضافة / إزالة من المفضلة
-  addToFavorite(item:any): void {
+  // Add / Remove Favorite
+  addToFavorite(item: any): void {
+    const added = this._FavoriteService.toggle(item);
 
-    const added =
-    this._FavoriteService.toggle(item);
-
-    if(added){
-
-      this._ToastrService.success(
-        'Product added to favorites successfully'
-      );
+    if (added) {
+      this._ToastrService.success('Product added to favorites successfully');
 
       this.fadeItems.add(item.id);
 
       setTimeout(() => {
         this.fadeItems.delete(item.id);
-      },1000);
-
+      }, 1000);
     } else {
-
       this._ToastrService.warning(
         'Product removed from favorites successfully'
       );
     }
   }
 
+  // Favorite Animation
   showFadeAnimation(item: any): boolean {
     return this.fadeItems.has(item.id);
   }
 
-  isCart(item:any): boolean {
-    return this._CartService.cartProducts().some(
-      cartItem => cartItem.product?.id === item.id
-    );
+  // Check Cart
+  isCart(item: any): boolean {
+    return this._CartService
+      .cartProducts()
+      .some((cartItem: any) => cartItem.product?.id === item.id);
   }
 
-  getCartItem(item:any) {
-    return this._CartService.cartProducts().find(
-      cartItem => cartItem.product?.id === item.id
-    );
+  // Get Cart Item
+  getCartItem(item: any): any {
+    return this._CartService
+      .cartProducts()
+      .find((cartItem: any) => cartItem.product?.id === item.id);
   }
 
-  getAllCart(): void {
-    if (this.cartId()) {
-      this._CartService.getCart(this.cartId()).subscribe({
-        next: (res) => {
-
-          const products = res?.cartproduct || [];
-
-          this._CartService.cartProducts.set(products);
-
-          this._CartService.cartCount.set(
-            products.length
-          );
-        }
-      })
-    }
-  }
-
-  addToCart(item:any):void{
+  // Add / Remove Cart Product
+  addToCart(item: any): void {
     const cartItem = this.getCartItem(item);
 
-    // 🟥 لو موجود → احذف
+    // Remove if already in cart
     if (cartItem) {
       this._CartService.deleteCart(cartItem.id).subscribe({
-        next: (res) => {
+        next: () => {
           this.getAllCart();
+
           this._ToastrService.warning('Product removed from cart successfully');
-        }
+        },
+        error: (err) => {
+          console.error('Remove cart item error:', err);
+        },
       });
+
       return;
     }
 
+    const currentCartId = this.cartId();
+
     const data = {
       product: item.id,
-      cart: this.cartId() == '0' ? +this.cartId()! : this.cartId(),
+      cart: currentCartId === '0' ? 0 : currentCartId,
       quantity: item.quantity || 1,
       product_property: null,
       card: null,
       branded_page_product: null,
-      insurance: null
+      insurance: null,
     };
 
     this._CartService.addCartProduct(data).subscribe({
       next: () => {
         this.getAllCart();
+
         this._ToastrService.success('Product added to cart successfully');
-      }
+      },
+      error: (err) => {
+        console.error('Add cart item error:', err);
+      },
     });
+  }
+
+  // Handle Broken Images
+  onImageError(event: Event): void {
+    const image = event.target as HTMLImageElement;
+
+    if (image.dataset['fallbackApplied']) {
+      image.style.visibility = 'hidden';
+      return;
+    }
+
+    image.dataset['fallbackApplied'] = 'true';
+    image.src = 'assets/icon/xprs_spinner.gif';
   }
 }

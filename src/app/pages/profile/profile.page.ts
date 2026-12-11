@@ -1,10 +1,11 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonButtons, IonMenuButton, IonLabel, IonItem, IonList, IonRefresher, IonRefresherContent, IonBackButton } from '@ionic/angular/standalone';
+import { IonContent, IonHeader, IonTitle, IonToolbar, IonButtons, IonMenuButton, IonLabel, IonItem, IonList, IonRefresher, IonRefresherContent, IonBackButton, IonFooter } from '@ionic/angular/standalone';
 import { CartBarComponent } from "src/app/components/cart-bar/cart-bar.component";
 import { Router, RouterLink } from '@angular/router';
 import { CartService } from 'src/core/services/cart/cart-service';
+import { TabsComponent } from 'src/app/components/tabs/tabs.component';
 
 
 @Component({
@@ -12,7 +13,7 @@ import { CartService } from 'src/core/services/cart/cart-service';
   templateUrl: './profile.page.html',
   styleUrls: ['./profile.page.scss'],
   standalone: true,
-  imports: [IonBackButton, IonRefresherContent, IonRefresher, IonButtons, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, CartBarComponent, RouterLink ]
+  imports: [IonBackButton, IonRefresherContent, IonRefresher, IonButtons, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, CartBarComponent, RouterLink, IonMenuButton, IonFooter, TabsComponent]
 })
 export class ProfilePage {
   private readonly _CartService = inject(CartService)

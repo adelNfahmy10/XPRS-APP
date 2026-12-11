@@ -1,20 +1,501 @@
-$main-color: #81FB37;
+:host {
+  --profile-primary: #81fb37;
+  --profile-text: var(--app-text);
+  --profile-muted: var(--app-text-secondary);
+  --profile-border: var(--app-border);
 
-.auth-card{
-  .img-user{
-    img{
-      width: 80px;
-    }
+  --profile-green-soft: rgba(129, 251, 55, 0.1);
+  --profile-blue-soft: rgba(74, 144, 226, 0.1);
+  --profile-purple-soft: rgba(151, 105, 235, 0.1);
+  --profile-orange-soft: rgba(245, 166, 35, 0.1);
+  --profile-red-soft: rgba(229, 72, 77, 0.09);
+
+  --profile-green: #75cf35;
+  --profile-blue: #579be8;
+  --profile-purple: #a17be9;
+  --profile-orange: #e7a43d;
+  --profile-red: #e46c70;
+
+  display: block;
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.profile-content {
+  --color: var(--profile-text);
+}
+
+.profile-page {
+  padding: 18px 16px 28px;
+}
+
+/* ==========================================
+   COMMON
+========================================== */
+
+.eyebrow {
+  display: block;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--profile-muted);
+  opacity: 0.85;
+}
+
+/* ==========================================
+   GUEST PROFILE
+========================================== */
+
+.guest-card {
+  border: 1px solid var(--profile-border);
+  border-radius: 24px;
+  padding: 30px 22px;
+  text-align: center;
+  box-shadow: none;
+}
+
+.guest-visual {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.guest-glow {
+  display: none;
+}
+
+.guest-avatar,
+.profile-avatar {
+  width: 94px;
+  height: 94px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--profile-primary);
+  position: relative;
+  z-index: 1;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.guest-badge {
+  position: absolute;
+  z-index: 2;
+  right: 3px;
+  bottom: 8px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--profile-primary);
+  color: #111;
+  border: 3px solid var(--app-bg);
+  font-size: 12px;
+}
+
+.guest-info {
+  h2 {
+    color: var(--profile-text);
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 10px 0;
   }
 
-  .msg-user{
-    p{
-      font-size: 12px;
-      color: #bbbbbb;
-    }
+  p {
+    color: var(--profile-muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0 auto 22px;
+    max-width: 290px;
+  }
+}
 
-    button:focus, button:hover{
-      background-color: $main-color;
-    }
+.login-btn {
+  width: 100%;
+  max-width: 280px;
+  min-height: 48px;
+  border-radius: 14px;
+  background: var(--profile-primary);
+  color: #111;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: 0.25s ease;
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* ==========================================
+   PROFILE HERO
+========================================== */
+
+.profile-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 23px 20px;
+  min-height: 140px;
+  border-radius: 22px;
+  border: 1px solid rgba(129, 251, 55, 0.22);
+  color: var(--profile-text);
+  margin-bottom: 30px;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      rgba(129, 251, 55, 0.1),
+      rgba(129, 251, 55, 0.025) 65%,
+      transparent
+    );
+    z-index: -1;
+  }
+}
+
+.hero-decoration {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(129, 251, 55, 0.15);
+  opacity: 0.8;
+  z-index: -1;
+}
+
+.hero-decoration-one {
+  width: 180px;
+  height: 180px;
+  right: -55px;
+  top: -105px;
+}
+
+.hero-decoration-two {
+  width: 130px;
+  height: 130px;
+  right: 5px;
+  bottom: -95px;
+}
+
+.profile-avatar-wrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.profile-avatar {
+  width: 76px;
+  height: 76px;
+  border: 2px solid var(--profile-primary);
+}
+
+.online-indicator {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  right: 0;
+  bottom: 3px;
+  border-radius: 50%;
+  background: #159b4b;
+  border: 3px solid var(--app-bg);
+}
+
+.profile-user-info {
+  min-width: 0;
+  flex: 1;
+
+  .eyebrow {
+    color: var(--profile-green);
+    margin-bottom: 7px;
+  }
+
+  h2 {
+    color: var(--profile-text);
+    font-size: 20px;
+    font-weight: 900;
+    margin: 0 0 5px;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    color: var(--profile-muted);
+    font-size: 11px;
+    font-weight: 600;
+    margin: 0;
+  }
+}
+
+.profile-hero-icon {
+  position: absolute;
+  right: 17px;
+  top: 17px;
+  color: var(--profile-green);
+  opacity: 0.16;
+  font-size: 35px;
+}
+
+/* ==========================================
+   MENU SECTIONS
+========================================== */
+
+.menu-section {
+  margin-bottom: 28px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 13px;
+  padding-inline: 3px;
+
+  h3 {
+    color: var(--profile-text);
+    font-size: 16px;
+    font-weight: 800;
+    margin: 5px 0 0;
+  }
+}
+
+.menu-count {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--profile-green);
+  background: var(--profile-green-soft);
+  border: 1px solid rgba(129, 251, 55, 0.15);
+  padding: 7px 10px;
+  border-radius: 20px;
+}
+
+/* ==========================================
+   MENU CARD
+========================================== */
+
+.profile-menu {
+  border: 1px solid var(--profile-border);
+  border-radius: 19px;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.menu-item {
+  min-height: 76px;
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  position: relative;
+
+  &:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 64px;
+    right: 15px;
+    height: 1px;
+    background: var(--profile-border);
+    opacity: 0.65;
+  }
+
+  &:active {
+    opacity: 0.7;
+  }
+}
+
+.menu-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  transition: 0.25s ease;
+}
+
+/* Different icon colors */
+
+.menu-item:nth-child(1) .menu-icon {
+  background: var(--profile-green-soft);
+  color: var(--profile-green);
+}
+
+.menu-item:nth-child(2) .menu-icon {
+  background: var(--profile-purple-soft);
+  color: var(--profile-purple);
+}
+
+.menu-item:nth-child(3) .menu-icon {
+  background: var(--profile-red-soft);
+  color: var(--profile-red);
+}
+
+.menu-info {
+  flex: 1;
+  min-width: 0;
+
+  h4 {
+    color: var(--profile-text);
+    font-size: 13px;
+    font-weight: 750;
+    margin: 0 0 5px;
+  }
+
+  p {
+    color: var(--profile-muted);
+    font-size: 10px;
+    margin: 0;
+    line-height: 1.4;
+  }
+}
+
+.menu-arrow {
+  color: var(--profile-muted);
+  font-size: 11px;
+  opacity: 0.65;
+  margin-inline-start: 5px;
+}
+
+/* ==========================================
+   SUPPORT ICON COLORS
+========================================== */
+
+.menu-section:nth-of-type(3) {
+  .menu-item:nth-child(1) .menu-icon {
+    background: var(--profile-orange-soft);
+    color: var(--profile-orange);
+  }
+
+  .menu-item:nth-child(2) .menu-icon {
+    background: var(--profile-blue-soft);
+    color: var(--profile-blue);
+  }
+
+  .menu-item:nth-child(3) .menu-icon {
+    background: var(--profile-purple-soft);
+    color: var(--profile-purple);
+  }
+}
+
+/* ==========================================
+   SECURITY
+========================================== */
+
+.security-section {
+  .menu-item:first-child .menu-icon {
+    background: var(--profile-blue-soft);
+    color: var(--profile-blue);
+  }
+}
+
+.logout-item {
+  .menu-icon {
+    background: var(--profile-red-soft);
+    color: var(--profile-red);
+  }
+
+  .menu-info h4,
+  .menu-arrow {
+    color: var(--profile-red);
+  }
+}
+
+/* ==========================================
+   FOOTER BRANDING
+========================================== */
+
+.profile-version {
+  padding: 8px 0 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+
+  span:first-child {
+    font-size: 17px;
+    font-weight: 950;
+    letter-spacing: 4px;
+    color: var(--profile-text);
+  }
+
+  span:last-child {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--profile-muted);
+  }
+}
+
+/* ==========================================
+   DARK MODE
+========================================== */
+
+:host-context(body.dark) {
+  .profile-hero::before {
+    background: linear-gradient(
+      115deg,
+      rgba(129, 251, 55, 0.09),
+      rgba(129, 251, 55, 0.025) 65%,
+      transparent
+    );
+  }
+
+  .menu-count {
+    background: rgba(129, 251, 55, 0.08);
+  }
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 360px) {
+  .profile-page {
+    padding-inline: 12px;
+  }
+
+  .profile-hero {
+    padding: 20px 14px;
+    gap: 12px;
+  }
+
+  .profile-avatar {
+    width: 66px;
+    height: 66px;
+  }
+
+  .profile-user-info h2 {
+    font-size: 17px;
+  }
+
+  .menu-item {
+    padding-inline: 11px;
+    gap: 10px;
+  }
+
+  .menu-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
   }
 }

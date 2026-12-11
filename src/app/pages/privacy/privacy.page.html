@@ -1,38 +1,107 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/home"></ion-back-button>
+      <ion-back-button
+        class="custom-back-button"
+        text=""
+        icon="chevron-back-outline"
+        defaultHref="/home"
+      >
+      </ion-back-button>
     </ion-buttons>
-    <ion-title class="text-center me-5">Delivery</ion-title>
+
+    <ion-title class="text-center">Delivery</ion-title>
+
+    <ion-buttons slot="end">
+      <div class="d-flex align-items-center gap-2">
+        <div class="search-bar" routerLink="/search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <div routerLink="/cart" class="cart-bar position-relative text-center">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <app-cart-bar></app-cart-bar>
+        </div>
+      </div>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-    <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
-    <ion-refresher-content
-      pullingIcon="arrow-down"
-      refreshingSpinner="circles">
+<ion-content [fullscreen]="true" class="delivery-page">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content pullingIcon="arrow-down" refreshingSpinner="circles">
     </ion-refresher-content>
   </ion-refresher>
 
-  <div class="privacy p-3">
-    <div class="privacy-image mb-4">
+  <main class="delivery-container">
+    <!-- Page Header -->
+    <header class="delivery-heading">
+      <span class="section-eyebrow">XPRS CUSTOMER CARE</span>
+      <h1>Delivery & Shipping</h1>
+      <p>
+        Everything you need to know about our delivery and shipping services.
+      </p>
+    </header>
 
+    <!-- Delivery Image -->
+    <div class="delivery-hero">
       <img
-        [src]="_ThemeService.isDark() ? 'assets/images/delivery-image/shipping-dark.png' : 'assets/images/delivery-image/shipping-light.png'"
-        alt="delivery"
-      >
+        [src]="_ThemeService.isDark()
+          ? 'assets/images/delivery-image/shipping-dark.png'
+          : 'assets/images/delivery-image/shipping-light.png'"
+        alt="XPRS Delivery and Shipping"
+      />
     </div>
 
-    <div class="privacy-content">
+    <!-- Loading -->
+    @if (isLoading()) {
+    <div class="delivery-loading">
+      <span class="loading-spinner"></span>
+      <p>LOADING SHIPPING INFORMATION...</p>
+    </div>
+    }
+
+    <!-- Content -->
+    @else if (deliveryContent.length) {
+    <section class="delivery-content">
       @for (item of deliveryContent; track $index) {
+      <article class="delivery-section">
         <div class="delivery-title">
-          <h3 class="main-color" [innerHTML]="item.title"></h3>
+          <span class="title-accent"></span>
+          <h2 [innerHTML]="item?.title"></h2>
         </div>
 
-        <div class="delivery-text" [innerHTML]="item.description">
-        </div>
+        <div class="delivery-text" [innerHTML]="item?.description"></div>
+      </article>
       }
+    </section>
+    }
+
+    <!-- Empty State -->
+    @else {
+    <div class="delivery-empty">
+      <div class="empty-icon">
+        <i class="fa-solid fa-truck-fast"></i>
+      </div>
+
+      <h3>No Information Available</h3>
+      <p>
+        Shipping information is currently unavailable. Please try again later.
+      </p>
+
+      <button type="button" (click)="getDeliveryContent()">
+        <i class="fa-solid fa-rotate-right"></i>
+        Try Again
+      </button>
     </div>
-  </div>
+    }
+
+    <!-- Footer -->
+    @if (!isLoading() && deliveryContent.length) {
+    <div class="delivery-footer">
+      <i class="fa-solid fa-box"></i>
+      <span>Thank you for shopping with XPRS.</span>
+    </div>
+    }
+  </main>
 </ion-content>

@@ -1,0 +1,216 @@
+:host {
+  --about-primary: #81fb37;
+  --about-text: var(--app-text);
+  --about-muted: var(--app-text-secondary);
+  --about-border: var(--app-border, rgba(128, 128, 128, 0.2));
+  --about-surface: var(--app-surface);
+}
+
+.about-page {
+  --color: var(--about-text);
+}
+
+.about-container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 25px 18px 45px;
+}
+
+/* ==========================================
+   HEADING
+========================================== */
+
+.about-heading {
+  margin-bottom: 28px;
+
+  .section-eyebrow {
+    display: block;
+    color: var(--about-primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    color: var(--about-text);
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    margin: 0 0 8px;
+  }
+
+  p {
+    color: var(--about-muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+  }
+}
+
+/* ==========================================
+   ABOUT CARD
+========================================== */
+
+.about-card {
+  overflow: hidden;
+  margin-bottom: 24px;
+
+  background: var(--about-surface);
+  border: 1px solid var(--about-border);
+  border-radius: 20px;
+
+  transition: border-color 250ms ease, box-shadow 250ms ease;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &:hover {
+    border-color: rgba(129, 251, 55, 0.4);
+    box-shadow: 0 8px 25px rgba(129, 251, 55, 0.05);
+  }
+}
+
+/* ==========================================
+   IMAGE
+========================================== */
+
+.about-image {
+  width: 100%;
+  overflow: hidden;
+  background: transparent;
+
+  img {
+    display: block;
+    width: 100%;
+    max-height: 340px;
+    min-height: 190px;
+    object-fit: cover;
+    transition: transform 500ms ease;
+  }
+}
+
+.about-card:hover .about-image img {
+  transform: scale(1.025);
+}
+
+/* ==========================================
+   CONTENT
+========================================== */
+
+.about-content {
+  padding: 21px 19px 24px;
+}
+
+.about-title-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-bottom: 13px;
+
+  .title-accent {
+    width: 4px;
+    min-height: 25px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--about-primary);
+    margin-top: 2px;
+  }
+}
+
+.about-title {
+  color: var(--about-text);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.4;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.about-description {
+  color: var(--about-muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.9;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   DARK MODE
+========================================== */
+
+:host-context(body.dark) {
+  .about-card {
+    box-shadow: none;
+
+    &:hover {
+      box-shadow: 0 8px 25px rgba(129, 251, 55, 0.04);
+    }
+  }
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (min-width: 600px) {
+  .about-container {
+    padding: 32px 24px 50px;
+  }
+
+  .about-heading {
+    margin-bottom: 35px;
+
+    h1 {
+      font-size: 34px;
+    }
+  }
+
+  .about-card {
+    border-radius: 22px;
+    margin-bottom: 28px;
+  }
+
+  .about-image img {
+    max-height: 400px;
+    min-height: 250px;
+  }
+
+  .about-content {
+    padding: 25px 28px 30px;
+  }
+
+  .about-title {
+    font-size: 23px;
+  }
+
+  .about-description {
+    font-size: 14px;
+    line-height: 2;
+  }
+}
+
+@media (min-width: 900px) {
+  .about-container {
+    padding-top: 40px;
+  }
+
+  .about-image img {
+    max-height: 460px;
+  }
+
+  .about-content {
+    padding: 30px 35px 35px;
+  }
+}
+
+/* Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+  .about-card,
+  .about-image img {
+    transition: none;
+  }
+}

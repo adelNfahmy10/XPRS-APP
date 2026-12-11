@@ -1,61 +1,139 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA, effect, inject, OnInit, signal, WritableSignal } from '@angular/core';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { IonApp, IonSplitPane, IonMenu, IonContent, IonList, IonListHeader, IonNote, IonMenuToggle, IonItem, IonIcon, IonLabel, IonRouterOutlet, IonRouterLink, IonToggle } from '@ionic/angular/standalone';
-import { addIcons } from 'ionicons';
-import { mailOutline, mailSharp, paperPlaneOutline, paperPlaneSharp, heartOutline, heartSharp, archiveOutline, archiveSharp, trashOutline, trashSharp, warningOutline, warningSharp, bookmarkOutline, bookmarkSharp } from 'ionicons/icons';
+import {
+  Component,
+  CUSTOM_ELEMENTS_SCHEMA,
+  OnInit,
+  inject,
+  signal,
+} from '@angular/core';
+
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+
+import {
+  IonApp,
+  IonSplitPane,
+  IonMenu,
+  IonContent,
+  IonList,
+  IonMenuToggle,
+  IonItem,
+  IonLabel,
+  IonRouterOutlet,
+} from '@ionic/angular/standalone';
+
+import { NgxSpinnerComponent } from 'ngx-spinner';
+import { Capacitor } from '@capacitor/core';
+import { PushNotifications } from '@capacitor/push-notifications';
+
 import { CartService } from 'src/core/services/cart/cart-service';
 import { FavoriteService } from 'src/core/services/favorites/favorite-service';
-import { NgxSpinnerComponent } from "ngx-spinner";
-import { Preferences } from '@capacitor/preferences';
-
-// Permisions
-import { Geolocation } from '@capacitor/geolocation';
-import { PushNotifications } from '@capacitor/push-notifications';
 import { ThemeService } from 'src/core/services/theme/theme-service';
-import { Capacitor } from '@capacitor/core';
-import { filter } from 'rxjs';
-import * as icons from 'ionicons/icons';
+import { TvsPointsService } from 'src/core/services/tvs-points/tvs-points-service';
+import { DecimalPipe } from '@angular/common';
 
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
   styleUrls: ['app.component.scss'],
-  imports: [RouterLink, RouterLinkActive, IonApp, IonSplitPane, IonMenu, IonContent, IonList, IonMenuToggle, IonItem, IonLabel, IonRouterLink, IonRouterOutlet, NgxSpinnerComponent],
-  schemas:[CUSTOM_ELEMENTS_SCHEMA]
+  standalone: true,
+  imports: [
+    RouterLink,
+    RouterLinkActive,
+    NgxSpinnerComponent,
+    IonApp,
+    IonSplitPane,
+    IonMenu,
+    IonContent,
+    IonList,
+    IonMenuToggle,
+    IonItem,
+    IonLabel,
+    IonRouterOutlet,
+    DecimalPipe,
+  ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
-export class AppComponent {
-  private readonly _CartService = inject(CartService)
-  private readonly _FavoriteService = inject(FavoriteService)
-  readonly _ThemeService = inject(ThemeService)
-  readonly _Router = inject(Router)
+export class AppComponent implements OnInit {
+  private readonly _CartService = inject(CartService);
+  private readonly _FavoriteService = inject(FavoriteService);
+  private readonly _TvsPointsService = inject(TvsPointsService);
 
-  token = this._CartService.token
-  cartId = this._CartService.cartId
-  favCount = this._FavoriteService.favoriteItemCount;
-  cartProducts:any[] = []
+  readonly _ThemeService = inject(ThemeService);
+  private readonly _Router = inject(Router);
 
+  readonly token = this._CartService.token;
+  readonly cartId = this._CartService.cartId;
+  readonly favCount = this._FavoriteService.favoriteItemCount;
+
+  userName: string = '';
   isClosing = signal(false);
   showWelcome = false;
 
-  public appPages = [
-    { title: 'Home', url: '/home', icon: 'mail' },
-    { title: 'Shop', url: '/categories'},
-    { title: 'Store Locator', url: '/store-locator'},
-    { title: 'Brands', url: '/brands'},
-    { title: `My Favorites`, url: '/favorites'},
-    { title: 'About', url: '/about'},
-    { title: 'Contact Us', url: '/contact-us'},
-    { title: 'Privacy', url: '/privacy'},
+  private isWelcomeClosing = false;
+
+  readonly appPages = [
+    {
+      title: 'Home',
+      url: '/home',
+      icon: 'fa-solid fa-house',
+    },
+    {
+      title: 'Shop',
+      url: '/categories',
+      icon: 'fa-solid fa-store',
+    },
+    {
+      title: 'Store Locator',
+      url: '/store-locator',
+      icon: 'fa-solid fa-location-dot',
+    },
+    {
+      title: 'Brands',
+      url: '/brands',
+      icon: 'fa-solid fa-tags',
+    },
+    {
+      title: 'My Favorites',
+      url: '/favorites',
+      icon: 'fa-solid fa-heart',
+    },
+    {
+      title: 'About',
+      url: '/about',
+      icon: 'fa-solid fa-circle-info',
+    },
+    {
+      title: 'Contact Us',
+      url: '/contact-us',
+      icon: 'fa-solid fa-headset',
+    },
+    {
+      title: 'Privacy',
+      url: '/privacy',
+      icon: 'fa-solid fa-shield-halved',
+    },
   ];
-  public labels = ['Family', 'Friends', 'Notes', 'Work', 'Travel', 'Reminders'];
 
   constructor() {
-    addIcons({ mailOutline, mailSharp, paperPlaneOutline, paperPlaneSharp, heartOutline, heartSharp, archiveOutline, archiveSharp, trashOutline, trashSharp, warningOutline, warningSharp, bookmarkOutline, bookmarkSharp });
-    addIcons(icons);
     this.checkFirstVisit();
   }
 
-  checkFirstVisit() {
+  ngOnInit(): void {
+    // Load Saved Theme
+    this._ThemeService.loadTheme();
+
+    this.getInfo();
+
+    // Initialize Push Notifications
+    if (Capacitor.isNativePlatform()) {
+      this.initPush();
+    }
+
+    // Initialize Cart
+    this.initializeCart();
+  }
+
+  // FIRST VISIT
+  private checkFirstVisit(): void {
     const isFirstVisit = localStorage.getItem('isFirstVisit');
 
     if (!isFirstVisit) {
@@ -63,44 +141,53 @@ export class AppComponent {
     }
   }
 
-  closeWelcome(type: 'login' | 'register' | 'home') {
-    localStorage.setItem('isFirstVisit', 'false');
-    this.showWelcome = false;
+  // CLOSE WELCOME
+  closeWelcome(type: 'login' | 'register' | 'home'): void {
+    if (this.isWelcomeClosing) return;
 
-    this._Router.navigate([`/${type}`])
+    this.isWelcomeClosing = true;
+    this.isClosing.set(true);
+
+    localStorage.setItem('isFirstVisit', 'false');
+
+    setTimeout(() => {
+      this.showWelcome = false;
+      this.isClosing.set(false);
+      this.isWelcomeClosing = false;
+
+      this._Router.navigate([`/${type}`]);
+    }, 250);
   }
 
-
-  ngOnInit() {
-    if (Capacitor.isNativePlatform()) {
-      this.initPush();
-    }
-
-    this.changeTheme()
-    this._ThemeService.loadTheme();
-
+  // INITIALIZE CART
+  private initializeCart(): void {
     const id = this.cartId();
+
     if (!id && !this.token()) {
       this.addCart();
-    } else {
-      this.getCart();
+      return;
     }
 
+    this.getCart();
   }
 
-  // Add Cart When Open App
-  addCart():void{
+  // ADD CART
+  addCart(): void {
     this._CartService.addCart().subscribe({
-      next:(res)=>{
-        if(!this.token()){
-          localStorage.setItem('xprsCartId', res.id)
-          this.cartId.set(localStorage.getItem('xprsCartId'))
+      next: (res) => {
+        if (!this.token() && res?.id) {
+          localStorage.setItem('xprsCartId', res.id);
+          this.cartId.set(localStorage.getItem('xprsCartId'));
         }
-      }
-    })
+      },
+
+      error: (err) => {
+        console.error('Add Cart Error:', err);
+      },
+    });
   }
 
-  // Get Cart When Open App
+  // GET CART
   getCart(): void {
     const id = this.cartId();
 
@@ -108,69 +195,146 @@ export class AppComponent {
 
     this._CartService.getCart(id).subscribe({
       next: (res) => {
-        this.cartProducts = res.cartproduct;
+        const products = res?.cartproduct || [];
 
-        // 👇 لو الكارت غير صالح أو فاضي حسب business
-        if (!res.cartproduct || res.cartproduct.length === 0) {
+        if (products.length === 0) {
           localStorage.removeItem('xprsCartId');
           this.cartId.set(null);
 
           this.addCart();
-          return;
         }
       },
-      error: () => {
+
+      error: (err) => {
+        console.error('Get Cart Error:', err);
+
         localStorage.removeItem('xprsCartId');
         this.cartId.set(null);
 
         this.addCart();
-      }
+      },
     });
   }
 
-  // Push Notifications init
-  async initPush() {
+  // PUSH NOTIFICATIONS
+  async initPush(): Promise<void> {
+    try {
+      // Request Permission
+      const permission = await PushNotifications.requestPermissions();
 
-    // 1. Request Permission
-    const perm = await PushNotifications.requestPermissions();
+      if (permission.receive !== 'granted') {
+        console.log('Push notification permission denied.');
+        return;
+      }
 
-    if (perm.receive !== 'granted') {
-      console.log('Push permission denied');
+      // Registration Success
+      await PushNotifications.addListener('registration', (token) => {
+        console.log('FCM Token:', token.value);
+      });
+
+      // Registration Error
+      await PushNotifications.addListener('registrationError', (error) => {
+        console.error('Push Registration Error:', error);
+      });
+
+      // Notification Received
+      await PushNotifications.addListener(
+        'pushNotificationReceived',
+        (notification) => {
+          console.log('Notification Received:', notification);
+        }
+      );
+
+      // Notification Clicked
+      await PushNotifications.addListener(
+        'pushNotificationActionPerformed',
+        (action) => {
+          console.log('Notification Action:', action);
+        }
+      );
+
+      // Register Device
+      await PushNotifications.register();
+    } catch (error) {
+      console.error('Push Initialization Error:', error);
+    }
+  }
+
+  data: any = {};
+  points: any;
+
+  getInfo(): void {
+    if (!this.token()) return;
+
+    this._TvsPointsService.getInfo().subscribe({
+      next: (res) => {
+        this.data = res;
+
+        this.userName = [res?.firstname, res?.lastname]
+          .filter((name: string) => !!name?.trim())
+          .join(' ');
+
+        this.getPointsToken();
+      },
+      error: (err) => console.error('Get Info Error:', err),
+    });
+  }
+
+  getPointsToken(): void {
+    const phone = this.data?.phone?.trim();
+
+    // No phone number, no need to request points
+    if (!phone) {
+      this.points = null;
       return;
     }
 
-    // 2. Register device
-    await PushNotifications.register();
-
-    // 3. Get token
-    PushNotifications.addListener('registration', (token) => {
-      console.log('FCM Token:', token.value);
-    });
-
-    // 4. Success handler
-    PushNotifications.addListener('registrationError', (err) => {
-      console.log('Registration error:', err);
-    });
-
-    // 5. Notification received (app open)
-    PushNotifications.addListener('pushNotificationReceived', (notification) => {
-      console.log('Notification received:', notification);
-    });
-
-    // 6. Notification tap
-    PushNotifications.addListener('pushNotificationActionPerformed', (action) => {
-      console.log('Notification clicked:', action);
+    this._TvsPointsService.getPointsToken().subscribe({
+      next: () => {
+        this.getPoints();
+      },
+      error: (err) => {
+        console.error('Points Token Error:', err);
+        this.points = null;
+      },
     });
   }
 
-  // Change Themes (Dark | Light) Mode
-  changeTheme() {
-    this._ThemeService.enableDarkMode(
-      !this._ThemeService.isDark()
-    );
+  getPoints(): void {
+    const phone = this.data?.phone?.trim();
+
+    if (!phone) {
+      this.points = null;
+      return;
+    }
+
+    this._TvsPointsService.getPoints(phone).subscribe({
+      next: (res) => {
+        try {
+          this.points = typeof res === 'string' ? JSON.parse(res) : res;
+        } catch {
+          this.points = null;
+        }
+      },
+      error: (err) => {
+        this.points = null;
+
+        if (err.status === 0) {
+          console.warn('Points API connection failed.');
+          return;
+        }
+
+        if (err.status === 500 || err.status === 404) {
+          console.warn('No points account found for this phone.');
+          return;
+        }
+
+        console.error('Get Points Error:', err);
+      },
+    });
   }
-
-
-
-
+  // CHANGE THEME
+  changeTheme(): void {
+    this._ThemeService.enableDarkMode(!this._ThemeService.isDark());
+  }
 }

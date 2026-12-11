@@ -1,111 +1,239 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
-
+    @if(!token()) {
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/home"></ion-back-button>
+      <ion-menu-button class="custom-menu-button">
+        <i class="fa-solid fa-bars-staggered"></i>
+      </ion-menu-button>
     </ion-buttons>
+    } @else {
+    <ion-buttons slot="start">
+      <ion-back-button
+        class="custom-back-button"
+        text=""
+        icon="chevron-back-outline"
+        defaultHref="/home"
+      >
+      </ion-back-button>
+    </ion-buttons>
+    }
 
     <ion-title class="text-center">Profile</ion-title>
 
     <ion-buttons slot="end">
-      <div routerLink="/cart" class="cart-bar mx-2 position-relative text-center">
-        <i class="fa-solid fa-cart-shopping"></i>
-        <app-cart-bar></app-cart-bar>
+      <div class="d-flex align-items-center gap-2">
+        <div class="search-bar" routerLink="/search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <div routerLink="/cart" class="cart-bar position-relative text-center">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <app-cart-bar></app-cart-bar>
+        </div>
       </div>
     </ion-buttons>
-
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" class="profile-content">
   <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
-    <ion-refresher-content
-      pullingIcon="arrow-down"
-      refreshingSpinner="circles">
+    <ion-refresher-content pullingIcon="arrow-down" refreshingSpinner="circles">
     </ion-refresher-content>
   </ion-refresher>
 
-  <section class="profile p-3 rounded-3">
-    @if(!token()){
-      <div class="auth-card p-3 border text-center rounded-4">
-        <div class="img-user">
-          <img loading="lazy" src="assets/icon/user-default.png" class="rounded-circle mb-3" alt="XPRS User Logo">
+  <section class="profile-page">
+    @if(!token()) {
+    <!-- Guest Profile -->
+    <div class="guest-card">
+      <div class="guest-visual">
+        <div class="guest-glow"></div>
+        <div class="guest-avatar">
+          <img
+            loading="lazy"
+            src="assets/icon/user-default.png"
+            alt="XPRS User"
+          />
         </div>
-
-        <div class="msg-user">
-          <p>Please Login to get the best experience of Shop Online</p>
-          <button class="btn main-bg px-5 py-1 text-white rounded-5" routerLink="/login">Login</button>
-        </div>
+        <span class="guest-badge">
+          <i class="fa-solid fa-user-plus"></i>
+        </span>
       </div>
+
+      <div class="guest-info">
+        <span class="eyebrow">WELCOME TO XPRS</span>
+        <h2>Your shopping journey starts here.</h2>
+        <p>
+          Sign in to manage your orders, track loyalty points and enjoy a better
+          shopping experience.
+        </p>
+
+        <button class="login-btn" routerLink="/login">
+          Login to Your Account
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
     } @else {
-      <div class="auth-card rounded-4">
-        <div class="img-user text-center">
-          <img loading="lazy" src="assets/icon/user-default.png" class="rounded-circle mb-3" alt="XPRS User Logo">
-          <h4 class="m-0">{{userName}}</h4>
+    <!-- Logged In Profile -->
+    <div class="profile-hero">
+      <div class="hero-decoration hero-decoration-one"></div>
+      <div class="hero-decoration hero-decoration-two"></div>
+
+      <div class="profile-avatar-wrapper">
+        <div class="profile-avatar">
+          <img
+            loading="lazy"
+            src="assets/icon/user-default.png"
+            alt="XPRS User"
+          />
+        </div>
+        <span class="online-indicator"></span>
+      </div>
+
+      <div class="profile-user-info">
+        <span class="eyebrow">MY ACCOUNT</span>
+        <h2>{{ userName }}</h2>
+        <p>Welcome back to XPRS</p>
+      </div>
+
+      <div class="profile-hero-icon">
+        <i class="fa-solid fa-user"></i>
+      </div>
+    </div>
+
+    <!-- Account Menu -->
+    <div class="menu-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">PERSONAL SPACE</span>
+          <h3>Account Overview</h3>
+        </div>
+        <span class="menu-count">07 ITEMS</span>
+      </div>
+
+      <div class="profile-menu">
+        <div class="menu-item" routerLink="/orders">
+          <div class="menu-icon">
+            <i class="fa-solid fa-box-open"></i>
+          </div>
+          <div class="menu-info">
+            <h4>My Orders</h4>
+            <p>Track and manage your purchases</p>
+          </div>
+          <i class="fa-solid fa-chevron-right menu-arrow"></i>
         </div>
 
-        <div class="profile-list">
-          <ul class="list-unstyled mt-3">
-            <li class="border-bottom py-2 mb-2">
-              <div class="d-flex justify-content-between align-items-center" routerLink="/orders">
-                <span>Orders</span>
-                <i class="fa-solid fa-chevron-right"></i>
-              </div>
-            </li>
-            <li class="border-bottom py-2 mb-2">
-              <div class="d-flex justify-content-between align-items-center" routerLink="/tvc-points">
-                <span>TVC | Loyalty Points</span>
-                <i class="fa-solid fa-chevron-right"></i>
-              </div>
-            </li>
-            <li class="border-bottom py-2 mb-2">
-              <div class="d-flex justify-content-between align-items-center" routerLink="/favorites">
-                <span>Favoirtes</span>
-                <i class="fa-solid fa-chevron-right"></i>
-              </div>
-            </li>
-            <li class="border-bottom py-2 mb-2">
-              <div class="d-flex justify-content-between align-items-center" routerLink="/privacy">
-                <span>Shipping Instructions</span>
-                <i class="fa-solid fa-chevron-right"></i>
-              </div>
-            </li>
-            <li class="border-bottom py-2 mb-2">
-              <div class="d-flex justify-content-between align-items-center" routerLink="/contact-us">
-                <span>Help & Contact</span>
-                <i class="fa-solid fa-chevron-right"></i>
-              </div>
-            </li>
-            <li class="border-bottom py-2 mb-2">
-              <div class="d-flex justify-content-between align-items-center" routerLink="/about">
-                <span>About</span>
-                <i class="fa-solid fa-chevron-right"></i>
-              </div>
-            </li>
+        <div class="menu-item" routerLink="/tvc-points">
+          <div class="menu-icon">
+            <i class="fa-solid fa-gift"></i>
+          </div>
+          <div class="menu-info">
+            <h4>TVC Loyalty Points</h4>
+            <p>View your rewards and points</p>
+          </div>
+          <i class="fa-solid fa-chevron-right menu-arrow"></i>
+        </div>
 
-            <li class="border-bottom py-2 mb-2">
-              <div class="d-flex justify-content-between align-items-center" routerLink="/change-password">
-                <span>Change Password</span>
-                <i class="fa-solid fa-chevron-right"></i>
-              </div>
-            </li>
-
-             <li class="border-bottom border-danger py-2 mb-2">
-              <div class="d-flex justify-content-between align-items-center text-danger" (click)="logout()">
-                <span class="text-danger">Logout</span>
-                <i class="fa-solid fa-chevron-right"></i>
-              </div>
-            </li>
-
-            <!-- <li class="py-2 mb-2">
-              <div class="d-flex justify-content-between align-items-center text-danger">
-                <span>Delete Account</span>
-                <i class="fa-solid fa-chevron-right"></i>
-              </div>
-            </li> -->
-          </ul>
+        <div class="menu-item" routerLink="/favorites">
+          <div class="menu-icon">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <div class="menu-info">
+            <h4>Favorites</h4>
+            <p>Your saved products</p>
+          </div>
+          <i class="fa-solid fa-chevron-right menu-arrow"></i>
         </div>
       </div>
+    </div>
+
+    <!-- Support & Information -->
+    <div class="menu-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">WE ARE HERE TO HELP</span>
+          <h3>Support & Information</h3>
+        </div>
+      </div>
+
+      <div class="profile-menu">
+        <div class="menu-item" routerLink="/privacy">
+          <div class="menu-icon">
+            <i class="fa-solid fa-truck-fast"></i>
+          </div>
+          <div class="menu-info">
+            <h4>Shipping Instructions</h4>
+            <p>Delivery and shipping information</p>
+          </div>
+          <i class="fa-solid fa-chevron-right menu-arrow"></i>
+        </div>
+
+        <div class="menu-item" routerLink="/contact-us">
+          <div class="menu-icon">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+          <div class="menu-info">
+            <h4>Help & Contact</h4>
+            <p>Get in touch with our team</p>
+          </div>
+          <i class="fa-solid fa-chevron-right menu-arrow"></i>
+        </div>
+
+        <div class="menu-item" routerLink="/about">
+          <div class="menu-icon">
+            <i class="fa-solid fa-circle-info"></i>
+          </div>
+          <div class="menu-info">
+            <h4>About XPRS</h4>
+            <p>Learn more about us</p>
+          </div>
+          <i class="fa-solid fa-chevron-right menu-arrow"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security -->
+    <div class="menu-section security-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">ACCOUNT SECURITY</span>
+          <h3>Security</h3>
+        </div>
+      </div>
+
+      <div class="profile-menu">
+        <div class="menu-item" routerLink="/change-password">
+          <div class="menu-icon">
+            <i class="fa-solid fa-lock"></i>
+          </div>
+          <div class="menu-info">
+            <h4>Change Password</h4>
+            <p>Keep your account secure</p>
+          </div>
+          <i class="fa-solid fa-chevron-right menu-arrow"></i>
+        </div>
+
+        <div class="menu-item logout-item" (click)="logout()">
+          <div class="menu-icon">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          </div>
+          <div class="menu-info">
+            <h4>Logout</h4>
+            <p>Sign out from your account</p>
+          </div>
+          <i class="fa-solid fa-chevron-right menu-arrow"></i>
+        </div>
+      </div>
+    </div>
     }
+
+    <div class="profile-version">
+      <span>XPRS</span>
+      <span>SHOPPING MADE EASIER.</span>
+    </div>
   </section>
 </ion-content>
+
+<ion-footer>
+  <app-tabs></app-tabs>
+</ion-footer>

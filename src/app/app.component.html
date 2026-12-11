@@ -1,131 +1,239 @@
 <ion-app>
   <ion-split-pane contentId="main-content">
-
-    <!-- Menu List -->
-    <ion-menu contentId="main-content" type="overlay">
-      <ion-content class="position-relative">
-        <ion-list id="inbox-list">
-          <div class="head-menu d-flex align-items-center gap-3 pb-2 mb-4 mt-3">
-            <div class="logo">
+    <!-- SIDE MENU -->
+    <ion-menu contentId="main-content" type="overlay" class="app-menu">
+      <ion-content>
+        <div class="menu-container">
+          <!-- Menu Header -->
+          <div class="menu-header">
+            <div class="menu-logo">
               <img
-                [src]="_ThemeService.isDark() ? 'assets/images/menubar-image/logo-dark-mode.png' : 'assets/images/menubar-image/logo-light-mode.png'"
-                alt="xprs"
-                class="logo-img"
-              >
+                [src]="
+                  _ThemeService.isDark()
+                    ? 'assets/images/menubar-image/logo-dark-mode.png'
+                    : 'assets/images/menubar-image/logo-light-mode.png'
+                "
+                alt="XPRS"
+              />
             </div>
 
-            <div class="header-title h-100">
-              <h4 class="mb-0 main-color">Welcome Back!</h4>
-            </div>
+            <div class="menu-welcome">
+              @if (userName) {
+              <span class="welcome-label">WELCOME BACK</span>
+              <h2>{{ userName }}</h2>
 
+              <div class="points-info">
+                <i class="fa-solid fa-star"></i>
+                <p>
+                  {{ points?.CurrentBalance || 0 | number }} <span>PTS</span>
+                </p>
+              </div>
+              } @else {
+              <span class="welcome-label">WELCOME BACK!</span>
+              <h2>Explore XPRS</h2>
+              }
+            </div>
           </div>
-          @for (p of appPages; track p; let i = $index) {
-            <ion-menu-toggle auto-hide="false">
-              <ion-item routerDirection="root" [routerLink]="[p.url]" lines="none" detail="false" routerLinkActive="selected">
-                <ion-label>
-                  <div class="d-flex justify-content-between align-items-center">
-                    <div class="d-flex align-items-center gap-2 w-100">
-                      <span>{{ p.title }}</span>
-                      @if(p.title == 'My Favorites'){
-                        <span class="favCount fw-bold">
-                          {{ favCount() }}
-                        </span>
-                      }
+
+          <!-- Menu Links -->
+          <div class="menu-section">
+            <span class="menu-section-title">MENU</span>
+
+            <ion-list class="menu-links">
+              @for (p of appPages; track p.url) {
+              <ion-menu-toggle auto-hide="false">
+                <ion-item
+                  [routerLink]="[p.url]"
+                  routerDirection="root"
+                  lines="none"
+                  detail="false"
+                  routerLinkActive="selected"
+                  [routerLinkActiveOptions]="{ exact: p.url === '/home' }"
+                  class="menu-item"
+                >
+                  <div class="menu-item-content">
+                    <div class="menu-item-left">
+                      <span class="menu-icon">
+                        <i [class]="p.icon"></i>
+                      </span>
+
+                      <ion-label>{{ p.title }}</ion-label>
                     </div>
-                    <i class="fa-solid fa-chevron-right"></i>
-                  </div>
-                </ion-label>
-              </ion-item>
-            </ion-menu-toggle>
-          }
-        </ion-list>
 
-        <div class="toggle-theme w-100 d-flex justify-content-between align-items-center position-absolute bottom-0 start-0 px-2">
-          <div class="img-logo">
-            <img
-              [src]="_ThemeService.isDark() ? 'assets/images/menubar-image/logo-dark-mode.png' : 'assets/images/menubar-image/logo-light-mode.png'"
-              alt="xprs"
-              class="logo-img"
-            >
+                    @if (p.title === 'My Favorites' && favCount() > 0) {
+                    <span class="fav-count">
+                      {{ favCount() }}
+                    </span>
+                    }
+
+                    <i class="fa-solid fa-chevron-right menu-arrow"></i>
+                  </div>
+                </ion-item>
+              </ion-menu-toggle>
+              }
+            </ion-list>
           </div>
 
-          <div class="toggle-img mx-3">
-            <i
+          <!-- Menu Footer -->
+          <div class="menu-footer">
+            <div class="footer-brand">
+              <img
+                [src]="
+                  _ThemeService.isDark()
+                    ? 'assets/images/menubar-image/logo-dark-mode.png'
+                    : 'assets/images/menubar-image/logo-light-mode.png'
+                "
+                alt="XPRS"
+              />
+              <span>Shopping made easier.</span>
+            </div>
+
+            <button
+              type="button"
+              class="theme-toggle"
               (click)="changeTheme()"
-              [class]="_ThemeService.isDark() ? 'fa-solid fa-moon' : 'fa-solid fa-sun'">
-            </i>
+              [attr.aria-label]="
+                _ThemeService.isDark()
+                  ? 'Switch to light mode'
+                  : 'Switch to dark mode'
+              "
+            >
+              <i
+                [class]="
+                  _ThemeService.isDark()
+                    ? 'fa-solid fa-sun'
+                    : 'fa-solid fa-moon'
+                "
+              ></i>
+
+              <span>
+                {{ _ThemeService.isDark() ? "Light Mode" : "Dark Mode" }}
+              </span>
+
+              <i class="fa-solid fa-chevron-right toggle-arrow"></i>
+            </button>
           </div>
         </div>
-
-        <!-- <ion-list id="labels-list">
-          <ion-list-header>Labels</ion-list-header>
-
-          @for (label of labels; track label) {
-            <ion-item lines="none">
-              <ion-icon aria-hidden="true" slot="start" ios="bookmark-outline" md="bookmark-sharp"></ion-icon>
-              <ion-label>{{ label }}</ion-label>
-            </ion-item>
-          }
-        </ion-list> -->
       </ion-content>
     </ion-menu>
 
-
-    <!-- Pages Routers -->
+    <!-- MAIN ROUTER -->
     <ion-router-outlet id="main-content"></ion-router-outlet>
 
-    <!-- Welcome Section-->
-    @if(showWelcome){
-      <div class="layout d-flex flex-column justify-content-center" [class.hide]="isClosing()">
-        <div class="skip" (click)="closeWelcome('home')">
-          <span class="main-color close">
-            Skip
-          </span>
+    <!-- WELCOME / ONBOARDING -->
+    @if (showWelcome) {
+    <div class="welcome-overlay" [class.closing]="isClosing()">
+      <button type="button" class="welcome-skip" (click)="closeWelcome('home')">
+        Skip
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+
+      <div class="welcome-container">
+        <!-- Logo -->
+        <div class="welcome-logo">
+          <img src="assets/icon/logo.gif" alt="XPRS" />
         </div>
 
-        <div class="header">
-          <img src="assets/icon/logo.gif" alt="XPRS">
+        <!-- Intro -->
+        <div class="welcome-intro">
+          <span>WELCOME TO</span>
+          <h1>XPRS</h1>
+          <p>Your next shopping experience starts here.</p>
         </div>
 
-        <div class="layout-content">
-          <swiper-container pagination="true">
-            <swiper-slide class="d-flex justify-content-center align-items-center text-center p-3 mb-4">
-              <div class="connect">
-                <h2 class="fw-bold">CONNECT</h2>
-                <p>connect and discover our collection of permium and new electronics products.</p>
+        <!-- Slides -->
+        <div class="welcome-slides">
+          <swiper-container
+            pagination="true"
+            slides-per-view="1"
+            space-between="15"
+            class="welcome-swiper"
+          >
+            <swiper-slide>
+              <div class="welcome-slide">
+                <div class="slide-icon">
+                  <i class="fa-solid fa-plug"></i>
+                </div>
+
+                <h2>CONNECT</h2>
+
+                <p>
+                  Connect and discover our collection of premium and new
+                  electronic products.
+                </p>
               </div>
             </swiper-slide>
 
-            <swiper-slide class="d-flex justify-content-center align-items-center text-center p-3 mb-4">
-              <div class="play">
-                <h2 class="fw-bold">PLAY</h2>
-                <p>Dive in the world of gaming with no limits. We have it all.</p>
+            <swiper-slide>
+              <div class="welcome-slide">
+                <div class="slide-icon">
+                  <i class="fa-solid fa-gamepad"></i>
+                </div>
+
+                <h2>PLAY</h2>
+
+                <p>
+                  Dive into the world of gaming with no limits. We have
+                  everything you need.
+                </p>
               </div>
             </swiper-slide>
 
-            <swiper-slide class="d-flex justify-content-center align-items-center text-center p-3 mb-4">
-              <div class="explore">
-                <h2 class="fw-bold">EXPLORE</h2>
-                <p>This is not all of it. We have a range of accessories to get the full experience</p>
+            <swiper-slide>
+              <div class="welcome-slide">
+                <div class="slide-icon">
+                  <i class="fa-solid fa-compass"></i>
+                </div>
+
+                <h2>EXPLORE</h2>
+
+                <p>
+                  Discover a wide range of accessories and complete your
+                  experience.
+                </p>
               </div>
             </swiper-slide>
           </swiper-container>
+        </div>
 
-          <div class="btn-acc text-center mt-3">
-            <button class="btn main-bg w-100 rounded-5 text-white" (click)="closeWelcome('register')">Create Account</button>
-            <p class="my-2">Already have an account? <span class="main-color" (click)="closeWelcome('login')">Log in</span></p>
-            <!-- <p class="m-0">Continue as Guest <span class="main-color" (click)="closeWelcome('home')">Guest</span></p> -->
-          </div>
+        <!-- Actions -->
+        <div class="welcome-actions">
+          <button
+            type="button"
+            class="create-account-btn"
+            (click)="closeWelcome('register')"
+          >
+            CREATE ACCOUNT
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+
+          <p>
+            Already have an account?
+            <button
+              type="button"
+              class="login-link"
+              (click)="closeWelcome('login')"
+            >
+              Log in
+            </button>
+          </p>
         </div>
       </div>
+    </div>
     }
 
-    <!-- Loading Screen -->
-    <ngx-spinner bdColor = "rgba(0, 0, 0, .9)" size = "large" color = "#000" [fullScreen] = "true">
-      <div class="text-center logo-spinner-container">
-        <img src="assets/icon/xprs_spinner.gif" class="w-100" alt="XPRS">
+    <!-- GLOBAL LOADING -->
+    <ngx-spinner
+      bdColor="rgba(0, 0, 0, 0.85)"
+      size="large"
+      color="#81FB37"
+      type="ball-scale-multiple"
+      [fullScreen]="true"
+      [zIndex]="99999"
+    >
+      <div class="logo-spinner-container">
+        <img src="assets/icon/logo.gif" alt="XPRS Loading" />
       </div>
     </ngx-spinner>
-
   </ion-split-pane>
 </ion-app>

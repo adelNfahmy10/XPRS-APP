@@ -1,7 +1,9 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-menu-button></ion-menu-button>
+      <ion-menu-button class="custom-menu-button">
+        <i class="fa-solid fa-bars-staggered"></i>
+      </ion-menu-button>
     </ion-buttons>
 
     <ion-title class="text-center">
@@ -10,13 +12,13 @@
         [src]="_ThemeService.isDark() ? 'assets/images/menubar-image/logo-dark-mode.png' : 'assets/images/menubar-image/logo-light-mode.png'"
         alt="xprs"
         class="logo-img"
-      >
+      />
     </ion-title>
 
     <ion-buttons slot="end">
-      <div class="mx-2 d-flex align-items-center gap-2">
-        <div class="search-bar">
-          <i class="fa-solid fa-magnifying-glass" routerLink="/search"></i>
+      <div class="d-flex align-items-center gap-2">
+        <div class="search-bar" routerLink="/search">
+          <i class="fa-solid fa-magnifying-glass"></i>
         </div>
 
         <div routerLink="/cart" class="cart-bar position-relative text-center">
@@ -30,20 +32,16 @@
 
 <ion-content [fullscreen]="true">
   <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
-    <ion-refresher-content
-      pullingIcon="arrow-down"
-      refreshingSpinner="circles">
+    <ion-refresher-content pullingIcon="arrow-down" refreshingSpinner="circles">
     </ion-refresher-content>
   </ion-refresher>
 
-  <section class="home pb-5 mb-5">
+  <section class="home">
     <app-main-home-slider></app-main-home-slider>
 
     <div class="container-fluid">
       <!-- Categories Slider -->
       <app-categories-slider></app-categories-slider>
-
-
 
       <!-- Auth && TVC Points -->
       <div
@@ -53,35 +51,39 @@
         }"
       >
         @if(data?.phone){
-          <div class="position-relative w-100 py-1" routerLink="/tvc-points">
-            <div class="image-auth">
-              <img
-                loading="lazy"
-                [src]="_ThemeService.isDark() ? 'assets/icon/TVC-logo-dark.png' : 'assets/icon/TVC-logo-light.png'"
-                alt="TVC"
-                class="auth-logo-img"
-              >
-            </div>
-            <div class="tvc-details mt-2">
-              <h5 class="m-0 p-0">Valid Points: <span class="main-color fw-bold">{{ points?.CurrentBalance || 0 | number}} Pts</span> </h5>
-            </div>
+        <div class="position-relative w-100 py-1" routerLink="/tvc-points">
+          <div class="image-auth">
+            <img
+              loading="lazy"
+              [src]="_ThemeService.isDark() ? 'assets/icon/TVC-logo-dark.png' : 'assets/icon/TVC-logo-light.png'"
+              alt="TVC"
+              class="auth-logo-img"
+            />
           </div>
+          <div class="tvc-details mt-2">
+            <h5 class="m-0 p-0">
+              Valid Points:
+              <span class="main-color fw-bold"
+                >{{ points?.CurrentBalance || 0 | number}} Pts</span
+              >
+            </h5>
+          </div>
+        </div>
         } @else {
-          <span class="main-color" routerLink="/register">Sign Up</span>
-          <div class="position-relative">
-            <div class="image-auth" routerLink="/tvc-points">
-              <img
-                loading="lazy"
-                [src]="_ThemeService.isDark() ? 'assets/icon/TVC-logo-dark.png' : 'assets/icon/TVC-logo-light.png'"
-                alt="TVC"
-                class="auth-logo-img"
-              >
-            </div>
-            <span>|</span>
+        <span class="main-color" routerLink="/register">Sign Up</span>
+        <div class="position-relative">
+          <div class="image-auth" routerLink="/tvc-points">
+            <img
+              loading="lazy"
+              [src]="_ThemeService.isDark() ? 'assets/icon/TVC-logo-dark.png' : 'assets/icon/TVC-logo-light.png'"
+              alt="TVC"
+              class="auth-logo-img"
+            />
           </div>
-          <span class="main-color" routerLink="/login">Login</span>
+          <span>|</span>
+        </div>
+        <span class="main-color" routerLink="/login">Login</span>
         }
-
       </div>
 
       <!-- Brand Slider -->
@@ -100,7 +102,8 @@
       <!-- <app-special-selling-sliders></app-special-selling-sliders> -->
     </div>
   </section>
-
-  <app-tabs></app-tabs>
-
 </ion-content>
+
+<ion-footer>
+  <app-tabs></app-tabs>
+</ion-footer>

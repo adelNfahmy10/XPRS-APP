@@ -1,7 +1,21 @@
 import { Component, inject, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonList, IonItem, IonLabel, IonButtons, IonBackButton, IonRefresher, IonRefresherContent, IonSearchbar, IonRange } from '@ionic/angular/standalone';
+import {
+  IonContent,
+  IonHeader,
+  IonTitle,
+  IonToolbar,
+  IonList,
+  IonItem,
+  IonLabel,
+  IonButtons,
+  IonBackButton,
+  IonRefresher,
+  IonRefresherContent,
+  IonSearchbar,
+  IonRange,
+} from '@ionic/angular/standalone';
 import { CategorieService } from 'src/core/services/categories/categorie-service';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BrandService } from 'src/core/services/brands/brand-service';
@@ -30,16 +44,33 @@ export interface ProductFilters {
   templateUrl: './products.page.html',
   styleUrls: ['./products.page.scss'],
   standalone: true,
-  imports: [IonRange, IonSearchbar, IonRefresherContent, IonRefresher, IonBackButton, IonButtons, IonLabel, IonItem, IonList, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, RouterLink ]
+  imports: [
+    IonRange,
+    IonSearchbar,
+    IonRefresherContent,
+    IonRefresher,
+    IonBackButton,
+    IonButtons,
+    IonLabel,
+    IonItem,
+    IonList,
+    IonContent,
+    IonHeader,
+    IonTitle,
+    IonToolbar,
+    CommonModule,
+    FormsModule,
+    RouterLink,
+  ],
 })
 export class ProductsPage implements OnInit {
-  private readonly _CategorieService = inject(CategorieService)
-  private readonly _ActivatedRoute = inject(ActivatedRoute)
-  private readonly _Router = inject(Router)
+  private readonly _CategorieService = inject(CategorieService);
+  private readonly _ActivatedRoute = inject(ActivatedRoute);
+  private readonly _Router = inject(Router);
 
-  catId:any
-  slug:any
-  productsRelated:any[] = []
+  catId: any;
+  slug: any;
+  productsRelated: any[] = [];
 
   filteredProducts: any[] = [];
   @ViewChild('searchBar') searchBar!: any;
@@ -48,18 +79,18 @@ export class ProductsPage implements OnInit {
 
   priceRange: any = {
     lower: 0,
-    upper: 200000
+    upper: 200000,
   };
   defaultPriceRange = {
     lower: 0,
-    upper: 200000
+    upper: 200000,
   };
   minPrice: number | null = null;
   maxPrice: number | null = null;
   minRating: number | null = null;
 
   ngOnInit() {
-    this.getRelatedProducts()
+    this.getRelatedProducts();
   }
 
   handleRefresh(event: any) {
@@ -79,58 +110,60 @@ export class ProductsPage implements OnInit {
 
         // ===== Category =====
         if (type === 'category') {
-
-          this._CategorieService.getProductsCategory(
-            '',
-            [value],
-            [],
-            [],
-            [],
-            [],
-            [],
-            [],
-            [],
-            'stock',
-            20,
-            1
-          ).subscribe({
-            next: (res) => {
-              this.productsRelated = res?.results || [];
-              this.filteredProducts = [...this.productsRelated];
-            }
-          });
+          this._CategorieService
+            .getProductsCategory(
+              '',
+              [value],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              'stock',
+              20,
+              1
+            )
+            .subscribe({
+              next: (res) => {
+                this.productsRelated = res?.results || [];
+                this.filteredProducts = [...this.productsRelated];
+              },
+            });
         }
 
         // ===== Brand =====
         if (type === 'brand') {
-          this._CategorieService.getProductsCategory(
-            '',
-            [],
-            [],
-            [],
-            [value],
-            [],
-            [],
-            [],
-            [],
-            'stock',
-            20,
-            1
-          ).subscribe({
-            next: (res) => {
-              this.productsRelated = res?.results || [];
-              this.filteredProducts = [...this.productsRelated];
-            }
-          });
+          this._CategorieService
+            .getProductsCategory(
+              '',
+              [],
+              [],
+              [],
+              [value],
+              [],
+              [],
+              [],
+              [],
+              'stock',
+              20,
+              1
+            )
+            .subscribe({
+              next: (res) => {
+                this.productsRelated = res?.results || [];
+                this.filteredProducts = [...this.productsRelated];
+              },
+            });
         }
 
         event.target.complete();
       },
       error: () => {
         event.target.complete();
-      }
+      },
     });
-
   }
 
   // get related products
@@ -143,61 +176,66 @@ export class ProductsPage implements OnInit {
 
         // ===== Category =====
         if (type === 'category') {
-
-          this._CategorieService.getProductsCategory(
-            '',
-            [value],
-            [],
-            [],
-            [],
-            [],
-            [],
-            [],
-            [],
-            'stock',
-            20,
-            1
-          ).subscribe({
-            next: (res) => {
-              this.productsRelated = res?.results;
-              this.filteredProducts = [...this.productsRelated];
-            }
-          });
+          this._CategorieService
+            .getProductsCategory(
+              '',
+              [value],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              [],
+              'stock',
+              10000,
+              1
+            )
+            .subscribe({
+              next: (res) => {
+                this.productsRelated = res?.results;
+                this.filteredProducts = [...this.productsRelated];
+                console.log(this.filteredProducts);
+              },
+            });
         }
 
         // ===== Brand =====
         if (type === 'brand') {
-          this._CategorieService.getProductsCategory(
-            '',
-            [],
-            [],
-            [],
-            [value],
-            [],
-            [],
-            [],
-            [],
-            'stock',
-            20,
-            1
-          ).subscribe({
-            next: (res) => {
-              this.productsRelated = res?.results;
-              this.filteredProducts = [...this.productsRelated];
-            }
-          });
+          this._CategorieService
+            .getProductsCategory(
+              '',
+              [],
+              [],
+              [],
+              [value],
+              [],
+              [],
+              [],
+              [],
+              'stock',
+              10000,
+              1
+            )
+            .subscribe({
+              next: (res) => {
+                this.productsRelated = res?.results;
+                this.filteredProducts = [...this.productsRelated];
+                console.log(this.filteredProducts);
+              },
+            });
         }
-      }
+      },
     });
   }
 
   // Filters & Sorting Methods
-  toggleFiters:boolean = false
+  toggleFiters: boolean = false;
 
   toggleFilterSection(): void {
-    this.toggleFiters = !this.toggleFiters
-    if(!this.toggleFiters){
-      this.resetFilters()
+    this.toggleFiters = !this.toggleFiters;
+    if (!this.toggleFiters) {
+      this.resetFilters();
     }
   }
 
@@ -211,9 +249,7 @@ export class ProductsPage implements OnInit {
   }
 
   sortProducts(): void {
-
     switch (this.selectedSort) {
-
       case 'priceAsc':
         this.filteredProducts.sort((a, b) => a.price - b.price);
         break;
@@ -235,19 +271,15 @@ export class ProductsPage implements OnInit {
   }
 
   updateView(): void {
-
-    this.filteredProducts = this.productsRelated.filter(product => {
-
-      const name =
-        (product?.name || product?.meta_title || '').toLowerCase();
+    this.filteredProducts = this.productsRelated.filter((product) => {
+      const name = (product?.name || product?.meta_title || '').toLowerCase();
 
       const searchMatch =
-        !this.searchTerm ||
-        name.includes(this.searchTerm.toLowerCase());
+        !this.searchTerm || name.includes(this.searchTerm.toLowerCase());
 
-        const priceMatch =
-          product.price >= this.priceRange.lower &&
-          product.price <= this.priceRange.upper;
+      const priceMatch =
+        product.price >= this.priceRange.lower &&
+        product.price <= this.priceRange.upper;
 
       const ratingMatch =
         this.minRating === null ||
@@ -271,19 +303,17 @@ export class ProductsPage implements OnInit {
   }
 
   resetFilters(): void {
-
     this.searchBar.value = ''; // 👈 ده المهم
     this.searchTerm = '';
     this.selectedSort = '';
 
     this.priceRange = {
       lower: 0,
-      upper: 200000
+      upper: 200000,
     };
 
     this.minRating = null;
 
     this.updateView();
   }
-
 }

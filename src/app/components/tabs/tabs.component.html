@@ -1,50 +1,57 @@
-  <div class="tabs fixed-bottom w-100">
+<div class="tabs">
+  <!-- Background -->
+  <div class="bg-tabs">
+    <img
+      [src]="
+        _ThemeService.isDark()
+          ? 'assets/images/tabs/tabs-background-black.png'
+          : 'assets/images/tabs/tabs-background-white.png'
+      "
+      alt="XPRS Tabs Background"
+      class="rounded-top-4"
+    />
+  </div>
 
-      <!-- Background -->
-      <div class="bg-tabs">
+  <!-- Tabs -->
+  <ul class="tab-list list-unstyled mb-0">
+    <li class="tab-item" routerLink="/home">
+      <i class="fa-solid fa-compass"></i>
+      <span>Discover</span>
+    </li>
+
+    <li class="tab-item" routerLink="/categories">
+      <i class="fa-solid fa-layer-group"></i>
+      <span>Categories</span>
+    </li>
+
+    <!-- Center Button -->
+    <li class="tab-item center-tab" routerLink="/search">
+      <div
+        class="center-icon"
+        [ngStyle]="{
+          background: _ThemeService.isDark() ? '#000' : '#F8F8F8'
+        }"
+      >
         <img
-          [src]="_ThemeService.isDark() ? 'assets/images/tabs/tabs-background-black.png' : 'assets/images/tabs/tabs-background-white.png'"
+          [src]="
+            _ThemeService.isDark()
+              ? 'assets/images/tabs/brands_active_dark.svg'
+              : 'assets/images/tabs/brands_active_light.svg'
+          "
           alt="XPRS Logo"
           class="rounded-top-4"
-        >
+        />
       </div>
+    </li>
 
-      <!-- Tabs -->
-      <ul class="tab-list list-unstyled mb-0">
+    <li class="tab-item" routerLink="/notifications">
+      <i class="fa-regular fa-bell"></i>
+      <span>Notifications</span>
+    </li>
 
-        <li class="tab-item" routerLink="/home">
-          <i class="fa-solid fa-compass"></i>
-          <span>Discover</span>
-        </li>
-
-        <li class="tab-item" routerLink="/categories">
-          <i class="fa-solid fa-layer-group"></i>
-          <span>Categories</span>
-        </li>
-
-        <!-- Center Button -->
-        <li class="tab-item center-tab" routerLink="/search">
-          <div class="center-icon" [ngStyle]="{
-            'background' : _ThemeService.isDark() ? '#000' : '#F8F8F8'
-          }">
-            <img
-              [src]="_ThemeService.isDark() ? 'assets/images/tabs/brands_active_dark.svg' : 'assets/images/tabs/brands_active_light.svg'"
-              alt="XPRS Logo"
-              class="rounded-top-4"
-            >
-          </div>
-        </li>
-
-        <li class="tab-item" routerLink="/notifications">
-          <i class="fa-regular fa-bell"></i>
-          <span>Notifications</span>
-        </li>
-
-        <li class="tab-item" routerLink="/profile">
-          <i class="fa-regular fa-user"></i>
-          <span>Profile</span>
-        </li>
-
-      </ul>
-
-    </div>
+    <li class="tab-item" [routerLink]="token() ? '/profile' : '/login'">
+      <i class="fa-regular fa-user"></i>
+      <span>Profile</span>
+    </li>
+  </ul>
+</div>

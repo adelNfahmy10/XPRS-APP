@@ -1,54 +1,166 @@
-<!-- <ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>login</ion-title>
-  </ion-toolbar>
-</ion-header> -->
-
-<ion-content [fullscreen]="true">
-    <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
-    <ion-refresher-content
-      pullingIcon="arrow-down"
-      refreshingSpinner="circles">
+<ion-content [fullscreen]="true" class="login-content">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content pullingIcon="arrow-down" refreshingSpinner="circles">
     </ion-refresher-content>
   </ion-refresher>
 
-  <section class="login p-3">
-    <div class="login-image text-center">
+  <section class="login">
+    <!-- Logo -->
+    <div class="login-image">
       <img
         loading="lazy"
-        [src]="_ThemeService.isDark() ? 'assets/images/menubar-image/logo-dark-mode.png' : 'assets/images/menubar-image/logo-light-mode.png'"
-        alt="xprs"
+        [src]="_ThemeService.isDark()
+          ? 'assets/images/menubar-image/logo-dark-mode.png'
+          : 'assets/images/menubar-image/logo-light-mode.png'"
+        alt="XPRS"
         class="logo-img"
-      >
+      />
     </div>
 
-    <div class="login-title text-center">
-      <h2>Welcome  back!</h2>
-      <p>Log in to continue</p>
+    <!-- Heading -->
+    <div class="login-title">
+      <span class="login-eyebrow">WELCOME TO XPRS</span>
+      <h2>Welcome back!</h2>
+      <p>Log in to continue your shopping journey.</p>
     </div>
 
+    <!-- Form -->
     <div class="login-form">
-      <form class="d-flex flex-column gap-3" [formGroup]="loginForm" (ngSubmit)="submitLogin()">
-        <div>
-          <label class="form-label" for="email">Email</label>
-          <input class="form-control bg-transparent text-white" type="email" name="email" id="email" formControlName="username">
+      <form
+        class="d-flex flex-column gap-3"
+        [formGroup]="loginForm"
+        (ngSubmit)="submitLogin()"
+        novalidate
+      >
+        <!-- Email -->
+        <div class="form-field">
+          <label class="form-label" for="email">Email Address</label>
+
+          <div
+            class="input-wrapper"
+            [class.has-error]="
+              loginForm.get('username')?.touched &&
+              loginForm.get('username')?.invalid
+            "
+            [class.has-success]="
+              loginForm.get('username')?.touched &&
+              loginForm.get('username')?.valid
+            "
+          >
+            <i class="fa-regular fa-envelope"></i>
+
+            <input
+              class="form-control"
+              type="email"
+              name="email"
+              id="email"
+              placeholder="Enter your email"
+              formControlName="username"
+              autocomplete="email"
+            />
+          </div>
+
+          @if ( loginForm.get('username')?.touched &&
+          loginForm.get('username')?.hasError('required') ) {
+          <small class="validation-error">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            Email address is required.
+          </small>
+          } @else if ( loginForm.get('username')?.touched &&
+          loginForm.get('username')?.hasError('email') ) {
+          <small class="validation-error">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            Please enter a valid email address.
+          </small>
+          }
         </div>
 
-        <div>
+        <!-- Password -->
+        <div class="form-field">
           <label class="form-label" for="password">Password</label>
-          <input class="form-control bg-transparent text-white" type="password" name="password" id="password" formControlName="password">
+
+          <div
+            class="input-wrapper"
+            [class.has-error]="
+              loginForm.get('password')?.touched &&
+              loginForm.get('password')?.invalid
+            "
+            [class.has-success]="
+              loginForm.get('password')?.touched &&
+              loginForm.get('password')?.valid
+            "
+          >
+            <i class="fa-solid fa-lock"></i>
+
+            <input
+              class="form-control password-input"
+              [type]="showPassword ? 'text' : 'password'"
+              name="password"
+              id="password"
+              placeholder="Enter your password"
+              formControlName="password"
+              autocomplete="current-password"
+            />
+
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="showPassword = !showPassword"
+              [attr.aria-label]="
+                showPassword ? 'Hide password' : 'Show password'
+              "
+            >
+              <i
+                [class]="showPassword
+                  ? 'fa-regular fa-eye-slash'
+                  : 'fa-regular fa-eye'"
+              ></i>
+            </button>
+          </div>
+
+          @if ( loginForm.get('password')?.touched &&
+          loginForm.get('password')?.hasError('required') ) {
+          <small class="validation-error">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            Password is required.
+          </small>
+          }
         </div>
 
-        <div>
-          <button class="btn main-bg w-100 rounded-5 text-white" [disabled]="loginForm.invalid">Log In</button>
-        </div>
+        <!-- Submit -->
+        <button
+          type="submit"
+          class="login-submit"
+          [disabled]="loginForm.invalid || isLoading"
+        >
+          @if (isLoading) {
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          <span>Logging in...</span>
+          } @else {
+          <span>Log In</span>
+          <i class="fa-solid fa-arrow-right"></i>
+          }
+        </button>
       </form>
     </div>
 
-    <div class="login-footer text-center mt-3">
-      <p class="m-0">Don't have an account? <span class="main-color" routerLink="/register">Sign Up</span></p>
-      <p class="m-0">Contiune as a <span class="main-color" routerLink="/home">Guest</span></p>
-    </div>
+    <!-- Footer -->
+    <div class="login-footer">
+      <p>
+        Don't have an account?
+        <span routerLink="/register">Sign Up</span>
+      </p>
 
+      <div class="guest-divider">
+        <span></span>
+        <small>OR</small>
+        <span></span>
+      </div>
+
+      <p class="guest-text">
+        Just exploring?
+        <span routerLink="/home">Continue as Guest</span>
+      </p>
+    </div>
   </section>
 </ion-content>

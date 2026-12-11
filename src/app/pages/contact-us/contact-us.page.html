@@ -1,59 +1,200 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/home"></ion-back-button>
+      <ion-back-button
+        class="custom-back-button"
+        text=""
+        icon="chevron-back-outline"
+        defaultHref="/home"
+      >
+      </ion-back-button>
     </ion-buttons>
-    <ion-title class="text-center me-5">Contact Us</ion-title>
+
+    <ion-title class="text-center">Contact Us</ion-title>
+
+    <ion-buttons slot="end">
+      <div class="d-flex align-items-center gap-2">
+        <div class="search-bar" routerLink="/search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <div routerLink="/cart" class="cart-bar position-relative text-center">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <app-cart-bar></app-cart-bar>
+        </div>
+      </div>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-    <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
-    <ion-refresher-content
-      pullingIcon="arrow-down"
-      refreshingSpinner="circles">
+<ion-content [fullscreen]="true" class="contact-page">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content pullingIcon="arrow-down" refreshingSpinner="circles">
     </ion-refresher-content>
   </ion-refresher>
 
-  <div class="contact-us p-3">
-    <div class="contact-title">
-      <h3>Get In Touch</h3>
+  <section class="contact-container">
+    <!-- Header -->
+    <div class="contact-heading">
+      <span class="section-eyebrow">WE'RE HERE TO HELP</span>
+      <h1>Get In Touch</h1>
+      <p>Have a question or need assistance? We'd love to hear from you.</p>
     </div>
 
-    <div class="contact-text">
-      <p>
-        <span class="main-color" routerLink="/store-locator">Locate the store nearest to you</span> or fill the form below and we'll get back to you.
-      </p>
+    <!-- Store Locator -->
+    <div class="store-locator-card">
+      <div class="locator-icon">
+        <i class="fa-solid fa-location-dot"></i>
+      </div>
+
+      <div class="locator-content">
+        <h3>Visit Our Store</h3>
+        <p>Find the store nearest to you.</p>
+
+        <a routerLink="/store-locator">
+          Locate a Store
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
     </div>
 
-    <div class="contact-form">
-      <form class="d-flex flex-column gap-3" [formGroup]="contactUsForm" (ngSubmit)="submitContactUs()">
-        <div class="name">
-          <label class="mb-2" for="name">Name</label>
-          <input formControlName="name" class="form-control bg-transparent border-white" type="text" name="name" id="name">
+    <!-- Contact Form -->
+    <div class="contact-form-card">
+      <div class="form-heading">
+        <h2>Send Us a Message</h2>
+        <p>Fill in your details and our team will get back to you.</p>
+      </div>
+
+      <form
+        [formGroup]="contactUsForm"
+        (ngSubmit)="submitContactUs()"
+        novalidate
+      >
+        <!-- Name -->
+        <div class="form-field">
+          <label for="name">Full Name</label>
+
+          <div
+            class="input-wrapper"
+            [class.invalid]="contactUsForm.get('name')?.touched && contactUsForm.get('name')?.invalid"
+          >
+            <i class="fa-regular fa-user"></i>
+
+            <input
+              formControlName="name"
+              type="text"
+              id="name"
+              placeholder="Enter your full name"
+              autocomplete="name"
+            />
+          </div>
+
+          @if (contactUsForm.get('name')?.touched &&
+          contactUsForm.get('name')?.invalid) {
+          <small class="field-error"> Please enter your name. </small>
+          }
         </div>
 
-        <div class="email">
-          <label class="mb-2" for="email">Email</label>
-          <input formControlName="email" class="form-control bg-transparent border-white" type="email" name="email" id="email">
+        <!-- Email -->
+        <div class="form-field">
+          <label for="email">Email Address</label>
+
+          <div
+            class="input-wrapper"
+            [class.invalid]="contactUsForm.get('email')?.touched && contactUsForm.get('email')?.invalid"
+          >
+            <i class="fa-regular fa-envelope"></i>
+
+            <input
+              formControlName="email"
+              type="email"
+              id="email"
+              placeholder="Enter your email address"
+              autocomplete="email"
+            />
+          </div>
+
+          @if (contactUsForm.get('email')?.touched &&
+          contactUsForm.get('email')?.invalid) {
+          <small class="field-error">
+            @if (contactUsForm.get('email')?.hasError('required')) { Email
+            address is required. } @else if
+            (contactUsForm.get('email')?.hasError('email')) { Please enter a
+            valid email address. }
+          </small>
+          }
         </div>
 
-        <div class="phone">
-          <label class="mb-2" for="phone">Phone Number</label>
-          <input formControlName="phone_number" class="form-control bg-transparent border-white" type="tel" name="phone" id="phone">
+        <!-- Phone -->
+        <div class="form-field">
+          <label for="phone">Phone Number</label>
+
+          <div
+            class="input-wrapper"
+            [class.invalid]="contactUsForm.get('phone_number')?.touched && contactUsForm.get('phone_number')?.invalid"
+          >
+            <i class="fa-solid fa-phone"></i>
+
+            <input
+              formControlName="phone_number"
+              type="tel"
+              id="phone"
+              placeholder="Enter your phone number"
+              autocomplete="tel"
+            />
+          </div>
+
+          @if (contactUsForm.get('phone_number')?.touched &&
+          contactUsForm.get('phone_number')?.invalid) {
+          <small class="field-error"> Please enter your phone number. </small>
+          }
         </div>
 
-        <div class="message">
-          <label class="mb-2" for="message">Your Message</label>
-          <textarea formControlName="text" class="form-control bg-transparent border-white" name="message" id="message"></textarea>
+        <!-- Message -->
+        <div class="form-field">
+          <label for="message">Your Message</label>
+
+          <div
+            class="input-wrapper textarea-wrapper"
+            [class.invalid]="contactUsForm.get('text')?.touched && contactUsForm.get('text')?.invalid"
+          >
+            <i class="fa-regular fa-message"></i>
+
+            <textarea
+              formControlName="text"
+              id="message"
+              rows="5"
+              placeholder="Tell us how we can help you..."
+            ></textarea>
+          </div>
+
+          @if (contactUsForm.get('text')?.touched &&
+          contactUsForm.get('text')?.invalid) {
+          <small class="field-error"> Please enter your message. </small>
+          }
         </div>
 
-        <div class="sumbit text-center">
-          <button class="btn btn-submit text-white rounded-4" [disabled]="contactUsForm.invalid">SEND A MESSAGE</button>
-        </div>
+        <!-- Submit -->
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="contactUsForm.invalid || isSubmitting()"
+        >
+          @if (isSubmitting()) {
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          <span>SENDING...</span>
+          } @else {
+          <span>SEND MESSAGE</span>
+          <i class="fa-solid fa-arrow-right"></i>
+          }
+        </button>
       </form>
     </div>
 
-
-  </div>
+    <!-- Footer -->
+    <div class="contact-footer">
+      <i class="fa-regular fa-clock"></i>
+      <span>We'll get back to you as soon as possible.</span>
+    </div>
+  </section>
 </ion-content>

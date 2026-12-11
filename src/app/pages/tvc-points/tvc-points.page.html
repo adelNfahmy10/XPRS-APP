@@ -1,119 +1,264 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
+    @if(!token()) {
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/home"></ion-back-button>
+      <ion-menu-button class="custom-menu-button">
+        <i class="fa-solid fa-bars-staggered"></i>
+      </ion-menu-button>
     </ion-buttons>
+    } @else {
+    <ion-buttons slot="start">
+      <ion-back-button
+        class="custom-back-button"
+        text=""
+        icon="chevron-back-outline"
+        defaultHref="/home"
+      >
+      </ion-back-button>
+    </ion-buttons>
+    }
 
-    <ion-title>
-      <div class="image-auth py-3 text-center me-5">
-        <img
-          loading="lazy"
-          [src]="_ThemeService.isDark() ? 'assets/icon/TVC-logo-dark.png' : 'assets/icon/TVC-logo-light.png'"
-          alt="TVC"
-          class="auth-logo-img"
-        >
+    <ion-title class="text-center">Profile</ion-title>
+
+    <ion-buttons slot="end">
+      <div class="d-flex align-items-center gap-2">
+        <div class="search-bar" routerLink="/search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <div routerLink="/cart" class="cart-bar position-relative text-center">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <app-cart-bar></app-cart-bar>
+        </div>
       </div>
-    </ion-title>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" class="points-content">
   <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
-    <ion-refresher-content
-      pullingIcon="arrow-down"
-      refreshingSpinner="circles">
+    <ion-refresher-content pullingIcon="arrow-down" refreshingSpinner="circles">
     </ion-refresher-content>
   </ion-refresher>
 
-  @if(data && points){
-    <div class="points-container">
-
-      <!-- Header Card -->
-      <div class="points-card">
-
-        <div class="card-header">
-
-          <div class="user-info">
-            <div class="avatar">
-              <ion-icon name="person-outline"></ion-icon>
-            </div>
-
-            <div>
-              <h2>{{ data?.firstname }} {{ data?.lastname }}</h2>
-              <p>Loyalty Member</p>
-            </div>
-          </div>
-
-          <ion-icon class="star" name="star"></ion-icon>
-
-        </div>
-
-        <div class="total-points">
-
-          <small>Total Points</small>
-
-          <h1>{{ points?.TotalPoints | number }}</h1>
-
-          <span>
-            ≈ {{ (points?.TotalPoints / 100) | number:'1.0-2' }} EGP
-          </span>
-
-        </div>
-
-      </div>
-
-      <!-- Stats -->
-
-      <div class="stats-grid">
-
-        <div class="stat-card">
-          <ion-icon name="wallet-outline"></ion-icon>
-
-          <h4>Current Balance</h4>
-
-          <span>{{ points?.CurrentBalance | number }} Pts</span>
-        </div>
-
-        <div class="stat-card">
-          <ion-icon name="cash-outline"></ion-icon>
-
-          <h4>Redeemed</h4>
-
-          <span>{{ points?.RedeemedPoints | number }} Pts</span>
-        </div>
-
-        <div class="stat-card">
-          <ion-icon name="shield-checkmark-outline"></ion-icon>
-
-          <h4>Valid Balance</h4>
-
-          <span>{{ points?.CurrentValidBalance | number }} Pts</span>
-        </div>
-
-        <div class="stat-card">
-          <ion-icon name="hourglass-outline"></ion-icon>
-
-          <h4>Pending</h4>
-
-          <span>{{ points?.CurrentPendingBalance | number }} Pts</span>
-        </div>
-
-      </div>
-
+  <!-- No Token -->
+  @if (!token()) {
+  <section class="empty-state">
+    <div class="empty-icon">
+      <ion-icon name="gift-outline"></ion-icon>
     </div>
-  } @else {
-    <div class="empty-state">
 
-      <ion-icon name="card-outline"></ion-icon>
+    <span class="section-eyebrow">TVC REWARDS</span>
 
-      <h2>No Loyalty Account</h2>
+    <h2>No Loyalty Account</h2>
 
-      <p>
-        You don't have a TVC Points account linked to your profile, Please <span class="main-color fw-bold" routerLink="/login">Login</span>
-      </p>
+    <p>
+      You don't have a TVC Points account linked to your profile. Please
+      <span routerLink="/login">Login</span>
+      to access your rewards.
+    </p>
 
-    </div>
+    <button type="button" class="empty-action" routerLink="/login">
+      Login to Your Account
+      <ion-icon name="arrow-forward-outline"></ion-icon>
+    </button>
+  </section>
   }
 
+  <!-- Loading -->
+  @else if (isLoading) {
+  <section class="points-loading">
+    <div class="loading-icon">
+      <ion-icon name="star-outline"></ion-icon>
+    </div>
 
+    <ion-spinner name="crescent"></ion-spinner>
+
+    <p>Loading your loyalty points...</p>
+  </section>
+  }
+
+  <!-- Points Dashboard -->
+  @else if (data && points && loadError) {
+  <section class="points-container">
+    <!-- Page Heading -->
+    <div class="page-heading">
+      <div>
+        <span class="section-eyebrow">TVC REWARDS</span>
+        <h1>My Points</h1>
+        <p>Your rewards, all in one place.</p>
+      </div>
+
+      <div class="heading-icon">
+        <ion-icon name="gift-outline"></ion-icon>
+      </div>
+    </div>
+
+    <!-- Main Points Card -->
+    <div class="points-card">
+      <div class="points-card-top">
+        <div class="member-info">
+          <div class="avatar">
+            <ion-icon name="person-outline"></ion-icon>
+          </div>
+
+          <div class="member-details">
+            <span class="member-label">LOYALTY MEMBER</span>
+            <h2>{{ data?.firstname }} {{ data?.lastname }}</h2>
+          </div>
+        </div>
+
+        <div class="star-badge">
+          <ion-icon name="star"></ion-icon>
+        </div>
+      </div>
+
+      <div class="points-divider"></div>
+
+      <div class="total-points">
+        <span class="points-label">TOTAL POINTS</span>
+
+        <div class="points-value">
+          <h2>{{ points?.TotalPoints | number }}</h2>
+          <span>PTS</span>
+        </div>
+
+        <div class="points-equivalent">
+          <ion-icon name="wallet-outline"></ion-icon>
+
+          <span>
+            Equivalent to
+            <strong>
+              {{ (points?.TotalPoints / 100) | number:'1.0-2' }} EGP
+            </strong>
+          </span>
+        </div>
+      </div>
+
+      <div class="points-card-decoration decoration-one"></div>
+      <div class="points-card-decoration decoration-two"></div>
+    </div>
+
+    <!-- Balance Overview -->
+    <div class="balance-heading">
+      <div>
+        <span class="section-eyebrow">YOUR ACCOUNT</span>
+        <h3>Points Overview</h3>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <!-- Current Balance -->
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon balance-icon">
+            <ion-icon name="wallet-outline"></ion-icon>
+          </div>
+
+          <span class="stat-indicator"></span>
+        </div>
+
+        <p>Current Balance</p>
+        <h4>{{ points?.CurrentBalance | number }}</h4>
+        <span class="stat-unit">POINTS</span>
+      </div>
+
+      <!-- Redeemed -->
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon redeemed-icon">
+            <ion-icon name="cash-outline"></ion-icon>
+          </div>
+        </div>
+
+        <p>Redeemed</p>
+        <h4>{{ points?.RedeemedPoints | number }}</h4>
+        <span class="stat-unit">POINTS</span>
+      </div>
+
+      <!-- Valid Balance -->
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon valid-icon">
+            <ion-icon name="shield-checkmark-outline"></ion-icon>
+          </div>
+        </div>
+
+        <p>Valid Balance</p>
+        <h4>{{ points?.CurrentValidBalance | number }}</h4>
+        <span class="stat-unit">POINTS</span>
+      </div>
+
+      <!-- Pending -->
+      <div class="stat-card">
+        <div class="stat-top">
+          <div class="stat-icon pending-icon">
+            <ion-icon name="hourglass-outline"></ion-icon>
+          </div>
+        </div>
+
+        <p>Pending</p>
+        <h4>{{ points?.CurrentPendingBalance | number }}</h4>
+        <span class="stat-unit">POINTS</span>
+      </div>
+    </div>
+
+    <!-- Info Note -->
+    <div class="points-note">
+      <div class="note-icon">
+        <ion-icon name="information-circle-outline"></ion-icon>
+      </div>
+
+      <p>
+        Keep shopping with TVC and enjoy more rewards with your loyalty points.
+      </p>
+    </div>
+  </section>
+  }
+
+  <!-- Error State -->
+  <!-- @else if (loadError) {
+  <section class="empty-state">
+    <div class="empty-icon">
+      <ion-icon name="cloud-offline-outline"></ion-icon>
+    </div>
+
+    <span class="section-eyebrow">TVC REWARDS</span>
+
+    <h2>Unable to Load Points</h2>
+
+    <p>
+      Something went wrong while loading your loyalty information. Please try
+      again.
+    </p>
+
+    <button type="button" class="empty-action" (click)="getInfo()">
+      Try Again
+      <ion-icon name="refresh-outline"></ion-icon>
+    </button>
+  </section>
+  } -->
+
+  <!-- No Points Data -->
+  @else {
+  <section class="empty-state">
+    <div class="empty-icon">
+      <ion-icon name="gift-outline"></ion-icon>
+    </div>
+
+    <span class="section-eyebrow">TVC REWARDS</span>
+
+    <h2>No Points Available</h2>
+
+    <p>
+      We couldn't find loyalty points linked to your account. Please try again
+      later.
+    </p>
+
+    <button type="button" class="empty-action" (click)="getInfo()">
+      Try Again
+      <ion-icon name="refresh-outline"></ion-icon>
+    </button>
+  </section>
+  }
 </ion-content>

@@ -1,52 +1,91 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonButtons, IonBackButton, IonRefresher, IonRefresherContent } from '@ionic/angular/standalone';
+
+import {
+  IonContent,
+  IonRefresher,
+  IonRefresherContent,
+  IonHeader,
+  IonButtons,
+  IonToolbar,
+  IonBackButton,
+  IonTitle,
+} from '@ionic/angular/standalone';
+
+import { finalize } from 'rxjs';
+import { ToastrService } from 'ngx-toastr';
+
 import { DeliveryService } from 'src/core/services/delivery/delivery-service';
 import { ThemeService } from 'src/core/services/theme/theme-service';
+import { CartBarComponent } from 'src/app/components/cart-bar/cart-bar.component';
 
 @Component({
   selector: 'app-privacy',
   templateUrl: './privacy.page.html',
   styleUrls: ['./privacy.page.scss'],
   standalone: true,
-  imports: [IonRefresherContent, IonRefresher, IonBackButton, IonButtons, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule ]
+  imports: [
+    IonTitle,
+    IonBackButton,
+    IonToolbar,
+    IonButtons,
+    IonHeader,
+    CommonModule,
+    IonContent,
+    IonRefresher,
+    IonRefresherContent,
+    CartBarComponent
+],
 })
 export class PrivacyPage implements OnInit {
-  private readonly _DeliveryService = inject(DeliveryService)
-  readonly _ThemeService = inject(ThemeService)
+  private readonly _DeliveryService = inject(DeliveryService);
+  private readonly _ToastrService = inject(ToastrService);
 
-  deliveryContent:any[] = []
+  readonly _ThemeService = inject(ThemeService);
 
-  ngOnInit() {
-    this.getDeliveryContent()
+  deliveryContent: any[] = [];
+  isLoading = signal(false);
+
+  ngOnInit(): void {
+    this.getDeliveryContent();
   }
 
-  handleRefresh(event: any) {
-    this._DeliveryService.shippingPgae().subscribe({
-      next:(res)=>{
-        this.deliveryContent = res
-        event.target.complete();
-      },
-      error: () => {
-        event.target.complete();
-      }
-    })
+  // Refresh Content
+  handleRefresh(event: any): void {
+    this.loadDeliveryContent(event);
   }
 
+  // Get Delivery Content
+  getDeliveryContent(): void {
+    if (this.isLoading()) return;
 
-  getDeliveryContent():void{
-    this._DeliveryService.shippingPgae().subscribe({
-      next:(res)=>{
-        this.deliveryContent = res
-      }
-    })
+    this.loadDeliveryContent();
   }
 
-  // Change Themes (Dark | Light) Mode
-  changeTheme() {
-    this._ThemeService.enableDarkMode(
-      !this._ThemeService.isDark()
-    );
+  private loadDeliveryContent(event?: any): void {
+    this.isLoading.set(true);
+
+    this._DeliveryService
+      .shippingPgae()
+      .pipe(
+        finalize(() => {
+          this.isLoading.set(false);
+          event?.target?.complete();
+        })
+      )
+      .subscribe({
+        next: (res) => {
+          this.deliveryContent = Array.isArray(res) ? res : [];
+        },
+
+        error: (err) => {
+          console.error('Get Delivery Content Error:', err);
+
+          this._ToastrService.error(
+            'Unable to load shipping information. Please try again.',
+            'Something Went Wrong'
+          );
+        },
+      });
   }
 }

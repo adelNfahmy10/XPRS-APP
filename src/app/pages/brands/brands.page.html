@@ -1,33 +1,107 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/home"></ion-back-button>
+      <ion-back-button
+        class="custom-back-button"
+        text=""
+        icon="chevron-back-outline"
+        defaultHref="/home"
+      >
+      </ion-back-button>
     </ion-buttons>
-    <ion-title class="text-center me-5">Brands</ion-title>
+
+    <ion-title class="text-center">Brands</ion-title>
+
+    <ion-buttons slot="end">
+      <div class="d-flex align-items-center gap-2">
+        <div class="search-bar" routerLink="/search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <div routerLink="/cart" class="cart-bar position-relative text-center">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <app-cart-bar></app-cart-bar>
+        </div>
+      </div>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-    <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
-    <ion-refresher-content
-      pullingIcon="arrow-down"
-      refreshingSpinner="circles">
+<ion-content [fullscreen]="true" class="brands-content">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content pullingIcon="arrow-down" refreshingSpinner="circles">
     </ion-refresher-content>
   </ion-refresher>
 
-  <div class="row g-3">
-    @for (brand of allBrands; track $index) {
-      <div class="col-4">
-        <div class="brand pt-3 pb-3 mx-3" [routerLink]="'/products/brand/' + brand.seo_slug">
-          <div class="brand-image d-flex justify-content-center align-items-center rounded">
-            <img loading="lazy" class="rounded" [src]="brand.picture || 'assets/icon/xprs_spinner.gif'" [alt]="brand.name">
-          </div>
+  <section class="brands-page">
+    <!-- Heading -->
+    <div class="brands-heading">
+      <div>
+        <span class="section-eyebrow">EXPLORE XPRS</span>
+        <h1>Our Brands</h1>
+        <p>Discover your favorite brands and explore their collections.</p>
+      </div>
 
-          <div class="brand-content text-center">
-            <h5 class="mb-0">{{ brand.name }}</h5>
+      <div class="brands-heading-icon">
+        <i class="fa-solid fa-tags"></i>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    @if (isLoading) {
+    <div class="brands-loading">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Loading brands...</p>
+    </div>
+    }
+
+    <!-- Brands -->
+    @else if (allBrands.length) {
+    <div class="brands-grid">
+      @for (brand of allBrands; track brand.id || brand.seo_slug || brand.name)
+      {
+      <div
+        class="brand-card"
+        [routerLink]="'/products/brand/' + brand.seo_slug"
+      >
+        <div class="brand-image">
+          @if (brand.hasImage) {
+          <img
+            loading="lazy"
+            [src]="brand.picture"
+            [alt]="brand.name"
+            (error)="onImageError(brand)"
+          />
+          } @else {
+          <div class="brand-placeholder">
+            <i class="fa-solid fa-tag"></i>
           </div>
+          }
+        </div>
+
+        <div class="brand-content">
+          <h5>{{ brand.name }}</h5>
+
+          <span class="brand-explore">
+            Explore
+            <i class="fa-solid fa-arrow-right"></i>
+          </span>
         </div>
       </div>
+      }
+    </div>
     }
-  </div>
+
+    <!-- Empty -->
+    @else {
+    <div class="brands-empty">
+      <div class="empty-icon">
+        <i class="fa-solid fa-tags"></i>
+      </div>
+
+      <h3>No Brands Available</h3>
+      <p>There are no brands to display right now.</p>
+    </div>
+    }
+  </section>
 </ion-content>

@@ -1,6 +1,7 @@
 import { NgStyle } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CartService } from 'src/core/services/cart/cart-service';
 import { ThemeService } from 'src/core/services/theme/theme-service';
 
 @Component({
@@ -11,6 +12,10 @@ import { ThemeService } from 'src/core/services/theme/theme-service';
 })
 export class TabsComponent {
   readonly _ThemeService = inject(ThemeService)
+  private readonly _CartService = inject(CartService)
+
+  token = this._CartService.token
+
 
   // Change Themes (Dark | Light) Mode
   changeTheme() {

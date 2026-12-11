@@ -1,85 +1,170 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/home"></ion-back-button>
+      <ion-back-button
+        class="custom-back-button"
+        text=""
+        icon="chevron-back-outline"
+        defaultHref="/home"
+      >
+      </ion-back-button>
     </ion-buttons>
-    <ion-title>My Favorites</ion-title>
+
+    <ion-title class="text-center">My Favorites</ion-title>
+
+    <ion-buttons slot="end">
+      <div class="d-flex align-items-center gap-2">
+        <div class="search-bar" routerLink="/search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <div routerLink="/cart" class="cart-bar position-relative text-center">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <app-cart-bar></app-cart-bar>
+        </div>
+      </div>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-    <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
-    <ion-refresher-content
-      pullingIcon="arrow-down"
-      refreshingSpinner="circles">
+<ion-content [fullscreen]="true" class="favorites-content">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content pullingIcon="arrow-down" refreshingSpinner="circles">
     </ion-refresher-content>
   </ion-refresher>
 
-  <div class="row g-3 p-3">
-    @for (item of favoritesItemes(); track $index) {
-      <div class="col-6">
-        <div class="offer-silde rounded-4">
+  <section class="favorites-page">
+    <!-- Page Heading -->
+    <div class="favorites-heading">
+      <div>
+        <span class="section-eyebrow">YOUR COLLECTION</span>
+        <h1>My Favorites</h1>
+        <p>Your favorite products, all in one place.</p>
+      </div>
 
-          <div class="card-image position-relative">
-            <img loading="lazy"[src]="item?.picture1 || 'assets/icon/xprs_spinner.gif'" [alt]="item?.picture1_alt" class="offer-img rounded-0 cr" [routerLink]="'/product/' + item.id"/>
+      <div class="favorites-heading-icon">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+    </div>
 
-            <span class="icon-option position-absolute d-flex flex-column gap-1 top-0 start-0 p-1">
-                <i
-                  (click)="addToFavorite(item)"
-                  class="ms-1"
-                  [ngClass]="
-                    isFavorite(item)
-                      ? 'fa-solid fa-heart main-color'
-                      : 'fa-regular fa-heart main-color'
-                  "
-                ></i>
-            </span>
+    <!-- Favorites Count -->
+    @if (favoritesItems().length) {
+    <div class="favorites-summary">
+      <div class="summary-icon">
+        <i class="fa-solid fa-heart"></i>
+      </div>
 
-            <span class="stock-msg position-absolute top-0 end-0 p-1">
-              @if(item?.availability != 'In Stock'){
-                <span class="badge bg-danger text-white fs-13">
-                  Sold Out
-                </span>
-              } @else{
-                <span class="badge main-bg text-white fs-13">
-                  In Stock
-                </span>
-              }
-            </span>
+      <div>
+        <strong>{{ favoritesItems().length }} Saved Items</strong>
+        <span>Ready whenever you are.</span>
+      </div>
+    </div>
 
-            <span class="main-color fade-fave" [ngClass]="{'animate-fade': showFadeAnimation(item)}">
-              <i class="fa-solid fa-heart main-color"></i>
-            </span>
-          </div>
+    <!-- Products Grid -->
+    <div class="favorites-grid">
+      @for (item of favoritesItems(); track item.id) {
+      <article class="favorite-card">
+        <!-- Product Image -->
+        <div class="favorite-image-wrapper">
+          <img
+            loading="lazy"
+            [src]="item?.picture1 || 'assets/icon/xprs_spinner.gif'"
+            [alt]="item?.picture1_alt || item?.name || 'Product image'"
+            class="favorite-image"
+            (error)="onImageError($event)"
+            [routerLink]="'/product/' + item.id"
+          />
 
-          <div class="p-2" [routerLink]="'/product/' + item.id">
-            <h6 class="m-0 product-title">{{ item.name.slice(0,30) }}...</h6>
-          </div>
+          <!-- Favorite Button -->
+          <button
+            type="button"
+            class="favorite-action"
+            aria-label="Remove from favorites"
+            (click)="addToFavorite(item)"
+          >
+            <i class="fa-solid fa-heart"></i>
+          </button>
 
-          <div class="d-flex justify-content-between align-items-center p-2 pt-0" >
-            <p class="m-0 p-0 main-color price">
-              {{ item.price | number }} EGP
-            </p>
-            @if (item?.availability == 'In Stock') {
-              <ion-button
-                fill="clear"
-                (click)="addToCart(item)"
-                class="btn-add"
+          <!-- Stock Status -->
+          <span
+            class="stock-badge"
+            [class.in-stock]="item?.availability === 'In Stock'"
+            [class.out-stock]="item?.availability !== 'In Stock'"
+          >
+            <span class="stock-dot"></span>
+
+            {{ item?.availability === 'In Stock' ? 'In Stock' : 'Sold Out' }}
+          </span>
+
+          <!-- Favorite Animation -->
+          <span
+            class="fade-fave"
+            [class.animate-fade]="showFadeAnimation(item)"
+          >
+            <i class="fa-solid fa-heart"></i>
+          </span>
+        </div>
+
+        <!-- Product Details -->
+        <div class="favorite-details">
+          <h3 class="product-title" [routerLink]="'/product/' + item.id">
+            {{ item?.name || 'Unnamed Product' }}
+          </h3>
+
+          <div class="favorite-card-footer">
+            <div class="product-price">
+              <span class="price-value"> {{ item?.price | number }} </span>
+              <span class="price-currency">EGP</span>
+            </div>
+
+            @if (item?.availability === 'In Stock') {
+            <button
+              type="button"
+              class="cart-action"
+              [class.added]="isCart(item)"
+              [attr.aria-label]="isCart(item) ? 'Remove from cart' : 'Add to cart'"
+              (click)="addToCart(item)"
+            >
+              <i
+                class="fa-solid"
+                [ngClass]="isCart(item)
+                        ? 'fa-cart-shopping'
+                        : 'fa-cart-arrow-down'"
               >
-                <i
-                  class="fa-solid"
-                  [ngClass]="{
-                    'fa-cart-shopping main-bg text-white': isCart(item),
-                    'fa-cart-arrow-down main-color': !isCart(item)
-                  }"
-                ></i>
-              </ion-button>
+              </i>
+            </button>
+            } @else {
+            <span class="unavailable-label">Unavailable</span>
             }
           </div>
         </div>
+      </article>
+      }
+    </div>
+
+    } @else {
+
+    <!-- Empty Favorites -->
+    <div class="favorites-empty">
+      <div class="empty-illustration">
+        <i class="fa-regular fa-heart"></i>
+        <span class="empty-plus">
+          <i class="fa-solid fa-plus"></i>
+        </span>
       </div>
-    } @empty {
-      <h5 class="text-center mt-4">There are no items yet!</h5>
+
+      <h2>Your Favorites Are Empty</h2>
+
+      <p>
+        You haven't saved any products yet. Explore our collection and add your
+        favorites here.
+      </p>
+
+      <button type="button" class="explore-button" routerLink="/home">
+        Explore Products
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
     }
-  </div>
+  </section>
 </ion-content>
