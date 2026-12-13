@@ -33,37 +33,49 @@
     </ion-refresher-content>
   </ion-refresher>
 
-  <section class="brands-page">
-    <!-- Heading -->
-    <div class="brands-heading">
+  <main class="brands-page">
+    <!-- SECTION TITLE -->
+    <div class="brands-section-heading">
       <div>
-        <span class="section-eyebrow">EXPLORE XPRS</span>
-        <h1>Our Brands</h1>
-        <p>Discover your favorite brands and explore their collections.</p>
+        <h2>Explore All Brands</h2>
+        <p>Find your favorites</p>
       </div>
 
-      <div class="brands-heading-icon">
-        <i class="fa-solid fa-tags"></i>
-      </div>
+      @if (!isLoading && allBrands.length) {
+      <span class="brands-count"> {{ allBrands.length }} BRANDS </span>
+      }
     </div>
 
-    <!-- Loading -->
+    <!-- LOADING -->
     @if (isLoading) {
     <div class="brands-loading">
       <ion-spinner name="crescent"></ion-spinner>
-      <p>Loading brands...</p>
+      <span>Discovering brands...</span>
     </div>
     }
 
-    <!-- Brands -->
+    <!-- BRANDS -->
     @else if (allBrands.length) {
+
     <div class="brands-grid">
       @for (brand of allBrands; track brand.id || brand.seo_slug || brand.name)
       {
-      <div
+
+      <a
         class="brand-card"
         [routerLink]="'/products/brand/' + brand.seo_slug"
+        [attr.aria-label]="'Explore ' + brand.name"
       >
+        <div class="brand-card-top">
+          <span class="brand-index">
+            {{ ($index + 1).toString().padStart(2, '0') }}
+          </span>
+
+          <span class="brand-arrow">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </span>
+        </div>
+
         <div class="brand-image">
           @if (brand.hasImage) {
           <img
@@ -75,24 +87,22 @@
           } @else {
           <div class="brand-placeholder">
             <i class="fa-solid fa-tag"></i>
+            <span>{{ brand.name }}</span>
           </div>
           }
         </div>
 
-        <div class="brand-content">
-          <h5>{{ brand.name }}</h5>
-
-          <span class="brand-explore">
-            Explore
-            <i class="fa-solid fa-arrow-right"></i>
-          </span>
+        <div class="brand-card-footer">
+          <h3>{{ brand.name }}</h3>
+          <span class="brand-discover"> DISCOVER </span>
         </div>
-      </div>
+      </a>
+
       }
     </div>
     }
 
-    <!-- Empty -->
+    <!-- EMPTY -->
     @else {
     <div class="brands-empty">
       <div class="empty-icon">
@@ -103,5 +113,5 @@
       <p>There are no brands to display right now.</p>
     </div>
     }
-  </section>
+  </main>
 </ion-content>

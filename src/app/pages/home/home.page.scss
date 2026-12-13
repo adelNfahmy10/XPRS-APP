@@ -5,7 +5,6 @@ $transition: all 0.25s ease;
    HEADER
 ===================================== */
 
-
 /* =====================================
    HOME CONTENT
 ===================================== */
@@ -24,10 +23,9 @@ $transition: all 0.25s ease;
 ===================================== */
 
 .auth-section {
+  padding: 22px 0 8px;
   position: relative;
   min-height: 105px;
-  margin: 22px 0;
-  box-shadow: 0 3px 18px rgba(0, 0, 0, 0.07);
   border: 1px solid rgba(128, 128, 128, 0.12);
   transition: $transition;
 

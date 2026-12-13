@@ -1,18 +1,42 @@
-<div class="swiper brand-slider mt-4">
-  <h2 class="m-0 mb-2 main-color">Brands</h2>
-  <swiper-container slides-per-view="3" space-between="10" class="swiper-wrapper">
-    @for (brand of brands; track $index) {
-      <swiper-slide class="rounded-4 brand-slide cr h-100">
-        <div class="bran-slide rounded-4 h-100" [routerLink]="'/products/brand/' + brand.seo_slug">
+<!-- BRANDS SLIDER -->
+<section class="brands-section">
+  <div class="section-heading">
+    <div>
+      <span class="section-eyebrow">TOP COLLECTIONS</span>
+      <h2>Popular Brands</h2>
+    </div>
+
+    <a routerLink="/brands" class="view-all">
+      View All
+      <i class="fa-solid fa-arrow-right"></i>
+    </a>
+  </div>
+
+  <swiper-container
+    class="brands-swiper"
+    slides-per-view="2.7"
+    space-between="12"
+    free-mode="true"
+    grab-cursor="true"
+    breakpoints='{"480":{"slidesPerView":3.2,"spaceBetween":14},"768":{"slidesPerView":4.5,"spaceBetween":16},"1024":{"slidesPerView":5.5,"spaceBetween":18}}'
+  >
+    @for (brand of brands; track brand.id || brand.seo_slug) {
+    <swiper-slide>
+      <a class="brand-card" [routerLink]="'/products/brand/' + brand.seo_slug">
+        <div class="brand-image">
           <img
-            [routerLink]="'/products//brand/' + brand.seo_slug"
+            loading="lazy"
             [src]="brand.picture || 'assets/icon/xprs_spinner.gif'"
             [alt]="brand.name"
-            loading="lazy"
-            class="img-fluid rounded-4"
           />
         </div>
-      </swiper-slide>
+
+        <div class="brand-footer">
+          <span>{{ brand.name }}</span>
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </div>
+      </a>
+    </swiper-slide>
     }
   </swiper-container>
-</div>
+</section>

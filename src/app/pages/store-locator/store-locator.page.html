@@ -27,26 +27,67 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" class="stores-content">
   <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
     <ion-refresher-content pullingIcon="arrow-down" refreshingSpinner="circles">
     </ion-refresher-content>
   </ion-refresher>
 
-  @for (store of allStores; track $index) {
-  <div class="stores pt-3 pb-3 mx-3" (click)="openLocation(store.coordinates)">
-    <div class="store-image rounded">
-      <img
-        loading="lazy"
-        class="rounded"
-        [src]="store.picture || 'assets/icon/xprs_spinner.gif'"
-        [alt]="store.name"
-      />
-    </div>
+  <section class="stores-page">
+    <!-- Header -->
+    <header class="stores-header">
+      <span class="section-eyebrow">FIND US</span>
+      <h2>Our Stores</h2>
+      <p>Visit us and experience XPRS in person.</p>
 
-    <div class="store-content text-center">
-      <h5 class="mb-0">{{ store.name }}</h5>
+      <div class="stores-count">
+        <i class="fa-solid fa-location-dot"></i>
+        {{ allStores.length }} Locations
+      </div>
+    </header>
+
+    <!-- Stores -->
+    <div class="stores-list">
+      @for (store of allStores; track store.id || $index) {
+      <article
+        class="store-card"
+        (click)="openLocation(store.coordinates)"
+        (keydown.enter)="openLocation(store.coordinates)"
+        tabindex="0"
+        role="button"
+        [attr.aria-label]="'Get directions to ' + store.name"
+      >
+        <div class="store-image">
+          <img
+            loading="lazy"
+            [src]="store.picture || 'assets/icon/xprs_spinner.gif'"
+            [alt]="store.name"
+          />
+
+          <span class="store-location-icon">
+            <i class="fa-solid fa-location-dot"></i>
+          </span>
+        </div>
+
+        <div class="store-content">
+          <div class="store-info">
+            <span class="store-label">XPRS STORE</span>
+            <h3>{{ store.name }}</h3>
+            <p>Visit this location</p>
+          </div>
+
+          <div class="store-direction">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </div>
+        </div>
+      </article>
+      } @empty {
+      <div class="stores-empty">
+        <i class="fa-solid fa-location-crosshairs"></i>
+        <h3>No stores available</h3>
+        <p>Please check again later.</p>
+      </div>
+      }
     </div>
-  </div>
-  }
+  </section>
 </ion-content>

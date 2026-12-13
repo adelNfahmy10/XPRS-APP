@@ -23,35 +23,81 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" class="notifications-content">
   <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
     <ion-refresher-content pullingIcon="arrow-down" refreshingSpinner="circles">
     </ion-refresher-content>
   </ion-refresher>
 
-  <div class="notifications p-2">
-    <ion-list>
-      @for (notification of allNotifications; track $index) {
-      <ion-item>
-        <div class="notification-image">
-          <img
-            src="assets/icon/notification_active.svg"
-            alt="xprs notification"
-          />
-        </div>
-        <ion-label class="notification-content">
-          <h3 class="mb-2">{{ notification.title }}</h3>
-          <p>{{ notification.text }}</p>
-          <span>{{notification.time | date}}</span>
-        </ion-label>
-      </ion-item>
-      } @empty{
-      <div class="text-center p-3">
-        <p class="m-0">No notifications yet.</p>
+  <main class="notifications-page">
+    <!-- HEADER -->
+    <section class="notifications-header">
+      <div>
+        <span class="section-eyebrow">STAY CONNECTED</span>
+        <h1>Notifications<span>.</span></h1>
+        <p>Everything you need to know, all in one place.</p>
       </div>
-      }
-    </ion-list>
-  </div>
+
+      <div class="header-icon">
+        <i class="fa-regular fa-bell"></i>
+      </div>
+    </section>
+
+    <!-- NOTIFICATIONS -->
+    @if (allNotifications.length) {
+
+    <div class="notifications-section">
+      <div class="section-title">
+        <h2>Your Updates</h2>
+        <span>{{ allNotifications.length }} TOTAL</span>
+      </div>
+
+      <div class="notifications-list">
+        @for (notification of allNotifications; track $index) {
+
+        <article class="notification-card">
+          <div class="notification-icon">
+            <img
+              src="assets/icon/notification_active.svg"
+              alt="XPRS notification"
+            />
+          </div>
+
+          <div class="notification-content">
+            <h3>{{ notification.title }}</h3>
+
+            <p>{{ notification.text }}</p>
+
+            <div class="notification-meta">
+              <i class="fa-regular fa-clock"></i>
+              <time>{{ notification.time | date:'medium' }}</time>
+            </div>
+          </div>
+
+          <div class="notification-indicator"></div>
+        </article>
+
+        }
+      </div>
+    </div>
+
+    } @else {
+
+    <div class="notifications-empty">
+      <div class="empty-icon">
+        <i class="fa-regular fa-bell-slash"></i>
+      </div>
+
+      <h2>You're All Caught Up!</h2>
+
+      <p>
+        You don't have any notifications right now. We'll let you know when
+        something new arrives.
+      </p>
+    </div>
+
+    }
+  </main>
 </ion-content>
 
 <ion-footer>

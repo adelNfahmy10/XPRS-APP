@@ -1,20 +1,44 @@
-<div class="swiper category-slider mt-4">
-  <h2 class="m-0 mb-2 main-color fw-bold">Categories</h2>
-  <swiper-container slides-per-view="3" space-between="10" class="swiper-wrapper" >
-    @for (cat of categories; track $index) {
-    <swiper-slide class="rounded-4 category-slide cr h-100">
-      <div class="cat-slide rounded-4 h-100" [routerLink]="'/products/category/' + cat.id">
-      <img
-        [routerLink]="'/products/category/' + cat.id"
-        [src]="cat.picture || 'assets/icon/xprs_spinner.gif'"
-        [alt]="cat.name"
-        loading="lazy"
-        class="img-fluid rounded-4"
-      />
-      </div>
-      <p class="text-center slide-title mt-2">{{cat.name}}</p>
-    </swiper-slide>
+<!-- CATEGORIES SLIDER -->
+<section class="category-section">
+  <div class="section-heading">
+    <div>
+      <span class="section-eyebrow">EXPLORE XPRS</span>
+      <h2>Categories</h2>
+    </div>
 
+    <a routerLink="/categories" class="view-all">
+      View All
+      <i class="fa-solid fa-arrow-right"></i>
+    </a>
+  </div>
+
+  <swiper-container
+    class="category-swiper"
+    slides-per-view="2.7"
+    space-between="12"
+    free-mode="true"
+    grab-cursor="true"
+    resistance-ratio="0.85"
+    breakpoints='{"480":{"slidesPerView":3.2,"spaceBetween":14},"768":{"slidesPerView":4.5,"spaceBetween":16},"1024":{"slidesPerView":5.5,"spaceBetween":18}}'
+  >
+    @for (cat of categories; track cat.id) {
+    <swiper-slide>
+      <a class="category-card" [routerLink]="'/products/category/' + cat.id">
+        <div class="category-image">
+          <img
+            loading="lazy"
+            [src]="cat.picture || 'assets/icon/xprs_spinner.gif'"
+            [alt]="cat.name"
+          />
+
+          <span class="category-arrow">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </span>
+        </div>
+
+        <h3>{{ cat.name }}</h3>
+      </a>
+    </swiper-slide>
     }
   </swiper-container>
-</div>
+</section>

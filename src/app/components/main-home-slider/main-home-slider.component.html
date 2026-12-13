@@ -1,10 +1,30 @@
-  <!-- Home Slider-->
-  <div class="swiper">
-    <swiper-container pagination="true">
-      @for (silde of homeSlider; track $index) {
-        <swiper-slide>
-          <img loading="lazy" [src]="silde.mobile_picture || 'assets/icon/xprs_spinner.gif'" [alt]="silde.mobile_picture" class="img-fluid rounded-bottom-4" />
-        </swiper-slide>
+<!-- HOME HERO SLIDER -->
+<section class="home-slider-section">
+  @if (homeSlider.length) {
+  <div class="home-slider">
+    <swiper-container
+      class="hero-swiper"
+      pagination="true"
+      pagination-clickable="true"
+      loop="true"
+      autoplay="true"
+      autoplay-delay="4500"
+      autoplay-disable-on-interaction="false"
+      speed="650"
+      space-between="0"
+    >
+      @for (slide of homeSlider; track $index) {
+      <swiper-slide>
+        <div class="slide-image">
+          <img
+            loading="lazy"
+            [src]="slide.mobile_picture || 'assets/icon/xprs_spinner.gif'"
+            [alt]="'XPRS promotional banner ' + ($index + 1)"
+          />
+        </div>
+      </swiper-slide>
       }
     </swiper-container>
   </div>
+  }
+</section>

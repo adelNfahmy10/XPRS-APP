@@ -1,71 +1,118 @@
 @if (specialSelling?.products.length > 0) {
-  <div class="swiper specialSelling-slider mt-4">
-    <h2 class="m-0 mb-2 main-color">{{specialSelling.title}}</h2>
+<!-- SPECIAL SELLING -->
+<section class="special-selling-section">
+  <!-- SECTION HEADER -->
+  <div class="selling-heading">
+    <div class="heading-content">
+      <span class="section-eyebrow">TRENDING NOW</span>
+      <h2>{{ specialSelling.title }}</h2>
+    </div>
 
-    <swiper-container slides-per-view="2" space-between="10" class="swiper-wrapper">
-      @for (item of specialSelling?.products; track $index) {
-        <swiper-slide class="rounded-4 h-100">
-          <div class="offer-silde rounded-4">
-
-            <div class="card-image position-relative">
-              <img loading="lazy"[src]="item?.picture1 || 'assets/icon/xprs_spinner.gif'" [alt]="item?.picture1_alt" class="offer-img rounded-0 cr" [routerLink]="'/product/' + item.id"/>
-
-              <span class="icon-option position-absolute d-flex flex-column gap-1 top-0 start-0 p-1">
-                  <i
-                    (click)="addToFavorite(item)"
-                    class="ms-1"
-                    [ngClass]="
-                      isFavorite(item)
-                        ? 'fa-solid fa-heart main-color'
-                        : 'fa-regular fa-heart main-color'
-                    "
-                  ></i>
-              </span>
-
-              <span class="stock-msg position-absolute top-0 end-0 p-1">
-                @if(item?.availability != 'In Stock'){
-                  <span class="badge bg-danger text-white fs-13">
-                    Sold Out
-                  </span>
-                } @else{
-                  <span class="badge main-bg text-white fs-13">
-                    In Stock
-                  </span>
-                }
-              </span>
-
-              <span class="main-color fade-fave" [ngClass]="{'animate-fade': showFadeAnimation(item)}">
-                <i class="fa-solid fa-heart main-color"></i>
-              </span>
-            </div>
-
-            <div class="p-2" [routerLink]="'/product/' + item.id">
-              <h6 class="m-0 product-title">{{ item.name.slice(0,30) }}...</h6>
-            </div>
-
-            <div class="d-flex justify-content-between align-items-center p-2 pt-0" >
-              <p class="m-0 p-0 main-color price">
-                {{ item.price | number }} EGP
-              </p>
-              @if (item?.availability == 'In Stock') {
-                <ion-button
-                  fill="clear"
-                  (click)="addToCart(item)"
-                  class="btn-add"
-                >
-                  <i
-                    class="fa-solid"
-                    [ngClass]="{
-                      'fa-cart-shopping main-bg text-white': isCart(item),
-                      'fa-cart-arrow-down main-color': !isCart(item)
-                    }"
-                  ></i>
-                </ion-button>
-              }
-            </div>
-          </div>
-        </swiper-slide>
-      }
-    </swiper-container>
+    <div class="selling-decoration">
+      <i class="fa-solid fa-fire"></i>
+    </div>
   </div>
+
+  <!-- PRODUCTS SLIDER -->
+  <swiper-container
+    class="selling-swiper"
+    slides-per-view="2"
+    space-between="12"
+    grab-cursor="true"
+    free-mode="true"
+    breakpoints='{"480":{"slidesPerView":2.5,"spaceBetween":14},"768":{"slidesPerView":3.5,"spaceBetween":16},"1024":{"slidesPerView":4,"spaceBetween":18}}'
+  >
+    @for (item of specialSelling?.products; track $index) {
+    <swiper-slide>
+      <article class="selling-card">
+        <!-- PRODUCT IMAGE -->
+        <div class="selling-image-wrapper">
+          <img
+            loading="lazy"
+            [src]="item?.picture1 || 'assets/icon/xprs_spinner.gif'"
+            [alt]="item?.picture1_alt"
+            class="selling-product-image"
+            [routerLink]="'/product/' + item.id"
+          />
+
+          <!-- FAVORITE -->
+          <button
+            type="button"
+            class="selling-favorite-button"
+            (click)="addToFavorite(item)"
+          >
+            <i
+              [ngClass]="
+                isFavorite(item) ? 'fa-solid fa-heart' : 'fa-regular fa-heart'
+              "
+              [class.active]="isFavorite(item)"
+            ></i>
+          </button>
+
+          <!-- STOCK STATUS -->
+          <div class="selling-stock-status">
+            @if(item?.availability != 'In Stock') {
+            <span class="selling-stock-badge sold-out">
+              <span></span>
+              Sold Out
+            </span>
+            } @else {
+            <span class="selling-stock-badge in-stock">
+              <span></span>
+              In Stock
+            </span>
+            }
+          </div>
+
+          <!-- FAVORITE ANIMATION -->
+          <span
+            class="selling-favorite-animation"
+            [ngClass]="{
+              'animate-fade': showFadeAnimation(item)
+            }"
+          >
+            <i class="fa-solid fa-heart"></i>
+          </span>
+        </div>
+
+        <!-- PRODUCT INFO -->
+        <div class="selling-info">
+          <h3
+            class="selling-product-title"
+            [routerLink]="'/product/' + item.id"
+          >
+            {{ item.name.slice(0, 30) }}...
+          </h3>
+
+          <!-- PRICE & CART -->
+          <div class="selling-card-footer">
+            <div class="selling-price-wrapper">
+              <span class="price-label">PRICE</span>
+              <p class="selling-product-price">
+                {{ item.price | number }} <small>EGP</small>
+              </p>
+            </div>
+
+            @if(item?.availability == 'In Stock') {
+            <button
+              type="button"
+              class="selling-add-cart-button"
+              [class.added]="isCart(item)"
+              (click)="addToCart(item)"
+            >
+              <i
+                class="fa-solid"
+                [ngClass]="
+                  isCart(item) ? 'fa-cart-shopping' : 'fa-cart-arrow-down'
+                "
+              ></i>
+            </button>
+            }
+          </div>
+        </div>
+      </article>
+    </swiper-slide>
+    }
+  </swiper-container>
+</section>
 }

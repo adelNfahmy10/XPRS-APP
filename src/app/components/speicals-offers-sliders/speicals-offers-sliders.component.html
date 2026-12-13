@@ -1,69 +1,119 @@
-<div class="swiper specialOffers-slider mt-4">
-  <h2 class="m-0 mb-2 main-color">{{specialOffers.title}}</h2>
+<!-- SPECIAL OFFERS -->
+<section class="special-offers-section">
+  <!-- SECTION HEADER -->
+  <div class="offers-heading">
+    <div class="heading-content">
+      <span class="section-eyebrow">EXCLUSIVE DEALS</span>
+      <h2>{{ specialOffers.title }}</h2>
+    </div>
 
-  <swiper-container slides-per-view="2" space-between="10" class="swiper-wrapper">
-    @for (item of specialOffers?.products; track $index) {
-      <swiper-slide class="rounded-4 h-100">
-        <div class="offer-silde rounded-4">
+    <div class="offers-decoration">
+      <i class="fa-solid fa-bolt"></i>
+    </div>
+  </div>
 
-          <div class="card-image position-relative">
-            <img loading="lazy"[src]="item?.picture1 || 'assets/icon/xprs_spinner.gif'" [alt]="item?.picture1_alt" class="offer-img rounded-0 cr" [routerLink]="'/product/' + item.id"/>
+  <!-- PRODUCTS SLIDER -->
+  <swiper-container
+    class="offers-swiper"
+    slides-per-view="2"
+    space-between="12"
+    grab-cursor="true"
+    free-mode="true"
+    breakpoints='{"480":{"slidesPerView":2.5,"spaceBetween":14},"768":{"slidesPerView":3.5,"spaceBetween":16},"1024":{"slidesPerView":4,"spaceBetween":18}}'
+  >
+    @for (item of specialOffers?.products; track item.id) {
+    <swiper-slide>
+      <article class="offer-card">
+        <!-- PRODUCT IMAGE -->
+        <div class="offer-image-wrapper">
+          <img
+            loading="lazy"
+            [src]="item?.picture1 || 'assets/icon/xprs_spinner.gif'"
+            [alt]="item?.picture1_alt || item.name"
+            class="offer-product-image"
+            [routerLink]="'/product/' + item.id"
+          />
 
-            <span class="icon-option position-absolute d-flex flex-column gap-1 top-0 start-0 p-1">
-                <i
-                  (click)="addToFavorite(item)"
-                  class="ms-1"
-                  [ngClass]="
-                    isFavorite(item)
-                      ? 'fa-solid fa-heart main-color'
-                      : 'fa-regular fa-heart main-color'
-                  "
-                ></i>
+          <!-- FAVORITE -->
+          <button
+            type="button"
+            class="favorite-button"
+            [attr.aria-label]="
+              isFavorite(item) ? 'Remove from favorites' : 'Add to favorites'
+            "
+            (click)="addToFavorite(item)"
+          >
+            <i
+              [ngClass]="
+                isFavorite(item) ? 'fa-solid fa-heart' : 'fa-regular fa-heart'
+              "
+              [class.active]="isFavorite(item)"
+            >
+            </i>
+          </button>
+
+          <!-- STOCK STATUS -->
+          <div class="stock-status">
+            @if (item?.availability != 'In Stock') {
+            <span class="stock-badge sold-out">
+              <span></span>
+              Sold Out
             </span>
-
-            <span class="stock-msg position-absolute top-0 end-0 p-1">
-              @if(item?.availability != 'In Stock'){
-                <span class="badge bg-danger text-white fs-13">
-                  Sold Out
-                </span>
-              } @else{
-                <span class="badge main-bg text-white fs-13">
-                  In Stock
-                </span>
-              }
+            } @else {
+            <span class="stock-badge in-stock">
+              <span></span>
+              In Stock
             </span>
-
-            <span class="main-color fade-fave" [ngClass]="{'animate-fade': showFadeAnimation(item)}">
-              <i class="fa-solid fa-heart main-color"></i>
-            </span>
+            }
           </div>
 
-          <div class="p-2" [routerLink]="'/product/' + item.id">
-            <h6 class="m-0 product-title">{{ item.name.slice(0,30) }}...</h6>
-          </div>
+          <!-- FAVORITE ANIMATION -->
+          <span
+            class="favorite-animation"
+            [ngClass]="{ 'animate-fade': showFadeAnimation(item) }"
+          >
+            <i class="fa-solid fa-heart"></i>
+          </span>
+        </div>
 
-          <div class="d-flex justify-content-between align-items-center p-2 pt-0" >
-            <p class="m-0 p-0 main-color price">
-              {{ item.price | number }} EGP
-            </p>
+        <!-- PRODUCT INFO -->
+        <div class="offer-info">
+          <h3 class="product-title" [routerLink]="'/product/' + item.id">
+            {{ item.name }}
+          </h3>
+
+          <!-- PRICE & CART -->
+          <div class="offer-card-footer">
+            <div class="price-wrapper">
+              <span class="price-label">PRICE</span>
+              <p class="product-price">
+                {{ item.price | number }} <small>EGP</small>
+              </p>
+            </div>
+
             @if (item?.availability == 'In Stock') {
-              <ion-button
-                fill="clear"
-                (click)="addToCart(item)"
-                class="btn-add"
+            <button
+              type="button"
+              class="add-cart-button"
+              [class.added]="isCart(item)"
+              [attr.aria-label]="
+                isCart(item) ? 'Already in cart' : 'Add to cart'
+              "
+              (click)="addToCart(item)"
+            >
+              <i
+                class="fa-solid"
+                [ngClass]="
+                  isCart(item) ? 'fa-cart-shopping' : 'fa-cart-arrow-down'
+                "
               >
-                <i
-                  class="fa-solid"
-                  [ngClass]="{
-                    'fa-cart-shopping main-bg text-white': isCart(item),
-                    'fa-cart-arrow-down main-color': !isCart(item)
-                  }"
-                ></i>
-              </ion-button>
+              </i>
+            </button>
             }
           </div>
         </div>
-      </swiper-slide>
+      </article>
+    </swiper-slide>
     }
   </swiper-container>
-</div>
+</section>
