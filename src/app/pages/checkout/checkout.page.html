@@ -8,10 +8,8 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-    <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
-    <ion-refresher-content
-      pullingIcon="arrow-down"
-      refreshingSpinner="circles">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content pullingIcon="arrow-down" refreshingSpinner="circles">
     </ion-refresher-content>
   </ion-refresher>
 
@@ -25,25 +23,53 @@
         <!-- Name -->
         <div class="fullName">
           <label for="fullName">Name</label>
-          <input id="fullName" formControlName="_name" name="fullName" type="text" class="form-control w-100" placeholder="*Name...">
+          <input
+            id="fullName"
+            formControlName="_name"
+            name="fullName"
+            type="text"
+            class="form-control w-100"
+            placeholder="*Name..."
+          />
         </div>
 
         <!-- Email -->
         <div class="email">
           <label for="email">Email</label>
-          <input id="email" formControlName="_email" name="email" type="email" class="form-control w-100" placeholder="*Email...">
+          <input
+            id="email"
+            formControlName="_email"
+            name="email"
+            type="email"
+            class="form-control w-100"
+            placeholder="*Email..."
+          />
         </div>
 
         <!-- Phone -->
         <div class="phone">
           <label for="phone">Phone</label>
-          <input id="phone" formControlName="_phone" name="phone" type="tel" class="form-control w-100" placeholder="*Phone Number...">
+          <input
+            id="phone"
+            formControlName="_phone"
+            name="phone"
+            type="tel"
+            class="form-control w-100"
+            placeholder="*Phone Number..."
+          />
         </div>
 
         <!-- Address -->
         <div class="address">
           <label for="address">Address</label>
-          <input id="address" formControlName="_address" name="address" type="text" class="form-control w-100" placeholder="*Address...">
+          <input
+            id="address"
+            formControlName="_address"
+            name="address"
+            type="text"
+            class="form-control w-100"
+            placeholder="*Address..."
+          />
         </div>
 
         <!-- City -->
@@ -59,47 +85,56 @@
           >
             <option value="" selected disabled>Choose a city</option>
             @for (city of cities; track $index) {
-              <option [value]="city">{{city}}</option>
+            <option [value]="city">{{city}}</option>
             }
           </select>
         </div>
 
         <!-- Check Biling Address-->
         <p class="title-biling fw-bold mt-1 mb-0">Biling</p>
-        <div class="checkBiling w-100 d-flex align-items-center gap-1">
+        <div class="checkBiling w-100 d-flex align-items-center gap-2 me-1">
           <input
             (click)="toggleBilingAddress()"
             type="checkbox"
             class="form-check-input m-0"
             id="customCheckcolor2"
           />
-          <label class="form-check-label m-0" for="customCheckcolor2">Use the same as above </label>
+          <label class="form-check-label m-0" for="customCheckcolor2"
+            >Use the same as above
+          </label>
         </div>
 
         @if(showBilingAddress){
-          <!-- Biling City -->
-          <div class="city">
-            <label for="bilingCity">City</label>
-            <select
-              selectFormInput
-              class="form-control"
-              id="bilingCity"
-              placeholder="Select Country"
-              name="bilingCity"
-              formControlName="_biling_city"
-            >
-              <option value="" selected disabled>Choose a city</option>
-              @for (city of cities; track $index) {
-                <option [value]="city">{{city}}</option>
-              }
-            </select>
-          </div>
+        <!-- Biling City -->
+        <div class="city">
+          <label for="bilingCity">City</label>
+          <select
+            selectFormInput
+            class="form-control"
+            id="bilingCity"
+            placeholder="Select Country"
+            name="bilingCity"
+            formControlName="_biling_city"
+          >
+            <option value="" selected disabled>Choose a city</option>
+            @for (city of cities; track $index) {
+            <option [value]="city">{{city}}</option>
+            }
+          </select>
+        </div>
 
-          <!-- Biling Address -->
-          <div class="address">
-            <label for="biligAddress">Address</label>
-            <input id="biligAddress" formControlName="_billing_address" name="biligAddress" type="text" class="form-control w-100" placeholder="*Address...">
-          </div>
+        <!-- Biling Address -->
+        <div class="address">
+          <label for="biligAddress">Address</label>
+          <input
+            id="biligAddress"
+            formControlName="_billing_address"
+            name="biligAddress"
+            type="text"
+            class="form-control w-100"
+            placeholder="*Address..."
+          />
+        </div>
         }
 
         <!-- Hear Us -->
@@ -118,24 +153,43 @@
           </select>
         </div> -->
 
-
         <div class="payments">
           <p class="title-form fw-bold mb-1">Payment Method</p>
-          @for (pay of payments_arr_avail; track $index) {
-            @if(pay.code == 1){
-              <div class="form-check form-check-inline d-flex align-items-center gap-2">
-                <input class="form-check-input" formControlName="payment_method" type="radio" name="payment_method" id="payment_method" [value]="pay.code">
-                <div>
-                  <img src="assets/images/checkout-image/cash.png" class="payment-image" [alt]="pay.name">
-                  <label class="form-check-label" for="payment_method">{{pay.name}}</label>
-                </div>
-              </div>
-            }
-          }
+          @for (pay of payments_arr_avail; track $index) { @if(pay.code == 1){
+          <div
+            class="form-check form-check-inline d-flex align-items-center gap-2 me-1"
+          >
+            <input
+              class="form-check-input"
+              formControlName="payment_method"
+              type="radio"
+              name="payment_method"
+              id="payment_method"
+              [value]="pay.code"
+            />
+            <div>
+              <img
+                src="assets/images/checkout-image/cash.png"
+                class="payment-image"
+                [alt]="pay.name"
+              />
+              <label class="form-check-label" for="payment_method"
+                >{{pay.name}}</label
+              >
+            </div>
+          </div>
+          } }
         </div>
 
         <div class="btn-checkout text-center mt-2">
-          <button class="btn checkout w-100 rounded-4 fw-bold" type="button" [disabled]="checkoutForm.invalid" (click)="submitCheckout()">Checkout</button>
+          <button
+            class="btn checkout w-100 rounded-4 fw-bold"
+            type="button"
+            [disabled]="checkoutForm.invalid"
+            (click)="submitCheckout()"
+          >
+            Checkout
+          </button>
         </div>
       </form>
     </div>

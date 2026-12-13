@@ -75,23 +75,23 @@ $main-color: #81fb37;
 }
 
 ion-header {
-  padding-top: env(safe-area-inset-top);
+  padding-top: 0;
+  background: var(--ion-toolbar-background);
 }
 
 ion-title {
-  font-size: 24px;
+  font-size: 22px;
 }
 
 ion-toolbar {
-  --min-height: 80px;
+  // --min-height: 80px;
   --padding-start: 8px;
   --padding-end: 8px;
   --background: var(--ion-toolbar-background);
   --border-width: 0;
 
   i {
-    font-size: 20px;
-    margin-inline: 5px;
+    font-size: 16px;
   }
   .custom-menu-button {
     --color: var(--app-header-text);
@@ -149,17 +149,31 @@ ion-toolbar {
 
   .logo-img {
     display: block;
-    width: 200px;
+    width: 160px;
     max-width: 100%;
     object-fit: contain;
     margin: 0 auto;
   }
 }
 
+body.dark {
+  .tabs {
+    background: transparent;
+  }
+
+  ion-footer {
+    background: transparent;
+  }
+}
+
+body {
+  .tabs {
+    background: #f8f8f8;
+  }
+}
+
 ion-footer {
-  display: block !important;
-  height: 90px;
-  background: #101010 !important;
+  border-radius: 20px;
 }
 
 .ngx-spinner-overlay.fade-out {

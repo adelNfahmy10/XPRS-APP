@@ -8,161 +8,116 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
-    <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
-    <ion-refresher-content
-      pullingIcon="arrow-down"
-      refreshingSpinner="circles">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content pullingIcon="arrow-down" refreshingSpinner="circles">
     </ion-refresher-content>
   </ion-refresher>
 
   <div class="search p-3">
-
     <!-- Search Header -->
-    <div class="search-inputs d-flex align-items-center gap-2">
-
+    <div class="search-inputs d-flex align-items-center gap-2 me-1">
       <ion-searchbar
         class="custom-searchbar flex-grow-1"
         placeholder="Search products..."
         show-clear-button="focus"
         [(ngModel)]="searchItem"
-        (input)="onSearchChange()">
+        (input)="onSearchChange()"
+      >
       </ion-searchbar>
 
-      <ion-button
-        fill="clear"
-        class="text-secondary"
-        routerLink="/home">
+      <ion-button fill="clear" class="text-secondary" routerLink="/home">
         close
       </ion-button>
-
     </div>
 
-
     <!-- Loading -->
-    @if (isLoading) {
-      @for(item of [1,2,3]; track item){
+    @if (isLoading) { @for(item of [1,2,3]; track item){
 
-        <ion-item>
-          <ion-thumbnail slot="start">
-            <ion-skeleton-text animated></ion-skeleton-text>
-          </ion-thumbnail>
+    <ion-item>
+      <ion-thumbnail slot="start">
+        <ion-skeleton-text animated></ion-skeleton-text>
+      </ion-thumbnail>
 
-          <ion-label>
-            <h3>
-              <ion-skeleton-text animated style="width:70%"></ion-skeleton-text>
-            </h3>
+      <ion-label>
+        <h3>
+          <ion-skeleton-text animated style="width: 70%"></ion-skeleton-text>
+        </h3>
 
-            <p>
-              <ion-skeleton-text animated style="width:40%"></ion-skeleton-text>
-            </p>
+        <p>
+          <ion-skeleton-text animated style="width: 40%"></ion-skeleton-text>
+        </p>
+      </ion-label>
+    </ion-item>
 
-          </ion-label>
-        </ion-item>
-
-      }
-    }
+    } }
 
     <!-- No Result -->
     @if(noResults && !isLoading){
 
-      <div class="empty-state text-center py-5">
+    <div class="empty-state text-center py-5">
+      <h5 class="mt-3">
+        <i class="fa-solid fa-magnifying-glass-minus"></i>
+        No products found
+      </h5>
 
-        <h5 class="mt-3">
-          <i class="fa-solid fa-magnifying-glass-minus"></i>
-          No products found
-        </h5>
-
-        <small>
-          Try another keyword
-        </small>
-
-      </div>
+      <small> Try another keyword </small>
+    </div>
 
     }
 
     <!-- Search Results -->
     @if(searchItem){
-      <div class="products-category mt-3">
+    <div class="products-category mt-3">
+      <ion-list lines="none">
+        @for(product of searchResults; track product.id){
 
-        <ion-list lines="none">
-          @for(product of searchResults; track product.id){
+        <ion-item
+          class="product-item rounded mb-2"
+          [routerLink]="'/product/' + product.id"
+        >
+          <div class="row g-3 py-2 w-100">
+            <div class="col-4">
+              <div class="product-image">
+                <img
+                  loading="lazy"
+                  [src]="product?.picture1 || product?.picture2"
+                  [alt]="product?.name"
+                />
 
-            <ion-item
-              class="product-item rounded mb-2"
-              [routerLink]="'/product/' + product.id">
+                @if(product?.availability == 'Out Of Stock'){
 
-              <div class="row g-3 py-2 w-100">
-
-                <div class="col-4">
-
-                  <div class="product-image">
-
-                    <img
-                      loading="lazy"
-                      [src]="product?.picture1 || product?.picture2"
-                      [alt]="product?.name"
-                    >
-
-                    @if(product?.availability == 'Out Of Stock'){
-
-                      <div class="out-of-stock">
-
-                        <span>
-                          Sold Out
-                        </span>
-
-                      </div>
-
-                    }
-
-                  </div>
-
+                <div class="out-of-stock">
+                  <span> Sold Out </span>
                 </div>
 
-                <div class="col-8">
-
-                  <div class="product-details">
-
-                    <h6>
-                      {{product?.name}}
-                    </h6>
-
-                    <span class="main-color fw-bold">
-
-                      {{product?.price | number}}
-                      EGP
-
-                    </span>
-
-                  </div>
-
-                </div>
-
+                }
               </div>
+            </div>
 
-            </ion-item>
+            <div class="col-8">
+              <div class="product-details">
+                <h6>{{product?.name}}</h6>
 
-          }
-        </ion-list>
+                <span class="main-color fw-bold">
+                  {{product?.price | number}} EGP
+                </span>
+              </div>
+            </div>
+          </div>
+        </ion-item>
 
-      </div>
+        }
+      </ion-list>
+    </div>
+    } @else {
+    <div class="empty-state text-center py-5">
+      <h5 class="mt-3">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        Search for products
+      </h5>
+
+      <small> Start typing to explore products </small>
+    </div>
     }
-
-    @else {
-      <div class="empty-state text-center py-5">
-
-
-        <h5 class="mt-3">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          Search for products
-        </h5>
-
-        <small>
-          Start typing to explore products
-        </small>
-
-      </div>
-    }
-
   </div>
 </ion-content>

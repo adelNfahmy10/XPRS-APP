@@ -1,19 +1,14 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button
-        class="custom-back-button"
-        text=""
-        icon="chevron-back-outline"
-        defaultHref="/home"
-      >
+      <ion-back-button class="custom-back-button" text="" defaultHref="/home">
       </ion-back-button>
     </ion-buttons>
 
     <ion-title class="text-center">My Favorites</ion-title>
 
     <ion-buttons slot="end">
-      <div class="d-flex align-items-center gap-2">
+      <div class="d-flex align-items-center gap-2 me-1">
         <div class="search-bar" routerLink="/search">
           <i class="fa-solid fa-magnifying-glass"></i>
         </div>

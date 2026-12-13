@@ -148,3 +148,19 @@ $transition: all 0.25s ease;
     }
   }
 }
+hr {
+  border: 0;
+  height: 2px;
+  width: 100%;
+  margin: 20px 0;
+  border-radius: 20px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #81fb37 20%,
+    #81fb37 80%,
+    transparent
+  );
+  opacity: 0.8;
+  box-shadow: 0 0 8px rgba(129, 251, 55, 0.2);
+}

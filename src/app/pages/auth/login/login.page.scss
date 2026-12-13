@@ -30,8 +30,14 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 20px 0 0;
+
   .logo-img {
+    display: block;
     width: 240px;
+    max-width: 65%;
+    height: auto;
+    object-fit: contain;
   }
 }
 
@@ -346,14 +352,6 @@
 @media (max-width: 360px) {
   .login {
     padding: 0 18px;
-  }
-
-  .login-image {
-    margin-bottom: 32px;
-
-    .logo-img {
-      width: 135px;
-    }
   }
 
   .login-title {

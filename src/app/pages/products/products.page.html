@@ -1,129 +1,223 @@
-<ion-header [translucent]="true">
+<ion-header [translucent]="true" class="products-header">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/home"></ion-back-button>
+      <ion-back-button class="custom-back-button" text="" defaultHref="/home">
+      </ion-back-button>
     </ion-buttons>
 
     <ion-title class="text-center">Products</ion-title>
 
     <ion-buttons slot="end">
-      <div class="filter-icon d-flex flex-column align-items-center gap-0 me-2" (click)="toggleFilterSection()">
-        @if(toggleFiters){
-          <i class="fa-solid fa-filter-circle-xmark main-color"></i>
-        } @else {
-          <i class="fa-solid fa-filter"></i>
-        }
-        <span [class]="toggleFiters ? 'main-color' : ''">Filter</span>
+      <div class="d-flex align-items-center gap-2 me-1">
+        <div class="search-bar" routerLink="/search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <div routerLink="/cart" class="cart-bar position-relative text-center">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <app-cart-bar></app-cart-bar>
+        </div>
       </div>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" class="products-content">
+  <!-- REFRESHER -->
   <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
-    <ion-refresher-content
-      pullingIcon="arrow-down"
-      refreshingSpinner="circles">
+    <ion-refresher-content pullingIcon="arrow-down" refreshingSpinner="circles">
     </ion-refresher-content>
   </ion-refresher>
 
-  @if(toggleFiters){
-    <div class="filters-section border-bottom">
+  <section class="products-category">
+    <!-- PRODUCTS HEADING -->
+    <div class="products-heading">
+      <div>
+        <span class="section-eyebrow">EXPLORE XPRS</span>
+        <h2>Our Products</h2>
+        <p class="products-subtitle">Discover something you love.</p>
+      </div>
+
+      <button
+        type="button"
+        class="filter-toggle"
+        [class.active]="toggleFiters"
+        [attr.aria-expanded]="toggleFiters"
+        (click)="toggleFilterSection()"
+      >
+        <i class="fa-solid fa-sliders"></i>
+        <span>Filters</span>
+
+        @if (hasActiveFilters()) {
+        <span class="filter-indicator"></span>
+        }
+      </button>
+    </div>
+
+    <!-- FILTERS -->
+    @if (toggleFiters) {
+    <section class="filters-section">
+      <div class="filters-heading">
+        <div>
+          <span class="section-eyebrow">FIND YOUR FAVORITES</span>
+          <h2>Filter Products</h2>
+        </div>
+
+        <div class="filter-decoration">
+          <i class="fa-solid fa-sliders"></i>
+        </div>
+      </div>
+
+      <!-- SEARCH + SORT -->
       <div class="filters-bar">
-        <!-- Search -->
-        <ion-searchbar
-          #searchBar
-          class="search"
-          placeholder="Search..."
-          (ionInput)="onSearch($event)">
-        </ion-searchbar>
+        <div class="search-wrapper">
+          <ion-searchbar
+            #searchBar
+            class="search"
+            placeholder="Search products..."
+            (ionInput)="onSearch($event)"
+          >
+          </ion-searchbar>
+        </div>
 
-        <!-- Sort -->
         <div class="sort-box">
+          <i class="fa-solid fa-arrow-down-wide-short"></i>
 
-          <select
-            [(ngModel)]="selectedSort"
-            (change)="onSortChange()">
-
+          <select [(ngModel)]="selectedSort" (change)="onSortChange()">
             <option value="">Default</option>
             <option value="priceAsc">Price Low → High</option>
             <option value="priceDesc">Price High → Low</option>
             <option value="nameAsc">Name A → Z</option>
-
           </select>
-
         </div>
       </div>
 
-      <div class="range-price px-4 pb-3 p-0">
+      <!-- PRICE RANGE -->
+      <div class="range-price">
+        <div class="range-heading">
+          <div>
+            <span class="range-label">PRICE RANGE</span>
+            <p>Choose your budget</p>
+          </div>
 
-        <div class="price-values d-flex justify-content-center align-items-center gap-2">
-          <span>{{ priceRange.lower | number }} EGP</span> -
-          <span>{{ priceRange.upper | number }} EGP</span>
+          <div class="price-values">
+            <span>{{ priceRange.lower | number }}</span>
+            <span class="price-separator">–</span>
+            <span>{{ priceRange.upper | number }}</span>
+            <small>EGP</small>
+          </div>
         </div>
 
         <ion-range
-          class="m-0 p-0 rounded-5"
+          class="price-range-control"
           aria-label="Price Range"
           [dualKnobs]="true"
           [min]="0"
-          [max]="200000"
+          [max]="500000"
           [step]="10"
           [(ngModel)]="priceRange"
           (ionChange)="onPriceChange()"
         >
           <ion-label slot="start">0</ion-label>
-          <ion-label slot="end">200k</ion-label>
+          <ion-label slot="end">200K</ion-label>
         </ion-range>
-
-
       </div>
 
+      <!-- RESET -->
       @if (hasActiveFilters()) {
-        <div class="reset mb-3 text-end">
-          <span (click)="resetFilters()">Reset Filters</span>
+      <div class="reset">
+        <span (click)="resetFilters()">
+          <i class="fa-solid fa-rotate-left"></i>
+          Reset Filters
+        </span>
+      </div>
+      }
+    </section>
+    }
+
+    <!-- PRODUCTS LIST HEADING -->
+    <div class="products-list-heading">
+      <div>
+        <span class="list-label">OUR COLLECTION</span>
+        <h3>All Products</h3>
+      </div>
+
+      <div class="products-decoration">
+        <i class="fa-solid fa-bag-shopping"></i>
+      </div>
+    </div>
+
+    <!-- PRODUCTS LIST -->
+    <div class="products-grid">
+      @for (product of filteredProducts; track $index) { @if (product?.id) {
+
+      <article class="product-card" [routerLink]="'/product/' + product?.id">
+        <!-- IMAGE LEFT -->
+        <div class="product-image">
+          <img
+            loading="lazy"
+            [src]="product?.picture1 || product?.picture2 || 'assets/icon/xprs_spinner.gif'"
+            [alt]="product?.name"
+          />
+
+          @if (product?.availability == 'Out Of Stock') {
+          <div class="out-of-stock">
+            <span>
+              <i class="fa-solid fa-circle-exclamation"></i>
+              Sold Out
+            </span>
+          </div>
+          }
+
+          <div class="image-corner">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </div>
         </div>
+
+        <!-- CONTENT RIGHT -->
+        <div class="product-info">
+          <h3>{{ product?.name }}</h3>
+
+          <div class="product-card-footer">
+            <div class="product-price">
+              <span class="price-label">PRICE</span>
+
+              <p>
+                {{ product?.price | number }}
+                <small>EGP</small>
+              </p>
+            </div>
+
+            <div class="product-arrow">
+              <i class="fa-solid fa-arrow-right"></i>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      } } @empty {
+
+      <!-- EMPTY STATE -->
+      <div class="empty-state">
+        <div class="empty-icon">
+          <i class="fa-solid fa-box-open"></i>
+        </div>
+
+        <span class="section-eyebrow">NOTHING HERE</span>
+
+        <h3>No Products Found</h3>
+
+        <p>We couldn't find products matching your selection.</p>
+
+        <div class="shop-btn" routerLink="/home">
+          <span>
+            Continue Shopping
+            <i class="fa-solid fa-arrow-right"></i>
+          </span>
+        </div>
+      </div>
+
       }
     </div>
-  }
-
-  <div class="products-category">
-    <ion-list>
-      @for (product of filteredProducts; track $index) {
-        @if(product?.id){
-          <ion-item [routerLink]="'/product/' + product?.id">
-            <ion-label>
-              <div class="row g-3 py-2">
-                <div class="col-4">
-                  <div class="product-image position-relative d-flex justify-content-center align-items-center w-100 h-100 rounded">
-                    <img loading="lazy" [src]="product?.picture1 || product?.picture2 || 'assets/icon/xprs_spinner.gif'" [alt]="product?.name">
-                    @if(product?.availability == 'Out Of Stock'){
-                      <div class="out-of-stock position-absolute w-100 h-100 d-flex justify-content-center align-items-center rounded">
-                        <span class="rounded-4">Sold Out</span>
-                      </div>
-                    }
-
-                  </div>
-                </div>
-
-                <div class="col-8">
-                  <div class="product-details d-flex flex-column justify-content-center">
-                    <h5>{{product?.name}}</h5>
-                    <span class="main-color mt-2">{{product?.price | number}} EGP</span>
-                  </div>
-                </div>
-              </div>
-            </ion-label>
-          </ion-item>
-        }
-      } @empty {
-        <h3 class="text-center">No Products Found</h3>
-        <div class="shop-btn text-center my-3" routerLink="/home">
-          <span class="text-center border rounded px-2 py-1 main-bg fw-bold">Shop Now</span>
-        </div>
-      }
-
-    </ion-list>
-  </div>
-
+  </section>
 </ion-content>

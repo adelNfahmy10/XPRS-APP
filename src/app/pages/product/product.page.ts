@@ -1,7 +1,19 @@
-import { Component, CUSTOM_ELEMENTS_SCHEMA, inject, OnInit } from '@angular/core';
+import {
+  Component,
+  CUSTOM_ELEMENTS_SCHEMA,
+  inject,
+  OnInit,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonBackButton, IonButtons } from '@ionic/angular/standalone';
+import {
+  IonContent,
+  IonHeader,
+  IonTitle,
+  IonToolbar,
+  IonBackButton,
+  IonButtons,
+} from '@ionic/angular/standalone';
 import { ProductService } from 'src/core/services/products/product-service';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
@@ -9,36 +21,47 @@ import { CartService } from 'src/core/services/cart/cart-service';
 import { CategorieService } from 'src/core/services/categories/categorie-service';
 import { FavoriteService } from 'src/core/services/favorites/favorite-service';
 import { ThemeService } from 'src/core/services/theme/theme-service';
+import { CartBarComponent } from 'src/app/components/cart-bar/cart-bar.component';
 
 @Component({
   selector: 'app-product',
   templateUrl: './product.page.html',
   styleUrls: ['./product.page.scss'],
   standalone: true,
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, RouterLink, IonBackButton, IonButtons],
-  schemas:[CUSTOM_ELEMENTS_SCHEMA]
+  imports: [
+    IonContent,
+    IonHeader,
+    IonTitle,
+    IonToolbar,
+    CommonModule,
+    FormsModule,
+    RouterLink,
+    IonBackButton,
+    IonButtons,
+    CartBarComponent,
+  ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class ProductPage implements OnInit {
-  private readonly _ProductService = inject(ProductService)
-  private readonly _ActivatedRoute = inject(ActivatedRoute)
-  private readonly _ToastrService = inject(ToastrService)
-  private readonly _CartService = inject(CartService)
-  private readonly _CategorieService = inject(CategorieService)
-  private readonly _FavoriteService = inject(FavoriteService)
-  readonly _ThemeService = inject(ThemeService)
+  private readonly _ProductService = inject(ProductService);
+  private readonly _ActivatedRoute = inject(ActivatedRoute);
+  private readonly _ToastrService = inject(ToastrService);
+  private readonly _CartService = inject(CartService);
+  private readonly _CategorieService = inject(CategorieService);
+  private readonly _FavoriteService = inject(FavoriteService);
+  readonly _ThemeService = inject(ThemeService);
 
-  cart:any[] = []
-  cartId = this._CartService.cartId
+  cart: any[] = [];
+  cartId = this._CartService.cartId;
 
-  productData:any;
-  productSlug:any;
-  isCheckProduct:boolean = false
+  productData: any;
+  productSlug: any;
+  isCheckProduct: boolean = false;
 
-  productsRelated:any[] = []
+  productsRelated: any[] = [];
 
   productImages: { src: string; alt: string }[] = [];
   mainIndex = 0;
-
 
   get mainImage() {
     return this.productImages[this.mainIndex];
@@ -46,10 +69,9 @@ export class ProductPage implements OnInit {
 
   ngOnInit(): void {
     this.getProductBySlug();
-    this.getMessageInstallment()
-    this.insuranceTerms()
+    this.getMessageInstallment();
+    this.insuranceTerms();
   }
-
 
   handleRefresh(event: any) {
     this._ActivatedRoute.paramMap.subscribe({
@@ -58,16 +80,31 @@ export class ProductPage implements OnInit {
         this._ProductService.getProductDetails(this.productSlug).subscribe({
           next: (res) => {
             this.productData = res;
-            this.getAllCart()
-            this.getRelatedProducts()
+            this.getAllCart();
+            this.getRelatedProducts();
 
             this.productImages = [
-              { src: this.productData?.picture1, alt: this.productData?.picture1_alt },
-              { src: this.productData?.picture2, alt: this.productData?.picture2_alt },
-              { src: this.productData?.picture3, alt: this.productData?.picture3_alt },
-              { src: this.productData?.picture4, alt: this.productData?.picture4_alt },
-              { src: this.productData?.picture5, alt: this.productData?.picture5_alt },
-            ].filter(img => img.src);
+              {
+                src: this.productData?.picture1,
+                alt: this.productData?.picture1_alt,
+              },
+              {
+                src: this.productData?.picture2,
+                alt: this.productData?.picture2_alt,
+              },
+              {
+                src: this.productData?.picture3,
+                alt: this.productData?.picture3_alt,
+              },
+              {
+                src: this.productData?.picture4,
+                alt: this.productData?.picture4_alt,
+              },
+              {
+                src: this.productData?.picture5,
+                alt: this.productData?.picture5_alt,
+              },
+            ].filter((img) => img.src);
 
             this.mainIndex = 0;
 
@@ -78,13 +115,13 @@ export class ProductPage implements OnInit {
           },
         });
 
-        this.getBanksInstallment(this.productSlug)
+        this.getBanksInstallment(this.productSlug);
 
         event.target.complete();
       },
       error: () => {
         event.target.complete();
-      }
+      },
     });
   }
 
@@ -95,16 +132,31 @@ export class ProductPage implements OnInit {
         this._ProductService.getProductDetails(this.productSlug).subscribe({
           next: (res) => {
             this.productData = res;
-            this.getAllCart()
-            this.getRelatedProducts()
+            this.getAllCart();
+            this.getRelatedProducts();
 
             this.productImages = [
-              { src: this.productData?.picture1, alt: this.productData?.picture1_alt },
-              { src: this.productData?.picture2, alt: this.productData?.picture2_alt },
-              { src: this.productData?.picture3, alt: this.productData?.picture3_alt },
-              { src: this.productData?.picture4, alt: this.productData?.picture4_alt },
-              { src: this.productData?.picture5, alt: this.productData?.picture5_alt },
-            ].filter(img => img.src);
+              {
+                src: this.productData?.picture1,
+                alt: this.productData?.picture1_alt,
+              },
+              {
+                src: this.productData?.picture2,
+                alt: this.productData?.picture2_alt,
+              },
+              {
+                src: this.productData?.picture3,
+                alt: this.productData?.picture3_alt,
+              },
+              {
+                src: this.productData?.picture4,
+                alt: this.productData?.picture4_alt,
+              },
+              {
+                src: this.productData?.picture5,
+                alt: this.productData?.picture5_alt,
+              },
+            ].filter((img) => img.src);
 
             this.mainIndex = 0;
 
@@ -115,42 +167,38 @@ export class ProductPage implements OnInit {
           },
         });
 
-        this.getBanksInstallment(this.productSlug)
-
+        this.getBanksInstallment(this.productSlug);
       },
     });
   }
 
-  isCart(item:any): boolean {
-    return this._CartService.cartProducts().some(
-      cartItem => cartItem.product?.id === item.id
-    );
+  isCart(item: any): boolean {
+    return this._CartService
+      .cartProducts()
+      .some((cartItem) => cartItem.product?.id === item.id);
   }
 
-  getCartItem(item:any) {
-    return this._CartService.cartProducts().find(
-      cartItem => cartItem.product?.id === item.id
-    );
+  getCartItem(item: any) {
+    return this._CartService
+      .cartProducts()
+      .find((cartItem) => cartItem.product?.id === item.id);
   }
 
   getAllCart(): void {
     if (this.cartId()) {
       this._CartService.getCart(this.cartId()).subscribe({
         next: (res) => {
-
           const products = res?.cartproduct || [];
 
           this._CartService.cartProducts.set(products);
 
-          this._CartService.cartCount.set(
-            products.length
-          );
-        }
-      })
+          this._CartService.cartCount.set(products.length);
+        },
+      });
     }
   }
 
-  addToCart():void{
+  addToCart(): void {
     const cartItem = this.getCartItem(this.productData);
 
     // 🟥 لو موجود → احذف
@@ -159,7 +207,7 @@ export class ProductPage implements OnInit {
         next: (res) => {
           this.getAllCart();
           this._ToastrService.warning('Product removed from cart successfully');
-        }
+        },
       });
       return;
     }
@@ -171,7 +219,7 @@ export class ProductPage implements OnInit {
       product_property: null,
       card: null,
       branded_page_product: null,
-      insurance: null
+      insurance: null,
     };
 
     this._CartService.addCartProduct(data).subscribe({
@@ -179,49 +227,42 @@ export class ProductPage implements OnInit {
         this.getAllCart();
         this._ToastrService.success('Product added to cart successfully');
       },
-      error:(err)=>{
-        this._ToastrService.warning(err.error.detail + '- CartId : ' + this.cartId());
-
-      }
+      error: (err) => {
+        this._ToastrService.warning(
+          err.error.detail + '- CartId : ' + this.cartId()
+        );
+      },
     });
   }
 
   isInCart(): boolean {
-    return this._CartService.cartProducts().some(
-      (cartItem: any) => cartItem.product?.id === this.productData?.id
-    );
+    return this._CartService
+      .cartProducts()
+      .some((cartItem: any) => cartItem.product?.id === this.productData?.id);
   }
-
 
   // حفظ العناصر اللي عليها animation
   fadeItems: Set<number> = new Set();
 
   // للتحقق إذا العنصر موجود في المفضلة
-  isFavorite(item:any): boolean {
+  isFavorite(item: any): boolean {
     if (!item) return false;
     return this._FavoriteService.isFavorite(item);
   }
 
   // إضافة / إزالة من المفضلة
-  addToFavorite(item:any): void {
+  addToFavorite(item: any): void {
+    const added = this._FavoriteService.toggle(item);
 
-    const added =
-    this._FavoriteService.toggle(item);
-
-    if(added){
-
-      this._ToastrService.success(
-        'Product added to favorites successfully'
-      );
+    if (added) {
+      this._ToastrService.success('Product added to favorites successfully');
 
       this.fadeItems.add(item.id);
 
       setTimeout(() => {
         this.fadeItems.delete(item.id);
-      },1000);
-
+      }, 1000);
     } else {
-
       this._ToastrService.warning(
         'Product removed from favorites successfully'
       );
@@ -234,30 +275,32 @@ export class ProductPage implements OnInit {
 
   // get related products
   getRelatedProducts(): void {
-    this._CategorieService.getProductsCategory(
-      '', // search
-      [this.productData?.category.id], // categories
-      [], // shop_categories
-      [], // subcategories
-      [], // brands
-      [], // graphicscard
-      [], // processors
-      [], // ram
-      [], // storage
-      '-id', // sort
-      10, // page_size
-      1 // page
-    ).subscribe({
-      next: (res) => {
-        this.productsRelated = res.results.filter(
-          (product: any) => product.id !== this.productSlug
-        );
-      }
-    });
+    this._CategorieService
+      .getProductsCategory(
+        '', // search
+        [this.productData?.category.id], // categories
+        [], // shop_categories
+        [], // subcategories
+        [], // brands
+        [], // graphicscard
+        [], // processors
+        [], // ram
+        [], // storage
+        '-id', // sort
+        5000, // page_size
+        1 // page
+      )
+      .subscribe({
+        next: (res) => {
+          this.productsRelated = res.results.filter(
+            (product: any) => product.id !== this.productSlug
+          );
+        },
+      });
   }
 
   // add related products to cart
-  addProductRelatedToCart(item:any):void{
+  addProductRelatedToCart(item: any): void {
     const cartItem = this.getCartItem(item);
 
     // 🟥 لو موجود → احذف
@@ -266,7 +309,7 @@ export class ProductPage implements OnInit {
         next: (res) => {
           this.getAllCart();
           this._ToastrService.warning('Product removed from cart successfully');
-        }
+        },
       });
       return;
     }
@@ -278,17 +321,16 @@ export class ProductPage implements OnInit {
       product_property: null,
       card: null,
       branded_page_product: null,
-      insurance: null
+      insurance: null,
     };
 
     this._CartService.addCartProduct(data).subscribe({
       next: () => {
         this.getAllCart();
         this._ToastrService.success('Product added to cart successfully');
-      }
+      },
     });
   }
-
 
   changeMain(index: number) {
     this.mainIndex = index;
@@ -297,39 +339,41 @@ export class ProductPage implements OnInit {
     this.mainIndex = (this.mainIndex + 1) % this.productImages.length;
   }
   prevImage() {
-    this.mainIndex = (this.mainIndex - 1 + this.productImages.length) % this.productImages.length;
+    this.mainIndex =
+      (this.mainIndex - 1 + this.productImages.length) %
+      this.productImages.length;
   }
 
   notify_checked = false;
   out_of_stock = true;
-  userEmail:string = ''
-  token = localStorage.getItem('token')
+  userEmail: string = '';
+  token = localStorage.getItem('token');
 
   notifyMe(event: Event) {
-    let userEmail = localStorage.getItem('userEmail')
+    let userEmail = localStorage.getItem('userEmail');
     const input = event.target as HTMLInputElement;
     this.notify_checked = input.checked;
 
     if (this.notify_checked) {
       let data = {
         product: this.productSlug,
-        email: userEmail
-      }
-      if(this.token){
+        email: userEmail,
+      };
+      if (this.token) {
         this._ProductService.notify(data).subscribe({
-          next:(res)=>{
-            this._ToastrService.success('Notification registered')
-          }
+          next: (res) => {
+            this._ToastrService.success('Notification registered');
+          },
         });
-      } else{
+      } else {
         let data = {
           product: this.productSlug,
-          email: this.userEmail
-        }
+          email: this.userEmail,
+        };
         this._ProductService.notify(data).subscribe({
-          next:(res)=>{
-            this._ToastrService.success('Notification registered')
-          }
+          next: (res) => {
+            this._ToastrService.success('Notification registered');
+          },
         });
       }
     }
@@ -346,37 +390,40 @@ export class ProductPage implements OnInit {
   }
 
   // حالة كل collapse
-  openSection: 'fullPrice' | 'installments' | 'payLater' | 'preOrder' | null = null;
+  openSection: 'fullPrice' | 'installments' | 'payLater' | 'preOrder' | null =
+    null;
   banksInstallment: any = [];
   filtered_banks: any = [];
 
-  tabsSection:string = 'fullPrice'
-  toggleSection(section: 'fullPrice' | 'installments' | 'payLater' | 'preOrder') {
-    this.tabsSection = section
+  tabsSection: string = 'fullPrice';
+  toggleSection(
+    section: 'fullPrice' | 'installments' | 'payLater' | 'preOrder'
+  ) {
+    this.tabsSection = section;
   }
 
-  installmentMsg:string = ''
+  installmentMsg: string = '';
   bank: any = 'cib';
-  getMessageInstallment():void{
+  getMessageInstallment(): void {
     this._ProductService.messageInstallment().subscribe({
-      next:(res)=>{
-        this.installmentMsg = res.message
-      }
-    })
+      next: (res) => {
+        this.installmentMsg = res.message;
+      },
+    });
   }
 
-  insurance_terms:any
+  insurance_terms: any;
   insuranceTerms() {
     this._ProductService.insuranceTerms().subscribe({
-      next:(res)=>{
+      next: (res) => {
         this.insurance_terms = res.data;
-      }
-    })
+      },
+    });
   }
 
-  getBanksInstallment(id:any):void {
+  getBanksInstallment(id: any): void {
     this._ProductService.installment(id).subscribe({
-      next:(res)=>{
+      next: (res) => {
         this.banksInstallment = res;
         for (let index = 0; index < this.banksInstallment.length; index++) {
           const element = this.banksInstallment[index];
@@ -384,18 +431,25 @@ export class ProductPage implements OnInit {
         }
 
         this.filtered_banks = this.filtered_banks.filter(
-          (tag:any, index:any, array:any) =>
-            array.findIndex((t:any) => t.id == tag.id) == index
+          (tag: any, index: any, array: any) =>
+            array.findIndex((t: any) => t.id == tag.id) == index
         );
 
-        for ( let banksInstallment_index = 0; banksInstallment_index < this.banksInstallment.length; banksInstallment_index++) {
-          const banksInstallment_element = this.banksInstallment[banksInstallment_index];
-          for ( let filtered_banks_index = 0; filtered_banks_index < this.filtered_banks.length; filtered_banks_index++ ) {
+        for (
+          let banksInstallment_index = 0;
+          banksInstallment_index < this.banksInstallment.length;
+          banksInstallment_index++
+        ) {
+          const banksInstallment_element =
+            this.banksInstallment[banksInstallment_index];
+          for (
+            let filtered_banks_index = 0;
+            filtered_banks_index < this.filtered_banks.length;
+            filtered_banks_index++
+          ) {
             const filtered_banks_element =
               this.filtered_banks[filtered_banks_index];
-            if (
-              banksInstallment_element.bank.id == filtered_banks_element.id
-            ) {
+            if (banksInstallment_element.bank.id == filtered_banks_element.id) {
               if (filtered_banks_element.months) {
                 filtered_banks_element.months.push(banksInstallment_element);
               } else {
@@ -404,11 +458,11 @@ export class ProductPage implements OnInit {
             }
           }
         }
-      }
+      },
     });
   }
 
-  install:any;
+  install: any;
   interest: any = 0;
   down = 0;
   downPrice: any;
@@ -416,12 +470,12 @@ export class ProductPage implements OnInit {
   payment_type: any;
   product_property_id: any;
 
-  choosePaymentType(val:any) {
+  choosePaymentType(val: any) {
     this.install = null;
     this.bank = null;
     this.payment_type = val;
   }
-  calculate(down:any, install:any, bank:any, interest:any) {
+  calculate(down: any, install: any, bank: any, interest: any) {
     this.install = install;
     this.interest = interest;
     if (down) {
@@ -434,10 +488,17 @@ export class ProductPage implements OnInit {
       down = '0';
     }
     if (this.product_property_id) {
-      this._ProductService.getInstallments(this.product_property_id,install,down,bank,this.interest).subscribe(
-          (res: any) => {
-            this.downPrice = res.monthly_payment;
-            /*
+      this._ProductService
+        .getInstallments(
+          this.product_property_id,
+          install,
+          down,
+          bank,
+          this.interest
+        )
+        .subscribe((res: any) => {
+          this.downPrice = res.monthly_payment;
+          /*
               if (this.product.old_price) {
                 this.productDetailsPro.getInstallementWithPrice(bank, this.product.old_price, install, down, this.interest).subscribe((ress: any) => {
                   this.oldDownPrice = ress.monthly_payment;
@@ -449,15 +510,20 @@ export class ProductPage implements OnInit {
                 this.spinner.hide();
               }
             */
-
-          }
-        );
+        });
     } else {
-      this._ProductService.getAccInstallments(this.productData?.id, install, down, bank, this.interest).subscribe(
-          (res: any) => {
-            this.downPrice = res.monthly_payment;
+      this._ProductService
+        .getAccInstallments(
+          this.productData?.id,
+          install,
+          down,
+          bank,
+          this.interest
+        )
+        .subscribe((res: any) => {
+          this.downPrice = res.monthly_payment;
 
-            /*
+          /*
               // Remove this case of display installment price in case old price
 
               if (this.product.old_price) {
@@ -471,8 +537,7 @@ export class ProductPage implements OnInit {
                 this.spinner.hide();
               }
             */
-          }
-        );
+        });
     }
   }
 }

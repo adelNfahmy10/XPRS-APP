@@ -1,7 +1,6 @@
 $main-color: #81fb37;
 
 :host {
-  display: block;
   width: 100%;
 }
 
@@ -13,6 +12,7 @@ $main-color: #81fb37;
   display: flex;
   align-items: center;
   overflow: visible;
+  border-radius: 20px;
 
   .bg-tabs {
     position: absolute;
@@ -20,7 +20,6 @@ $main-color: #81fb37;
     z-index: -1;
     overflow: hidden;
     pointer-events: none;
-    
 
     img {
       width: 100%;

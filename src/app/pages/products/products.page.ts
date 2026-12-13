@@ -19,6 +19,7 @@ import {
 import { CategorieService } from 'src/core/services/categories/categorie-service';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { BrandService } from 'src/core/services/brands/brand-service';
+import { CartBarComponent } from 'src/app/components/cart-bar/cart-bar.component';
 
 export interface ProductFilters {
   brands: string[];
@@ -61,6 +62,7 @@ export interface ProductFilters {
     CommonModule,
     FormsModule,
     RouterLink,
+    CartBarComponent,
   ],
 })
 export class ProductsPage implements OnInit {
@@ -122,7 +124,7 @@ export class ProductsPage implements OnInit {
               [],
               [],
               'stock',
-              20,
+              5000,
               1
             )
             .subscribe({
@@ -147,7 +149,7 @@ export class ProductsPage implements OnInit {
               [],
               [],
               'stock',
-              20,
+              5000,
               1
             )
             .subscribe({
@@ -303,7 +305,7 @@ export class ProductsPage implements OnInit {
   }
 
   resetFilters(): void {
-    this.searchBar.value = ''; // 👈 ده المهم
+    this.searchBar.value = '';
     this.searchTerm = '';
     this.selectedSort = '';
 
