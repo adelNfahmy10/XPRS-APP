@@ -1,20 +1,59 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonContent, IonHeader, IonTitle, IonToolbar, IonSearchbar, IonLabel, IonList, IonItem, IonButtons, IonMenuButton, IonIcon, IonSkeletonText, IonThumbnail, IonButton, IonRefresher, IonRefresherContent } from '@ionic/angular/standalone';
+import {
+  IonContent,
+  IonHeader,
+  IonTitle,
+  IonToolbar,
+  IonSearchbar,
+  IonLabel,
+  IonList,
+  IonItem,
+  IonButtons,
+  IonMenuButton,
+  IonIcon,
+  IonSkeletonText,
+  IonThumbnail,
+  IonButton,
+  IonRefresher,
+  IonRefresherContent,
+  IonBackButton,
+} from '@ionic/angular/standalone';
 import { debounceTime, distinctUntilChanged, Subject, switchMap } from 'rxjs';
 import { CategorieService } from 'src/core/services/categories/categorie-service';
 import { RouterLink } from '@angular/router';
-
+import { CartBarComponent } from 'src/app/components/cart-bar/cart-bar.component';
 
 @Component({
   selector: 'app-search',
   templateUrl: './search.page.html',
   styleUrls: ['./search.page.scss'],
   standalone: true,
-  imports: [IonRefresherContent, IonRefresher, IonButton, IonSkeletonText, IonButtons, IonItem, IonList, IonLabel, IonSearchbar, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, RouterLink, IonMenuButton, IonThumbnail ]
+  imports: [
+    IonBackButton,
+    IonRefresherContent,
+    IonRefresher,
+    IonButton,
+    IonSkeletonText,
+    IonButtons,
+    IonItem,
+    IonList,
+    IonLabel,
+    IonSearchbar,
+    IonContent,
+    IonHeader,
+    IonTitle,
+    IonToolbar,
+    CommonModule,
+    FormsModule,
+    RouterLink,
+    IonMenuButton,
+    IonThumbnail,
+    CartBarComponent,
+  ],
 })
-export class SearchPage implements OnInit{
+export class SearchPage implements OnInit {
   private readonly _CategorieService = inject(CategorieService);
 
   private searchSubject = new Subject<string>();
@@ -24,19 +63,17 @@ export class SearchPage implements OnInit{
   isLoading: boolean = false;
 
   ngOnInit(): void {
-     this.searchSubject.pipe(
-      debounceTime(400),
-      distinctUntilChanged()
-    ).subscribe(value => {
+    this.searchSubject
+      .pipe(debounceTime(400), distinctUntilChanged())
+      .subscribe((value) => {
+        if (!value.trim()) {
+          this.searchResults = [];
+          this.noResults = '';
+          return;
+        }
 
-      if (!value.trim()) {
-        this.searchResults = [];
-        this.noResults = '';
-        return;
-      }
-
-      this.getSearchResult(value);
-    });
+        this.getSearchResult(value);
+      });
   }
 
   handleRefresh(event: any) {
@@ -55,47 +92,52 @@ export class SearchPage implements OnInit{
 
   // Get Search Results
   getSearchResult(query: string): void {
-
     this.isLoading = true;
     this.searchResults = [];
 
-    this._CategorieService.getProducts(
-      query,
-      [],
-      [],
-      [],
-      [],
-      [],
-      [],
-      [],
-      [],
-      '-id',
-      9,
-      1,
-      '0',
-      '10000',
-      '',
-      '',
-      '',
-      '',
-      '',
-      '',
-      '',
-      '',
-      ''
-    ).subscribe({
-      next: (res) => {
-        this.isLoading = false;
-        this.searchResults = res.results || [];
+    this._CategorieService
+      .getProducts(
+        query,
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        '-id',
+        5000,
+        1,
+        '0',
+        '10000',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        '',
+        ''
+      )
+      .subscribe({
+        next: (res) => {
+          this.isLoading = false;
 
-        this.noResults = this.searchResults.length ? '' : 'No products found';
-      },
-      error: () => {
-        this.isLoading = false;
-        this.searchResults = [];
-        this.noResults = 'Something went wrong';
-      }
-    });
+          const products = res.results || [];
+
+          this.searchResults = [
+            ...products.filter(
+              (product: any) => product.availability === 'In Stock'
+            ),
+            ...products.filter(
+              (product: any) => product.availability !== 'In Stock'
+            ),
+          ];
+
+          this.noResults = this.searchResults.length ? '' : 'No products found';
+        },
+      });
   }
-
 }

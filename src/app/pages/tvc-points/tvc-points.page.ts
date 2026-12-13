@@ -147,7 +147,6 @@ export class TvcPointsPage implements OnInit {
 
         try {
           this.points = typeof res === 'string' ? JSON.parse(res) : res;
-          console.log(res);
 
           this.isLoading = false;
           this.loadError = false;

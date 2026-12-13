@@ -55,8 +55,6 @@ export class CategoriesPage implements OnInit {
       next: (res) => {
         this.categories = res;
         event.target.complete();
-
-        console.log(this.categories);
       },
       error: () => {
         event.target.complete();

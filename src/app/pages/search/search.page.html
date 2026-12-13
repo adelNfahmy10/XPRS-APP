@@ -1,123 +1,159 @@
-<ion-header [translucent]="true">
+<!-- <ion-header class="search-header">
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
-    <ion-title class="text-center me-5">Search</ion-title>
+
+    <ion-title>Search</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button fill="clear" routerLink="/home" class="close-button">
+        <i class="fa-solid fa-xmark"></i>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header> -->
+
+<ion-header [translucent]="true" class="products-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button class="custom-back-button" text="" defaultHref="/home">
+      </ion-back-button>
+    </ion-buttons>
+
+    <ion-title class="text-center">Search</ion-title>
+
+    <ion-buttons slot="end">
+      <div class="d-flex align-items-center gap-2 me-1">
+        <div routerLink="/cart" class="cart-bar position-relative text-center">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <app-cart-bar></app-cart-bar>
+        </div>
+      </div>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
   <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
-    <ion-refresher-content pullingIcon="arrow-down" refreshingSpinner="circles">
-    </ion-refresher-content>
+    <ion-refresher-content
+      pullingIcon="arrow-down"
+      refreshingSpinner="circles"
+    ></ion-refresher-content>
   </ion-refresher>
 
-  <div class="search p-3">
-    <!-- Search Header -->
-    <div class="search-inputs d-flex align-items-center gap-2 me-1">
-      <ion-searchbar
-        class="custom-searchbar flex-grow-1"
-        placeholder="Search products..."
-        show-clear-button="focus"
-        [(ngModel)]="searchItem"
-        (input)="onSearchChange()"
-      >
-      </ion-searchbar>
+  <main class="search-page">
+    <!-- SEARCH -->
+    <section class="search-section">
+      <span class="search-eyebrow">DISCOVER YOUR STYLE</span>
+      <h1>Discover Your <span> Next Favorite.</span></h1>
 
-      <ion-button fill="clear" class="text-secondary" routerLink="/home">
-        close
-      </ion-button>
-    </div>
+      <div class="search-field">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
 
-    <!-- Loading -->
-    @if (isLoading) { @for(item of [1,2,3]; track item){
+        <input
+          type="text"
+          placeholder="Search products, brands..."
+          [(ngModel)]="searchItem"
+          (input)="onSearchChange()"
+          autocomplete="off"
+        />
 
-    <ion-item>
-      <ion-thumbnail slot="start">
-        <ion-skeleton-text animated></ion-skeleton-text>
-      </ion-thumbnail>
-
-      <ion-label>
-        <h3>
-          <ion-skeleton-text animated style="width: 70%"></ion-skeleton-text>
-        </h3>
-
-        <p>
-          <ion-skeleton-text animated style="width: 40%"></ion-skeleton-text>
-        </p>
-      </ion-label>
-    </ion-item>
-
-    } }
-
-    <!-- No Result -->
-    @if(noResults && !isLoading){
-
-    <div class="empty-state text-center py-5">
-      <h5 class="mt-3">
-        <i class="fa-solid fa-magnifying-glass-minus"></i>
-        No products found
-      </h5>
-
-      <small> Try another keyword </small>
-    </div>
-
-    }
-
-    <!-- Search Results -->
-    @if(searchItem){
-    <div class="products-category mt-3">
-      <ion-list lines="none">
-        @for(product of searchResults; track product.id){
-
-        <ion-item
-          class="product-item rounded mb-2"
-          [routerLink]="'/product/' + product.id"
+        @if(searchItem) {
+        <button
+          type="button"
+          class="clear-search"
+          (click)="searchItem = ''; onSearchChange()"
         >
-          <div class="row g-3 py-2 w-100">
-            <div class="col-4">
-              <div class="product-image">
-                <img
-                  loading="lazy"
-                  [src]="product?.picture1 || product?.picture2"
-                  [alt]="product?.name"
-                />
-
-                @if(product?.availability == 'Out Of Stock'){
-
-                <div class="out-of-stock">
-                  <span> Sold Out </span>
-                </div>
-
-                }
-              </div>
-            </div>
-
-            <div class="col-8">
-              <div class="product-details">
-                <h6>{{product?.name}}</h6>
-
-                <span class="main-color fw-bold">
-                  {{product?.price | number}} EGP
-                </span>
-              </div>
-            </div>
-          </div>
-        </ion-item>
-
+          <i class="fa-solid fa-xmark"></i>
+        </button>
         }
-      </ion-list>
-    </div>
-    } @else {
-    <div class="empty-state text-center py-5">
-      <h5 class="mt-3">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        Search for products
-      </h5>
+      </div>
+    </section>
 
-      <small> Start typing to explore products </small>
-    </div>
+    <!-- RESULTS HEADER -->
+    @if(searchItem) {
+    <section class="results-header">
+      <div>
+        <span class="results-eyebrow">YOUR SEARCH</span>
+        <h2>Search results</h2>
+      </div>
+
+      @if(searchResults.length > 0 && !isLoading) {
+      <span class="results-count"> {{ searchResults.length }} products </span>
+      }
+    </section>
     }
-  </div>
+
+    <!-- PRODUCTS -->
+    @if(searchItem && searchResults.length > 0) {
+    <section class="products-list">
+      @for(product of searchResults; track product.id) {
+      <article class="product-card" [routerLink]="'/product/' + product.id">
+        <div class="product-image">
+          <img
+            loading="lazy"
+            [src]="product?.picture1 || product?.picture2"
+            [alt]="product?.name"
+          />
+
+          @if(product?.availability == 'Out Of Stock') {
+          <span class="out-of-stock">SOLD OUT</span>
+          }
+
+          <span class="image-arrow">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </span>
+        </div>
+
+        <div class="product-info">
+          <div class="product-details">
+            <span class="product-label">XPRS COLLECTION</span>
+            <h3>{{ product?.name }}</h3>
+          </div>
+
+          <div class="product-footer">
+            <div class="price-wrapper">
+              <span class="price-label">PRICE</span>
+
+              <p class="product-price">
+                {{ product?.price | number }}
+                <small>EGP</small>
+              </p>
+            </div>
+
+            <span class="product-arrow">
+              <i class="fa-solid fa-arrow-right"></i>
+            </span>
+          </div>
+        </div>
+      </article>
+      }
+    </section>
+    }
+
+    <!-- NO RESULTS -->
+    @if(noResults && !isLoading) {
+    <section class="empty-state">
+      <div class="empty-icon">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+
+      <h2>No products found</h2>
+      <p>Try searching with another keyword.</p>
+    </section>
+    }
+
+    <!-- INITIAL STATE -->
+    @if(!searchItem) {
+    <section class="initial-state">
+      <div class="initial-icon">
+        <i class="fa-solid fa-bag-shopping"></i>
+      </div>
+
+      <h2>Discover something new</h2>
+      <p>Search and discover your favorite products.</p>
+    </section>
+    }
+  </main>
 </ion-content>

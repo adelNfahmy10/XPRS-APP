@@ -197,7 +197,6 @@ export class ProductsPage implements OnInit {
               next: (res) => {
                 this.productsRelated = res?.results;
                 this.filteredProducts = [...this.productsRelated];
-                console.log(this.filteredProducts);
               },
             });
         }
@@ -223,7 +222,6 @@ export class ProductsPage implements OnInit {
               next: (res) => {
                 this.productsRelated = res?.results;
                 this.filteredProducts = [...this.productsRelated];
-                console.log(this.filteredProducts);
               },
             });
         }

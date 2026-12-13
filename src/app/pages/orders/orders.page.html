@@ -1,9 +1,24 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/home"></ion-back-button>
+      <ion-back-button class="custom-back-button" text="" defaultHref="/home">
+      </ion-back-button>
     </ion-buttons>
-    <ion-title class="text-center me-5">Orders</ion-title>
+
+    <ion-title class="text-center">Orders</ion-title>
+
+    <ion-buttons slot="end">
+      <div class="d-flex align-items-center gap-2 me-1">
+        <div class="search-bar" routerLink="/search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+
+        <div routerLink="/cart" class="cart-bar position-relative text-center">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <app-cart-bar></app-cart-bar>
+        </div>
+      </div>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
@@ -13,91 +28,162 @@
     </ion-refresher-content>
   </ion-refresher>
 
-  <section class="orders p-2">
-    <div class="order-header">
-      <div class="d-flex justify-content-between align-items-center w-100">
-        <h2 class="card-title m-0 mt-2">All Order List</h2>
+  <section class="orders-page">
+    <!-- Page Heading -->
+    <div class="orders-heading">
+      <div>
+        <span class="section-eyebrow">MY ACCOUNT</span>
+        <h2>My Orders</h2>
+        <p>Track and manage all your orders in one place.</p>
+      </div>
+
+      <div class="orders-count">
+        <i class="fa-solid fa-box-open"></i>
+        <span>{{ allOrders.length }}</span>
+        <small>Orders</small>
       </div>
     </div>
 
-    <div class="order-table mt-3 rounded-3">
-      <div class="table-responsive rounded-3">
-        <table
-          class="table align-middle text-nowrap table-hover table-centered"
-        >
-          <thead>
-            <tr>
-              <th>Order Id</th>
-              <th>Product(s)</th>
-              <th>Date</th>
-              <th>Amount</th>
-              <th>Address</th>
-              <th>Status</th>
-              <th>Paid</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (item of allOrders; track $index) {
-            <tr>
-              <td>{{ item.id }}</td>
-              <td>
-                @for(product of item.orderproducts; track $index){
-                <div
-                  class="d-flex align-items-center gap-2 me-1 mt-1 border-bottom"
-                >
-                  <div>
-                    <img
-                      [src]="product.picture"
-                      [alt]="product.name"
-                      class="avatar-md rounded-circle"
-                    />
-                  </div>
-                  <div class="d-flex flex-column">
-                    <a
-                      href="javascript:void(0);"
-                      class="main-color fw-bold fs-15"
-                      >{{ product.product.name.slice(0,40)}}...</a
-                    >
-                    <a
-                      href="javascript:void(0);"
-                      class="text-dark fw-medium fs-10"
-                      >{{ product.product.category }}</a
-                    >
-                    <a
-                      href="javascript:void(0);"
-                      class="text-dark fw-medium fs-12"
-                      >{{ product.total }} EGP
-                    </a>
-                  </div>
-                </div>
-                }
-              </td>
-              <td>{{ item.date_placed | date}}</td>
-              <td>{{ item.total | number}} EGP</td>
-              <td>{{ item._address }}</td>
-              <td>{{ item.status }}</td>
-              <td>
-                <span
-                  class="badge text-white fs-11"
-                  [ngClass]="
-                      item.paid == true ? 'bg-success' : 'bg-warning'"
-                  >{{ item.paid ? "Paid" : "Pending" }}</span
-                >
-              </td>
-              <td>
-                <div class="text-center">
-                  <i
-                    class="ri-delete-bin-line fs-20 text-danger"
-                    (click)="cancelOrder(item)"
-                  ></i>
-                </div>
-              </td>
-            </tr>
+    <!-- Orders List -->
+    @if (allOrders.length) {
+    <div class="orders-list">
+      @for (item of allOrders; track item.id) {
+      <article class="order-card">
+        <!-- Card Header -->
+        <div class="order-card-header">
+          <div class="order-reference">
+            <span class="order-label">ORDER ID</span>
+            <h3>#{{ item.id }}</h3>
+            <span class="order-date">
+              <i class="fa-regular fa-calendar"></i>
+              {{ item.date_placed | date:'dd MMM yyyy' }}
+            </span>
+          </div>
+
+          <div class="order-status">
+            <span class="status-label">STATUS</span>
+            <span class="status-badge"> {{ item.status }} </span>
+          </div>
+        </div>
+
+        <div class="order-divider"></div>
+
+        <!-- Products -->
+        <div class="order-products-section">
+          <div class="section-title">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span>Products</span>
+            <span class="products-count">
+              {{ item.orderproducts?.length || 0 }}
+            </span>
+          </div>
+
+          <div class="order-products">
+            @for (product of item.orderproducts; track $index) {
+            <div class="order-product">
+              <div class="product-image">
+                <img
+                  [src]="product.picture || 'assets/icon/xprs_spinner.gif'"
+                  [alt]="product.product?.name || 'Product'"
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="product-details">
+                <h4>
+                  {{ product.product?.name?.slice(0, 40) }} @if
+                  (product.product?.name?.length > 40) { ... }
+                </h4>
+
+                <span class="product-category">
+                  {{ product.product?.category }}
+                </span>
+
+                <span class="product-price">
+                  {{ product.total | number }} EGP
+                </span>
+              </div>
+            </div>
             }
-          </tbody>
-        </table>
-      </div>
+          </div>
+        </div>
+
+        <div class="order-divider"></div>
+
+        <!-- Order Information -->
+        <div class="order-information">
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fa-solid fa-location-dot"></i>
+            </div>
+            <div class="info-content">
+              <span>Delivery Address</span>
+              <p>{{ item._address || 'No address available' }}</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fa-solid fa-credit-card"></i>
+            </div>
+            <div class="info-content">
+              <span>Payment Status</span>
+              <p>
+                <span
+                  class="payment-badge"
+                  [ngClass]="item.paid ? 'is-paid' : 'is-pending'"
+                >
+                  <i
+                    class="fa-solid"
+                    [ngClass]="item.paid ? 'fa-circle-check' : 'fa-clock'"
+                  >
+                  </i>
+                  {{ item.paid ? 'Paid' : 'Pending' }}
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Footer -->
+        <div class="order-card-footer">
+          <div class="order-total">
+            <span>Total Amount</span>
+            <strong>{{ item.total | number }} <small>EGP</small></strong>
+          </div>
+
+          <button
+            type="button"
+            class="cancel-order-btn"
+            (click)="cancelOrder(item)"
+          >
+            <i class="fa-regular fa-trash-can"></i>
+            Cancel Order
+          </button>
+        </div>
+      </article>
+      }
     </div>
+    } @else {
+
+    <!-- Empty State -->
+    <div class="empty-orders">
+      <div class="empty-icon">
+        <i class="fa-solid fa-box-open"></i>
+      </div>
+
+      <h3>No Orders Yet</h3>
+      <p>
+        You haven't placed any orders yet. Start exploring and find something
+        you love.
+      </p>
+
+      <button type="button" class="shop-now-btn" routerLink="/home">
+        Start Shopping
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+
+    }
   </section>
 </ion-content>
