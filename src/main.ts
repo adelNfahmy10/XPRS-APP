@@ -1,6 +1,15 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { RouteReuseStrategy, provideRouter, withPreloading, PreloadAllModules, withRouterConfig } from '@angular/router';
-import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular/standalone';
+import {
+  RouteReuseStrategy,
+  provideRouter,
+  withPreloading,
+  PreloadAllModules,
+  withRouterConfig,
+} from '@angular/router';
+import {
+  IonicRouteStrategy,
+  provideIonicAngular,
+} from '@ionic/angular/standalone';
 import { provideAnimations } from '@angular/platform-browser/animations';
 
 import { routes } from './app/app.routes';
@@ -10,7 +19,11 @@ import { provideToastr } from 'ngx-toastr';
 
 // import function to register Swiper custom elements
 import { register } from 'swiper/element/bundle';
-import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
+import {
+  provideHttpClient,
+  withFetch,
+  withInterceptors,
+} from '@angular/common/http';
 import { headerInterceptor } from './core/interceptors/header/header-interceptor';
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { importProvidersFrom } from '@angular/core';
@@ -27,12 +40,25 @@ bootstrapApplication(AppComponent, {
       routes,
       withPreloading(PreloadAllModules),
       withRouterConfig({
-        onSameUrlNavigation: 'reload'
+        onSameUrlNavigation: 'reload',
       })
     ),
-    provideHttpClient(withFetch(), withInterceptors([headerInterceptor,loadingInterceptor, authInterceptor])),
+    provideHttpClient(
+      withFetch(),
+      withInterceptors([headerInterceptor, loadingInterceptor, authInterceptor])
+    ),
     provideAnimations(),
-    provideToastr(),
+    provideToastr({
+      timeOut: 3000,
+      positionClass: 'toast-top-right',
+      closeButton: true,
+      progressBar: true,
+      newestOnTop: true,
+      preventDuplicates: true,
+      enableHtml: false,
+      tapToDismiss: true,
+      toastClass: 'ngx-toastr',
+    }),
     importProvidersFrom(NgxSpinnerModule),
   ],
 });
