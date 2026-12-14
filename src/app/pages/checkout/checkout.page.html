@@ -1,197 +1,472 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/cart"></ion-back-button>
+      <ion-back-button class="custom-back-button" text="" defaultHref="/cart">
+      </ion-back-button>
     </ion-buttons>
-    <ion-title class="text-center me-5">Checkout</ion-title>
+
+    <ion-title class="text-center">My Cart</ion-title>
+
+    <ion-buttons slot="end">
+      <div class="d-flex align-items-center gap-2 me-1">
+        <div class="search-bar" routerLink="/search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+      </div>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" class="checkout-content">
+  <!-- REFRESHER -->
   <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
     <ion-refresher-content pullingIcon="arrow-down" refreshingSpinner="circles">
     </ion-refresher-content>
   </ion-refresher>
 
-  <section class="checkout p-3" id="checkout">
-    <div class="checkout-form">
-      <div class="form-title mb-3">
-        <h3 class="m-0 mb-2">Address</h3>
-        <h5 class="m-0">Shipping</h5>
+  <section class="checkout-page" id="checkout">
+    <!-- PAGE HEADER -->
+    <div class="checkout-header">
+      <div class="header-icon">
+        <i class="fa-solid fa-location-dot"></i>
       </div>
-      <form class="d-flex flex-column gap-3" [formGroup]="checkoutForm">
-        <!-- Name -->
-        <div class="fullName">
-          <label for="fullName">Name</label>
-          <input
-            id="fullName"
-            formControlName="_name"
-            name="fullName"
-            type="text"
-            class="form-control w-100"
-            placeholder="*Name..."
-          />
+
+      <div class="header-content">
+        <span class="eyebrow">ALMOST THERE</span>
+        <h1>Checkout<span>.</span></h1>
+        <p>Complete your details to get your order delivered.</p>
+      </div>
+
+      <div class="secure-badge">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>Secure</span>
+      </div>
+    </div>
+
+    <!-- CHECKOUT PROGRESS -->
+    <div class="checkout-progress">
+      <div class="progress-step completed">
+        <span class="step-icon">
+          <i class="fa-solid fa-check"></i>
+        </span>
+        <span>Cart</span>
+      </div>
+
+      <div class="progress-line active"></div>
+
+      <div class="progress-step current">
+        <span class="step-icon">02</span>
+        <span>Address</span>
+      </div>
+
+      <div class="progress-line"></div>
+
+      <div class="progress-step">
+        <span class="step-icon">03</span>
+        <span>Complete</span>
+      </div>
+    </div>
+
+    <!-- LOADING -->
+    @if(isLoadingCart) {
+    <div class="checkout-loading">
+      <i class="fa-solid fa-circle-notch fa-spin"></i>
+      <span>Loading your cart...</span>
+    </div>
+    } @if(!isLoadingCart && cartProducts().length === 0) {
+
+    <div class="checkout-empty">
+      <div class="empty-icon">
+        <i class="fa-solid fa-bag-shopping"></i>
+      </div>
+
+      <h3>Your cart is empty</h3>
+      <p>Add some products before proceeding to checkout.</p>
+
+      <button type="button" class="checkout-button" routerLink="/categories">
+        Explore products
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+
+    } @else if(!isLoadingCart) {
+
+    <form
+      class="checkout-form"
+      [formGroup]="checkoutForm"
+      (ngSubmit)="submitCheckout()"
+      novalidate
+    >
+      <!-- SHIPPING -->
+      <div class="section-card">
+        <div class="section-heading">
+          <div class="section-heading-icon">
+            <i class="fa-solid fa-truck-fast"></i>
+          </div>
+
+          <div>
+            <h2>Shipping details</h2>
+            <p>Where should we deliver your order?</p>
+          </div>
+
+          <span class="required-label">REQUIRED</span>
         </div>
 
-        <!-- Email -->
-        <div class="email">
-          <label for="email">Email</label>
-          <input
-            id="email"
-            formControlName="_email"
-            name="email"
-            type="email"
-            class="form-control w-100"
-            placeholder="*Email..."
-          />
-        </div>
+        <div class="form-grid">
+          <!-- NAME -->
+          <div class="form-field full-width">
+            <label for="fullName">Full name</label>
 
-        <!-- Phone -->
-        <div class="phone">
-          <label for="phone">Phone</label>
-          <input
-            id="phone"
-            formControlName="_phone"
-            name="phone"
-            type="tel"
-            class="form-control w-100"
-            placeholder="*Phone Number..."
-          />
-        </div>
+            <div class="input-wrapper" [class.invalid]="hasError('_name')">
+              <i class="fa-regular fa-user"></i>
 
-        <!-- Address -->
-        <div class="address">
-          <label for="address">Address</label>
-          <input
-            id="address"
-            formControlName="_address"
-            name="address"
-            type="text"
-            class="form-control w-100"
-            placeholder="*Address..."
-          />
-        </div>
+              <input
+                id="fullName"
+                formControlName="_name"
+                name="fullName"
+                type="text"
+                placeholder="Enter your full name"
+                autocomplete="name"
+              />
+            </div>
 
-        <!-- City -->
-        <div class="city">
-          <label for="city">City</label>
-          <select
-            selectFormInput
-            class="form-control"
-            id="city"
-            placeholder="Select Country"
-            formControlName="_city"
-            name="city"
-          >
-            <option value="" selected disabled>Choose a city</option>
-            @for (city of cities; track $index) {
-            <option [value]="city">{{city}}</option>
+            @if(hasError('_name')) {
+            <small class="field-error">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              {{getFieldError('_name')}}
+            </small>
             }
-          </select>
+          </div>
+
+          <!-- EMAIL -->
+          <div class="form-field">
+            <label for="email">Email address</label>
+
+            <div class="input-wrapper" [class.invalid]="hasError('_email')">
+              <i class="fa-regular fa-envelope"></i>
+
+              <input
+                id="email"
+                formControlName="_email"
+                name="email"
+                type="email"
+                placeholder="example@email.com"
+                autocomplete="email"
+              />
+            </div>
+
+            @if(hasError('_email')) {
+            <small class="field-error">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              {{getFieldError('_email')}}
+            </small>
+            }
+          </div>
+
+          <!-- PHONE -->
+          <div class="form-field">
+            <label for="phone">Phone number</label>
+
+            <div class="input-wrapper" [class.invalid]="hasError('_phone')">
+              <i class="fa-solid fa-phone"></i>
+
+              <input
+                id="phone"
+                formControlName="_phone"
+                name="phone"
+                type="tel"
+                placeholder="01XXXXXXXXX"
+                autocomplete="tel"
+                inputmode="tel"
+              />
+            </div>
+
+            @if(hasError('_phone')) {
+            <small class="field-error">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              {{getFieldError('_phone')}}
+            </small>
+            }
+          </div>
+
+          <!-- ADDRESS -->
+          <div class="form-field full-width">
+            <label for="address">Street address</label>
+
+            <div class="input-wrapper" [class.invalid]="hasError('_address')">
+              <i class="fa-solid fa-map-pin"></i>
+
+              <input
+                id="address"
+                formControlName="_address"
+                name="address"
+                type="text"
+                placeholder="Building, street, apartment..."
+                autocomplete="street-address"
+              />
+            </div>
+
+            @if(hasError('_address')) {
+            <small class="field-error">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              {{getFieldError('_address')}}
+            </small>
+            }
+          </div>
+
+          <!-- CITY -->
+          <div class="form-field full-width">
+            <label for="city">City</label>
+
+            <div
+              class="input-wrapper select-wrapper"
+              [class.invalid]="hasError('_city')"
+            >
+              <i class="fa-solid fa-city"></i>
+
+              <select id="city" formControlName="_city" name="city">
+                <option value="" disabled>Choose your city</option>
+
+                @for(city of cities; track city) {
+                <option [value]="city">{{city}}</option>
+                }
+              </select>
+
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+
+            @if(hasError('_city')) {
+            <small class="field-error">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              {{getFieldError('_city')}}
+            </small>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- BILLING ADDRESS -->
+      <div class="section-card billing-card">
+        <div class="section-heading">
+          <div class="section-heading-icon">
+            <i class="fa-regular fa-credit-card"></i>
+          </div>
+
+          <div>
+            <h2>Billing address</h2>
+            <p>Choose where your billing details belong.</p>
+          </div>
         </div>
 
-        <!-- Check Biling Address-->
-        <p class="title-biling fw-bold mt-1 mb-0">Biling</p>
-        <div class="checkBiling w-100 d-flex align-items-center gap-2 me-1">
+        <label class="billing-option" for="customCheckcolor2">
           <input
-            (click)="toggleBilingAddress()"
+            (change)="toggleBilingAddress($event)"
+            [checked]="showBilingAddress"
             type="checkbox"
-            class="form-check-input m-0"
+            class="billing-checkbox"
             id="customCheckcolor2"
           />
-          <label class="form-check-label m-0" for="customCheckcolor2"
-            >Use the same as above
-          </label>
-        </div>
 
-        @if(showBilingAddress){
-        <!-- Biling City -->
-        <div class="city">
-          <label for="bilingCity">City</label>
-          <select
-            selectFormInput
-            class="form-control"
-            id="bilingCity"
-            placeholder="Select Country"
-            name="bilingCity"
-            formControlName="_biling_city"
-          >
-            <option value="" selected disabled>Choose a city</option>
-            @for (city of cities; track $index) {
-            <option [value]="city">{{city}}</option>
+          <span class="custom-check">
+            <i class="fa-solid fa-check"></i>
+          </span>
+
+          <span class="billing-option-text">
+            <strong>Use a different billing address</strong>
+            <small>My billing address is different from shipping.</small>
+          </span>
+        </label>
+
+        @if(showBilingAddress) {
+
+        <div class="form-grid billing-fields">
+          <!-- BILLING CITY -->
+          <div class="form-field full-width">
+            <label for="bilingCity">Billing city</label>
+
+            <div
+              class="input-wrapper select-wrapper"
+              [class.invalid]="hasError('_biling_city')"
+            >
+              <i class="fa-solid fa-city"></i>
+
+              <select
+                id="bilingCity"
+                formControlName="_biling_city"
+                name="bilingCity"
+              >
+                <option value="" disabled>Choose your city</option>
+
+                @for(city of cities; track city) {
+                <option [value]="city">{{city}}</option>
+                }
+              </select>
+
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+
+            @if(hasError('_biling_city')) {
+            <small class="field-error">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              {{getFieldError('_biling_city')}}
+            </small>
             }
-          </select>
+          </div>
+
+          <!-- BILLING ADDRESS -->
+          <div class="form-field full-width">
+            <label for="billingAddress">Billing street address</label>
+
+            <div
+              class="input-wrapper"
+              [class.invalid]="hasError('_billing_address')"
+            >
+              <i class="fa-solid fa-map-pin"></i>
+
+              <input
+                id="billingAddress"
+                formControlName="_billing_address"
+                name="billingAddress"
+                type="text"
+                placeholder="Enter billing address"
+              />
+            </div>
+
+            @if(hasError('_billing_address')) {
+            <small class="field-error">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              {{getFieldError('_billing_address')}}
+            </small>
+            }
+          </div>
         </div>
 
-        <!-- Biling Address -->
-        <div class="address">
-          <label for="biligAddress">Address</label>
-          <input
-            id="biligAddress"
-            formControlName="_billing_address"
-            name="biligAddress"
-            type="text"
-            class="form-control w-100"
-            placeholder="*Address..."
-          />
-        </div>
         }
+      </div>
 
-        <!-- Hear Us -->
-        <!-- <div class="hear-us">
-          <select
-            selectFormInput
-            class="form-control"
-            id="Hear About Us"
-            name="Hear About Us"
-            formControlName="hear"
-          >
-            <option value="" selected disabled>How did you hear about us?</option>
-            @for (hear of hearAboutUs; track $index) {
-              <option [value]="hear">{{hear}}</option>
-            }
-          </select>
-        </div> -->
+      <!-- PAYMENT -->
+      <div class="section-card payment-card">
+        <div class="section-heading">
+          <div class="section-heading-icon">
+            <i class="fa-solid fa-wallet"></i>
+          </div>
 
-        <div class="payments">
-          <p class="title-form fw-bold mb-1">Payment Method</p>
-          @for (pay of payments_arr_avail; track $index) { @if(pay.code == 1){
-          <div
-            class="form-check form-check-inline d-flex align-items-center gap-2 me-1"
+          <div>
+            <h2>Payment method</h2>
+            <p>Select how you want to pay.</p>
+          </div>
+        </div>
+
+        <div class="payment-options">
+          @for(pay of payments_arr_avail; track $index) { @if(pay.code === 1) {
+
+          <label
+            class="payment-option"
+            [class.selected]="checkoutForm.get('payment_method')?.value == pay.code"
           >
             <input
-              class="form-check-input"
               formControlName="payment_method"
               type="radio"
               name="payment_method"
-              id="payment_method"
+              [id]="'payment_method_' + pay.code"
               [value]="pay.code"
             />
-            <div>
-              <img
-                src="assets/images/checkout-image/cash.png"
-                class="payment-image"
-                [alt]="pay.name"
-              />
-              <label class="form-check-label" for="payment_method"
-                >{{pay.name}}</label
-              >
+
+            <span class="payment-radio"></span>
+
+            <div class="payment-icon">
+              <img [src]="pay.image" [alt]="pay.name" />
             </div>
-          </div>
+
+            <div class="payment-info">
+              <strong>{{pay.name}}</strong>
+              <small>Pay when your order arrives</small>
+            </div>
+
+            <span class="payment-tag">Available</span>
+          </label>
+
           } }
         </div>
 
-        <div class="btn-checkout text-center mt-2">
-          <button
-            class="btn checkout w-100 rounded-4 fw-bold"
-            type="button"
-            [disabled]="checkoutForm.invalid"
-            (click)="submitCheckout()"
-          >
-            Checkout
-          </button>
+        @if(hasError('payment_method')) {
+        <small class="field-error payment-error">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          {{getFieldError('payment_method')}}
+        </small>
+        } @if(!payments_arr_avail.length) {
+        <div class="payment-unavailable">
+          <i class="fa-solid fa-circle-info"></i>
+          Payment methods are currently unavailable.
         </div>
-      </form>
-    </div>
+        }
+
+        <div class="payment-security">
+          <i class="fa-solid fa-lock"></i>
+          <span>Your checkout information is handled securely.</span>
+        </div>
+      </div>
+
+      <!-- ORDER SUMMARY -->
+      <div class="section-card order-summary">
+        <div class="section-heading">
+          <div class="section-heading-icon">
+            <i class="fa-solid fa-receipt"></i>
+          </div>
+
+          <div>
+            <h2>Order summary</h2>
+            <p>Review your order before placing it.</p>
+          </div>
+        </div>
+
+        <div class="summary-row">
+          <span>Items ({{cartCount()}})</span>
+          <strong>{{subTotal() | number:'1.2-2'}}</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Shipping</span>
+          <strong>{{shippingValue() | number:'1.2-2'}}</strong>
+        </div>
+
+        <div class="summary-divider"></div>
+
+        <div class="summary-row total-row">
+          <span>Subtotal</span>
+          <strong>
+            {{(+subTotal() + +shippingValue()) | number:'1.2-2'}}
+          </strong>
+        </div>
+      </div>
+
+      <!-- SUBMIT -->
+      <div class="checkout-submit">
+        <button
+          class="checkout-button"
+          type="submit"
+          [disabled]="isSubmitting || isLoadingCart"
+        >
+          @if(isSubmitting) {
+
+          <i class="fa-solid fa-circle-notch fa-spin"></i>
+          <span>Processing your order...</span>
+
+          } @else {
+
+          <span>Place my order</span>
+          <i class="fa-solid fa-arrow-right"></i>
+
+          }
+        </button>
+
+        <div class="checkout-footer">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Safe checkout · Secure delivery</span>
+        </div>
+      </div>
+    </form>
+
+    }
   </section>
 </ion-content>

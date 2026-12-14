@@ -4,45 +4,8 @@
 }
 
 /* =========================
-   HEADER
-========================= */
-
-.cart-header {
-  ion-toolbar {
-    --background: var(--app-header-bg);
-    --color: var(--app-header-text);
-    --border-width: 0;
-    --min-height: 64px;
-    --padding-start: 10px;
-    --padding-end: 10px;
-  }
-
-  ion-title {
-    font-size: 17px;
-    font-weight: 800;
-    text-align: center;
-    letter-spacing: -0.3px;
-  }
-
-  ion-back-button {
-    --color: var(--app-header-text);
-    --icon-font-size: 21px;
-    --padding-start: 5px;
-  }
-
-  .continue-button {
-    --color: var(--app-header-text);
-    font-size: 17px;
-  }
-}
-
-/* =========================
    PAGE
 ========================= */
-
-.cart-content {
-  --background: var(--app-bg);
-}
 
 .cart-page {
   width: 100%;
