@@ -4,10 +4,9 @@ import { Injectable, signal } from '@angular/core';
   providedIn: 'root',
 })
 export class ThemeService {
+  isDark = signal(true);
 
-  isDark = signal(false);
-
-  enableDarkMode(isDark: boolean) {
+  enableDarkMode(isDark: boolean): void {
     this.isDark.set(isDark);
 
     document.body.classList.toggle('dark', isDark);
@@ -15,14 +14,18 @@ export class ThemeService {
     localStorage.setItem('theme', isDark ? 'dark' : 'light');
   }
 
-  loadTheme() {
-    const savedTheme = localStorage.getItem('theme')  === 'dark';
+  loadTheme(): void {
+    const savedTheme = localStorage.getItem('theme');
 
-    this.isDark.set(savedTheme);
+    // Default theme is Dark
+    const isDark = savedTheme === null || savedTheme === 'dark';
 
-    document.body.classList.toggle(
-      'dark',
-      savedTheme
-    );
+    this.isDark.set(isDark);
+
+    document.body.classList.toggle('dark', isDark);
+
+    if (savedTheme === null) {
+      localStorage.setItem('theme', 'dark');
+    }
   }
 }

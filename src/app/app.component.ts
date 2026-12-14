@@ -175,10 +175,16 @@ export class AppComponent implements OnInit {
   addCart(): void {
     this._CartService.addCart().subscribe({
       next: (res) => {
-        if (!this.token() && res?.id) {
-          localStorage.setItem('xprsCartId', res.id);
-          this.cartId.set(localStorage.getItem('xprsCartId'));
-        }
+        if (!res?.id) return;
+
+        const cartId = String(res.id);
+
+        localStorage.setItem('xprsCartId', cartId);
+        localStorage.setItem('userCartId', cartId);
+
+        this.cartId.set(cartId);
+
+        console.log('Cart Created Successfully:', cartId);
       },
 
       error: (err) => {
