@@ -7,51 +7,72 @@
           ? 'assets/images/tabs/tabs-background-black.png'
           : 'assets/images/tabs/tabs-background-white.png'
       "
-      alt="XPRS Tabs Background"
-      class="rounded-top-4"
+      alt=""
     />
   </div>
 
-  <!-- Tabs -->
-  <ul class="tab-list list-unstyled mb-0">
-    <li class="tab-item" routerLink="/home">
-      <i class="fa-solid fa-compass"></i>
-      <span>Discover</span>
-    </li>
+  <!-- Navigation -->
+  <nav class="tab-list" aria-label="Main navigation">
+    <!-- Discover -->
+    <a
+      class="tab-item"
+      routerLink="/home"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      <span class="tab-icon">
+        <i class="fa-solid fa-compass"></i>
+      </span>
+      <span class="tab-label">Discover</span>
+    </a>
 
-    <li class="tab-item" routerLink="/categories">
-      <i class="fa-solid fa-layer-group"></i>
-      <span>Categories</span>
-    </li>
+    <!-- Categories -->
+    <a class="tab-item" routerLink="/categories" routerLinkActive="active">
+      <span class="tab-icon">
+        <i class="fa-solid fa-layer-group"></i>
+      </span>
+      <span class="tab-label">Categories</span>
+    </a>
 
-    <!-- Center Button -->
-    <li class="tab-item center-tab" routerLink="/search">
-      <div
-        class="center-icon"
-        [ngStyle]="{
-          background: _ThemeService.isDark() ? '#000' : '#F8F8F8'
-        }"
-      >
+    <!-- Center Search -->
+    <a
+      class="tab-item center-tab"
+      routerLink="/search"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      aria-label="Search"
+    >
+      <span class="center-icon">
         <img
           [src]="
             _ThemeService.isDark()
               ? 'assets/images/tabs/brands_active_dark.svg'
               : 'assets/images/tabs/brands_active_light.svg'
           "
-          alt="XPRS Logo"
-          class="rounded-top-4"
+          alt="Search"
         />
-      </div>
-    </li>
+      </span>
+    </a>
 
-    <li class="tab-item" routerLink="/notifications">
-      <i class="fa-regular fa-bell"></i>
-      <span>Notifications</span>
-    </li>
+    <!-- Notifications -->
+    <a class="tab-item" routerLink="/notifications" routerLinkActive="active">
+      <span class="tab-icon">
+        <i class="fa-regular fa-bell"></i>
+      </span>
+      <span class="tab-label">Notifications</span>
+    </a>
 
-    <li class="tab-item" [routerLink]="token() ? '/profile' : '/login'">
-      <i class="fa-regular fa-user"></i>
-      <span>Profile</span>
-    </li>
-  </ul>
+    <!-- Profile -->
+    <a
+      class="tab-item"
+      [routerLink]="token() ? '/profile' : '/login'"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      <span class="tab-icon">
+        <i class="fa-regular fa-user"></i>
+      </span>
+      <span class="tab-label">Profile</span>
+    </a>
+  </nav>
 </div>

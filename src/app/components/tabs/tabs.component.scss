@@ -1,103 +1,221 @@
 $main-color: #81fb37;
 
 :host {
+  display: block;
   width: 100%;
+  height: 100%;
+  --nav-height: 76px;
 }
 
 .tabs {
   position: relative;
   isolation: isolate;
   width: 100%;
-  height: 100%;
+  height: var(--nav-height);
+  border-radius: 22px 22px 0 0;
+  overflow: visible;
+
   display: flex;
   align-items: center;
-  overflow: visible;
-  border-radius: 20px;
 
   .bg-tabs {
     position: absolute;
     inset: 0;
     z-index: -1;
     overflow: hidden;
+    border-radius: inherit;
     pointer-events: none;
 
     img {
+      display: block;
       width: 100%;
       height: 100%;
-      display: block;
       object-fit: fill;
     }
   }
 
+  // Navigation Layout
   .tab-list {
     position: relative;
-    z-index: 1;
     width: 100%;
     height: 100%;
-    padding: 5px 0 3px;
+
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+
+    padding: 5px 4px 3px;
+    margin: 0;
+  }
+
+  // Common Tab
+  .tab-item {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
 
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-around;
+    justify-content: center;
+    gap: 6px;
 
-    .tab-item {
-      flex: 1;
-      height: 100%;
+    color: rgba(129, 251, 55, 0.55);
+    text-decoration: none;
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+
+    transition: color 0.25s ease;
+
+    .tab-icon {
+      width: 28px;
+      height: 25px;
 
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-
-      color: $main-color;
-      font-size: 11px;
-      font-weight: 500;
-      cursor: pointer;
-
-      -webkit-tap-highlight-color: transparent;
 
       i {
         font-size: 21px;
-        transition: transform 0.2s ease;
+        line-height: 1;
+
+        transition: transform 0.25s ease, filter 0.25s ease;
+      }
+    }
+
+    .tab-label {
+      max-width: 100%;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1;
+
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+
+      transition: color 0.25s ease;
+    }
+
+    // Active Indicator
+    &.active:not(.center-tab) {
+      color: $main-color;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+
+        width: 22px;
+        height: 3px;
+
+        background: $main-color;
+        border-radius: 10px;
+
+        transform: translateX(-50%);
+        box-shadow: 0 0 10px rgba(129, 251, 55, 0.4);
+
+        animation: indicator-in 0.3s ease;
       }
 
-      span {
-        white-space: nowrap;
-        font-weight: 500;
+      .tab-icon i {
+        transform: translateY(-2px);
+        filter: drop-shadow(0 0 6px rgba(129, 251, 55, 0.35));
+
+        color: $main-color;
       }
 
-      &:active i {
+      .tab-label {
+        color: $main-color;
+      }
+    }
+
+    &:active:not(.center-tab) {
+      .tab-icon i {
         transform: scale(0.88);
       }
     }
+  }
 
-    .center-tab {
+  // Center Search Tab
+  .center-tab {
+    justify-content: center;
+    overflow: visible;
+
+    .center-icon {
       position: relative;
 
-      .center-icon {
-        width: 66px;
-        height: 66px;
-        flex-shrink: 0;
+      width: 66px;
+      height: 66px;
+      flex-shrink: 0;
 
-        border: 2px solid $main-color;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50%;
+      border: 2px solid $main-color;
+
+      transform: translateY(-23px);
+
+      box-shadow: 0 5px 18px rgba(129, 251, 55, 0.18),
+        0 0 0 5px rgba(129, 251, 55, 0.07);
+
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 5px;
+
+        border: 1px solid rgba(129, 251, 55, 0.22);
         border-radius: 50%;
+      }
 
-        display: flex;
-        align-items: center;
-        justify-content: center;
+      img {
+        position: relative;
+        z-index: 1;
 
-        transform: translateY(-27px);
+        width: 39px;
+        height: 39px;
 
-        box-shadow: 0 4px 14px rgba(129, 251, 55, 0.15);
+        object-fit: contain;
+        transition: transform 0.3s ease;
+      }
+    }
+
+    &.active {
+      .center-icon {
+        box-shadow: 0 5px 23px rgba(129, 251, 55, 0.35),
+          0 0 0 6px rgba(129, 251, 55, 0.12), 0 0 25px rgba(129, 251, 55, 0.1);
+
+        transform: translateY(-25px) scale(1.04);
 
         img {
-          width: 40px;
-          height: 40px;
-          object-fit: contain;
+          transform: scale(1.06);
         }
       }
     }
+
+    &:active .center-icon {
+      transform: translateY(-23px) scale(0.94);
+    }
+  }
+}
+
+// Active indicator animation
+@keyframes indicator-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scaleX(0.3);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1);
   }
 }
 
@@ -105,23 +223,71 @@ $main-color: #81fb37;
    RESPONSIVE
 ===================================== */
 
-@media (max-width: 360px) {
+@media (max-width: 380px) {
+  :host {
+    --nav-height: 72px;
+  }
+
   .tabs {
     .tab-list {
-      .tab-item {
-        font-size: 10px;
+      padding-inline: 2px;
+    }
 
+    .tab-item {
+      gap: 5px;
+
+      .tab-icon {
         i {
           font-size: 19px;
         }
       }
 
-      .center-tab {
-        .center-icon {
-          width: 60px;
-          height: 60px;
+      .tab-label {
+        font-size: 9px;
+      }
+    }
+
+    .center-tab {
+      .center-icon {
+        width: 60px;
+        height: 60px;
+
+        img {
+          width: 35px;
+          height: 35px;
         }
       }
     }
+  }
+}
+
+@media (max-width: 340px) {
+  .tabs {
+    .tab-item {
+      .tab-icon i {
+        font-size: 17px;
+      }
+
+      .tab-label {
+        font-size: 8px;
+      }
+    }
+
+    .center-tab .center-icon {
+      width: 55px;
+      height: 55px;
+    }
+  }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs,
+  .tabs * {
+    animation: none !important;
+    transition: none !important;
   }
 }
